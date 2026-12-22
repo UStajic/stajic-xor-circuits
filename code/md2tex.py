@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Minimal markdown->LaTeX converter for this manuscript.
 NOTE: the distributed paper.tex is the authoritative LaTeX source;
-this script is a lightweight fallback and may not reproduce all
-formatting. It refuses to overwrite paper.tex with a stub."""
+this script is a lightweight fallback, writes paper/paper_fallback.tex
+(never the authoritative paper.tex), and may not reproduce all formatting."""
 import re
 md=open('paper/paper.md').read().splitlines()
-out=[r'\documentclass[11pt]{article}',r'\usepackage[utf8]{inputenc}',r'\usepackage[T1]{fontenc}',r'\usepackage{amsmath,amssymb,booktabs,hyperref}',
+out=[r'\documentclass[11pt]{article}',r'\usepackage[utf8]{inputenc}',r'\usepackage[T1]{fontenc}',r'\usepackage{amsmath,amssymb,booktabs,hyperref,graphicx}',
 r'\title{The Stajic Algorithm: Boltzmann Coordinate Descent for Low-Depth XOR Circuits}',
 r'\author{Uglje\v{s}a Staji\'{c} \\ Independent researcher \\ ugljesa@faturify.com}',r'\date{December 2026}',r'\begin{document}',r'\maketitle']
 def esc(s):
+    s=re.sub(r'!\[[^\]]*\]\(([^)]+)\)',r'\\includegraphics[width=0.9\\textwidth]{\1}',s)
     s=s.replace('\\','\\textbackslash{}').replace('&','\\&').replace('%','\\%').replace('#','\\#').replace('_','\\_')
     s=re.sub(r'\*\*(.+?)\*\*',r'\\textbf{\1}',s); s=re.sub(r'`([^`]+)`',r'\\texttt{\1}',s)
     s=re.sub(r'(?<!\*)\*([^*]+)\*(?!\*)',r'\\textit{\1}',s)
@@ -46,7 +47,7 @@ if in_table: out.append(r'\end{tabular}')
 if in_list: out.append(r'\end{itemize}')
 out.append(r'\end{document}')
 if len(out) < 100:
-    raise SystemExit('md2tex: refusing to overwrite paper.tex with a stub '
+    raise SystemExit('md2tex: refusing to write a stub '
                      f'({len(out)} lines); manuscript start not found')
-open('paper/paper.tex','w').write('\n'.join(out)+'\n')
+open('paper/paper_fallback.tex','w').write('\n'.join(out)+'\n')
 print('tex ok', len(out), 'lines')
