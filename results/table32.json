@@ -8,7 +8,10 @@
    "gates": 97,
    "merges": 18,
    "ge": 267.06,
-   "depth": 3
+   "depth": 3,
+   "min_gates": 97,
+   "min_gates_ge": 267.06,
+   "min_ge_gates": 97
   },
   "C_BeiKraLea16_32_Circulant": {
    "prev_record": 104,
@@ -18,7 +21,10 @@
    "gates": 104,
    "merges": 33,
    "ge": 268.11,
-   "depth": 3
+   "depth": 3,
+   "min_gates": 104,
+   "min_gates_ge": 268.11,
+   "min_ge_gates": 104
   },
   "FSE_LiWang16_32": {
    "prev_record": 98,
@@ -28,7 +34,10 @@
    "gates": 98,
    "merges": 32,
    "ge": 251.44,
-   "depth": 3
+   "depth": 3,
+   "min_gates": 98,
+   "min_gates_ge": 251.44,
+   "min_ge_gates": 98
   },
   "FSE_LiWang16_32_Involutory": {
    "prev_record": 87,
@@ -38,7 +47,10 @@
    "gates": 87,
    "merges": 12,
    "ge": 245.04,
-   "depth": 3
+   "depth": 3,
+   "min_gates": 87,
+   "min_gates_ge": 246.37,
+   "min_ge_gates": 87
   },
   "ToSC_SarSye16_32_Toeplitz": {
    "prev_record": 101,
@@ -48,7 +60,10 @@
    "gates": 101,
    "merges": 28,
    "ge": 265.76,
-   "depth": 3
+   "depth": 3,
+   "min_gates": 101,
+   "min_gates_ge": 265.76,
+   "min_ge_gates": 101
   },
   "FSE_LiuSim16_32_Circulant": {
    "prev_record": 107,
@@ -58,7 +73,10 @@
    "gates": 107,
    "merges": 33,
    "ge": 277.11,
-   "depth": 3
+   "depth": 3,
+   "min_gates": 107,
+   "min_gates_ge": 277.11,
+   "min_ge_gates": 107
   },
   "FSE_LiuSim16_32_Circulant_SFX": {
    "prev_record": 106,
@@ -68,7 +86,10 @@
    "gates": 107,
    "merges": 33,
    "ge": 277.11,
-   "depth": 3
+   "depth": 3,
+   "min_gates": 107,
+   "min_gates_ge": 277.11,
+   "min_ge_gates": 107
   }
  },
  "decomposable": {
@@ -81,7 +102,10 @@
    "gates": 92,
    "merges": 12,
    "ge": 260.04,
-   "depth": 3
+   "depth": 3,
+   "min_gates": 92,
+   "min_gates_ge": 260.04,
+   "min_ge_gates": 92
   },
   "SKOPinv32_92": {
    "matrix": "FSE_SKOP15_32_Involutory",
@@ -92,7 +116,10 @@
    "gates": 92,
    "merges": 12,
    "ge": 260.04,
-   "depth": 3
+   "depth": 3,
+   "min_gates": 92,
+   "min_gates_ge": 260.04,
+   "min_ge_gates": 92
   },
   "KLSW_80": {
    "matrix": "KLSW",
@@ -103,7 +130,10 @@
    "gates": 80,
    "merges": 16,
    "ge": 218.72,
-   "depth": 3
+   "depth": 3,
+   "min_gates": 80,
+   "min_gates_ge": 218.72,
+   "min_ge_gates": 80
   },
   "JPSTsub_86": {
    "matrix": "ePrint_JeaPeySim_32_Subfield",
@@ -114,7 +144,10 @@
    "gates": 86,
    "merges": 18,
    "ge": 234.06,
-   "depth": 3
+   "depth": 3,
+   "min_gates": 86,
+   "min_gates_ge": 234.06,
+   "min_ge_gates": 86
   },
   "168_84": {
    "matrix": "168_130",
@@ -125,7 +158,10 @@
    "gates": 82,
    "merges": 16,
    "ge": 224.72,
-   "depth": 3
+   "depth": 3,
+   "min_gates": 82,
+   "min_gates_ge": 224.72,
+   "min_ge_gates": 82
   }
  }
 }

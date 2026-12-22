@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Regenerate publication tables from circuits/ + results/ CSVs.
 Run from package root: python3 code/make_tables.py
-Writes results/table16.json, results/table32.json, results/stats.json
+Writes results/table16.json, results/table32.json, results/stats.json,
+results/area16_summary.json
 and prints markdown tables. Previous records: Taha & Reyhani-Masoleh,
 ePrint 2026/2980, summary.json (commit 2237261)."""
 import csv
@@ -50,6 +51,17 @@ def main():
         v = verify(name, f'circuits/{name}.sel')
         t16[name] = {'prev_record': prev, 'prev_area_record': aprev, **v}
     json.dump(t16, open('results/table16.json', 'w'), indent=1)
+    area = {}
+    for name, (prev, aprev) in PREV16.items():
+        v = json.loads(subprocess.run(
+            ['python3', 'code/verify.py', f'matrices/{name}.mat.txt',
+             f'circuits/area/{name}.sel', '2000'],
+            capture_output=True, text=True).stdout)
+        area[name] = {'ge': v['ge'], 'gates': v['min_ge_gates'],
+                      'merges': v['merges'], 'record': aprev,
+                      'diff': round(v['ge'] - aprev, 2)}
+    json.dump(area, open('results/area16_summary.json', 'w'), indent=1)
+    print('area16_summary regenerated')
     print('| Matrix | Prev | Stajic | Prev area |')
     print('|---|---:|---:|---:|')
     for n, r in t16.items():

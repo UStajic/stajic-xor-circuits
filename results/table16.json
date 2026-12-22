@@ -7,7 +7,10 @@
   "gates": 46,
   "merges": 6,
   "ge": 130.02,
-  "depth": 3
+  "depth": 3,
+  "min_gates": 46,
+  "min_gates_ge": 130.02,
+  "min_ge_gates": 46
  },
  "SmallAES": {
   "prev_record": 45,
@@ -17,7 +20,10 @@
   "gates": 45,
   "merges": 6,
   "ge": 127.02,
-  "depth": 3
+  "depth": 3,
+  "min_gates": 45,
+  "min_gates_ge": 127.02,
+  "min_ge_gates": 45
  },
  "SKOP15_16_Hadamard": {
   "prev_record": 47,
@@ -27,7 +33,10 @@
   "gates": 46,
   "merges": 8,
   "ge": 127.36,
-  "depth": 3
+  "depth": 3,
+  "min_gates": 46,
+  "min_gates_ge": 127.36,
+  "min_ge_gates": 46
  },
  "SKOP15_16_Involutory": {
   "prev_record": 46,
@@ -37,7 +46,10 @@
   "gates": 46,
   "merges": 6,
   "ge": 130.02,
-  "depth": 3
+  "depth": 3,
+  "min_gates": 46,
+  "min_gates_ge": 130.02,
+  "min_ge_gates": 46
  },
  "LiWang16_16_Involutory": {
   "prev_record": 46,
@@ -47,7 +59,10 @@
   "gates": 46,
   "merges": 6,
   "ge": 130.02,
-  "depth": 3
+  "depth": 3,
+  "min_gates": 46,
+  "min_gates_ge": 130.02,
+  "min_ge_gates": 46
  },
  "LiuSim16_16_Circulant": {
   "prev_record": 43,
@@ -57,7 +72,10 @@
   "gates": 43,
   "merges": 9,
   "ge": 117.03,
-  "depth": 3
+  "depth": 3,
+  "min_gates": 43,
+  "min_gates_ge": 117.03,
+  "min_ge_gates": 43
  },
  "LiWang16_16_Circulant": {
   "prev_record": 43,
@@ -67,7 +85,10 @@
   "gates": 43,
   "merges": 7,
   "ge": 119.69,
-  "depth": 3
+  "depth": 3,
+  "min_gates": 43,
+  "min_gates_ge": 119.69,
+  "min_ge_gates": 43
  },
  "SarSye16_16_Toeplitz": {
   "prev_record": 42,
@@ -77,7 +98,10 @@
   "gates": 42,
   "merges": 10,
   "ge": 112.7,
-  "depth": 3
+  "depth": 3,
+  "min_gates": 42,
+  "min_gates_ge": 112.7,
+  "min_ge_gates": 42
  },
  "SarSye16_16_Involutory": {
   "prev_record": 40,
@@ -87,7 +111,10 @@
   "gates": 40,
   "merges": 7,
   "ge": 110.69,
-  "depth": 3
+  "depth": 3,
+  "min_gates": 40,
+  "min_gates_ge": 110.69,
+  "min_ge_gates": 40
  },
  "JeaPeySim_16": {
   "prev_record": 43,
@@ -97,7 +124,10 @@
   "gates": 43,
   "merges": 9,
   "ge": 117.03,
-  "depth": 3
+  "depth": 3,
+  "min_gates": 43,
+  "min_gates_ge": 117.03,
+  "min_ge_gates": 43
  },
  "JeaPeySim_16_Involutory": {
   "prev_record": 46,
@@ -107,6 +137,9 @@
   "gates": 46,
   "merges": 11,
   "ge": 123.37,
-  "depth": 3
+  "depth": 3,
+  "min_gates": 46,
+  "min_gates_ge": 123.37,
+  "min_ge_gates": 46
  }
 }

@@ -29,8 +29,8 @@ LiWang-inv **243.06 ties record**. AES 262.42 (+3.65), LiuSim-SFX 276.12
 (+1.33 after polish), LiuSim 279.12 (+4.33), Toeplitz 266.44 (+6.99),
 LiWang-32 254.78 (+7.33), BeiKraLea 274.11 (+9.99).
 
-## Corrected 16x16 area (merge bug fix)
-Earlier claimed area records retracted. Ties: both circulants 116.04,
-JeaPeySim-inv 121.05. Toeplitz 112.05 vs 111.37, Hadamard 122.72 vs
-122.38, SS-inv 109.36 vs 109.05, Joltik family 125.38 vs 122.72,
-JPST17 115.39 vs 111.71, SmallAES 123.71 vs 118.39.
+## 16x16 merged area (verified witnesses, circuits/area/)
+Ties: both circulants 116.04. JeaPeySim-inv 122.38 vs 121.05,
+Toeplitz 116.04 vs 111.37, Hadamard 122.72 vs 122.38, SS-inv 109.36
+vs 109.05, Joltik family 125.38 vs 122.72, JPST17 117.71 vs 111.71,
+SmallAES 123.71 vs 118.39. Every value asserted by verify_all.py.

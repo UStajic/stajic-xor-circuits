@@ -26,9 +26,9 @@ file, no pipeline stages.
   separately): Hadamard-32 and SKOP-involutory-32 at **92 gates**
   (listed 94); KLSW merged area **218.72 GE** (listed 219.40).
 - **Compute:** in a same-machine head-to-head against the released
-  Taha–Reyhani-Masoleh code (ePrint 2026/2980), median ratios of 363×
-  (estimated core-time) / 964× (cumulative wall-time) at their standard
-  preset, with timing limitations stated in the paper (Appendix A).
+  Taha–Reyhani-Masoleh code (ePrint 2026/2980) indicates substantially
+  lower observed computational effort; timing-methodology differences
+  limit direct quantitative comparison (paper, Appendix A).
   Typical reproduction runs find Hadamard-46 and AES-97 in about one
   second each on ordinary hosted CPUs.
 

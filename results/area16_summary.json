@@ -49,11 +49,11 @@
   "diff": 0.0
  },
  "SarSye16_16_Toeplitz": {
-  "ge": 112.05,
+  "ge": 116.04,
   "gates": 44,
-  "merges": 15,
+  "merges": 12,
   "record": 111.37,
-  "diff": 0.68
+  "diff": 4.67
  },
  "SarSye16_16_Involutory": {
   "ge": 109.36,
@@ -63,17 +63,17 @@
   "diff": 0.31
  },
  "JeaPeySim_16": {
-  "ge": 115.39,
-  "gates": 46,
-  "merges": 17,
+  "ge": 117.71,
+  "gates": 45,
+  "merges": 13,
   "record": 111.71,
-  "diff": 3.68
+  "diff": 6.0
  },
  "JeaPeySim_16_Involutory": {
-  "ge": 121.05,
+  "ge": 122.38,
   "gates": 47,
-  "merges": 15,
+  "merges": 14,
   "record": 121.05,
-  "diff": 0.0
+  "diff": 1.33
  }
 }

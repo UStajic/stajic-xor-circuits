@@ -1,0 +1,46 @@
+{
+ "matrix": "FSE_LiuSim16_32_Circulant",
+ "runs": [
+  {
+   "seed": 9801,
+   "config": "cycle=128 beta0=5.0 beta1=11.0",
+   "sweeps_budget": 60000,
+   "goal": 107,
+   "best": 107,
+   "evals": 5710453344,
+   "seconds": 169.114,
+   "hit": true
+  },
+  {
+   "seed": 9802,
+   "config": "cycle=128 beta0=5.0 beta1=11.0",
+   "sweeps_budget": 60000,
+   "goal": 107,
+   "best": 107,
+   "evals": 36640512,
+   "seconds": 4.06198,
+   "hit": true
+  },
+  {
+   "seed": 9803,
+   "config": "cycle=128 beta0=5.0 beta1=11.0",
+   "sweeps_budget": 60000,
+   "goal": 107,
+   "best": 107,
+   "evals": 5215658688,
+   "seconds": 160.796,
+   "hit": true
+  },
+  {
+   "seed": 9804,
+   "config": "cycle=128 beta0=5.0 beta1=11.0",
+   "sweeps_budget": 60000,
+   "goal": 107,
+   "best": 107,
+   "evals": 2002817664,
+   "seconds": 80.1583,
+   "hit": true
+  }
+ ],
+ "note": "Hard-matrix schedule runs; wall seconds on shared VM, 4 runs in parallel."
+}

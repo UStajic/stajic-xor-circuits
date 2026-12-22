@@ -44,6 +44,20 @@ def main():
         ok &= good
         print(f"{'OK  ' if good else 'FAIL'} {circ:38s} gates={v['gates']} "
               f"merges={v['merges']} GE={v['ge']} depth={v['depth']}")
+    # Assert every Table 1 merged-area value against its area witness.
+    import json as _json
+    area = _json.load(open('results/area16_summary.json'))
+    for name, rec in sorted(area.items()):
+        p = subprocess.run(['python3', 'code/verify.py', f'matrices/{name}.mat.txt',
+                            f'circuits/area/{name}.sel', '2000'],
+                           capture_output=True, text=True)
+        try:
+            v = _json.loads(p.stdout)
+        except Exception:
+            print(f'FAIL area {name}: {p.stdout} {p.stderr}'); ok = False; continue
+        good = abs(v['ge'] - rec['ge']) < 0.005 and v['depth'] <= 3
+        ok &= good
+        print(f"{'OK  ' if good else 'FAIL'} area:{name:33s} GE={v['ge']} (claimed {rec['ge']})")
     print('ALL CIRCUITS VERIFIED' if ok else 'VERIFICATION FAILED')
     sys.exit(0 if ok else 1)
 
