@@ -1,4 +1,4 @@
-# Results (2026-12-22, Iris)
+# Results summary (2026-12-22)
 
 Records: Taha & Reyhani-Masoleh summary.json best XOR2 / UMC area.
 All circuits independently verified (symbolic, depth 3, forest-matching merges).

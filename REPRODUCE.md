@@ -1,4 +1,4 @@
-# Verify it yourself (laptop guide)
+# Reproduction guide
 
 You need: Python 3 (any recent version) and a C++17 compiler (g++ or clang++).
 No internet, no packages for the main checks.
@@ -39,12 +39,3 @@ Expected: 16x16 table (Hadamard prev 47 -> 46), separate real/decomposable
     pip install ortools
     python3 code/exact_cap.py opts_aes 96 1800 aes.sel   # AES 96: UNKNOWN expected
     python3 code/lns.py opts_ls ls.sel ls2.sel 900 9701 10 5
-
-## What to check before submitting anywhere
-- Author name spelling/diacritics (Stajic / Stajić) and affiliation line.
-- References: fill in full citations (venues, years, DOIs) — marked in paper.
-- Prior-art check: confirm Hadamard 46 / doubled 92s / KLSW area are not
-  already published (search ePrint + recent FSE/CHES/TCHES proceedings).
-- Decide venue/format (ePrint note vs workshop vs journal) and convert
-  paper/paper.md to that template; paper.tex is a starting point.
-- Keep this zip as the artifact; its checksums are in SHA256SUMS.

@@ -7,7 +7,7 @@ all comparisons are in core-seconds so parallelism cancels.
 
 ## Solvers
 
-- Stajic V2 (user's), generalized build from the 16x16 benchmark
+- Stajic (author's implementation), generalized build from the 16x16 benchmark
   (`~/workspace/proactivity/stajic-bench16/search_gen`), modes
   baseline/memory/restart, 20,000 sweeps/run unless stated.
 - Taha code: github.com/Carleton-SCI/low-latency-linear-layers
