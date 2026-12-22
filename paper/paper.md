@@ -204,10 +204,11 @@ option set.
 Stajic matches all eleven published depth-3 XOR2 records and improves
 SKOP15 Hadamard to **46 gates** (published 47), verified exhaustively.
 Fresh-seed reliability (64 seeds, 20k sweeps, goal = record): JOLTIK
-55/64 (Wilson 95% CI [0.75, 0.93]), SmallScale AES 52/64 ([0.70, 0.89]),
+55/64 (Wilson 95% CI [0.75, 0.92]), SmallScale AES 52/64 ([0.70, 0.89]),
 Hadamard-46 8/64 ([0.06, 0.23]) under the earlier untuned
 configuration (v3m2); the tuned
-beta40 configuration reaches 10/32 ≈ 1 in 3 (results/stats.json), which
+beta40 configuration reaches 10/32 ≈ 1 in 3 (Wilson 95% CI
+[0.18, 0.49]; results/stats.json), which
 is the configuration the reproduction guide's seed uses. (Statistics
 labels: 'beta40' denotes this tuned schedule — cycle = 64,
 β: 4.0 → 9.0, now the implementation default; the label is historical
@@ -298,13 +299,16 @@ optima need not coincide. Search reproduction commands and expected outcomes are
 archived at https://github.com/UStajic/stajic-xor-circuits.
 
 ## 8. Conclusion
-A single Boltzmann coordinate-descent search over an exact decomposition
-grammar matches or beats the records of a four-stage pipeline at
-substantially lower estimated computational effort (Appendix A), improves
-three listed 32×32
-records and one 16×16 record, and ties the best merged area on two
-matrices. Open problems: the inherited LiuSim 106, AES 96 (existence
-unknown), and exact-area-aware search at 32×32.
+A single Boltzmann coordinate-descent search over a decomposition
+grammar produces competitive depth-3 XOR circuits across the evaluated
+benchmarks. It improves one listed 16×16 gate-count record and three
+decomposable 32×32 benchmark results, matches six of seven gate-count
+records on genuinely 32-dimensional matrices (the exception is the
+seeded LiuSim-SFX 106), and matches two published 16×16 merged-area
+results and one 32×32 merged-area result. Preliminary timing
+experiments indicate promising computational efficiency, subject to
+the methodological limitations in Appendix A. Open problems: AES 96
+(existence unknown) and exact-area-aware search at 32×32.
 
 ## References
 - [BP10] J. Boyar, R. Peralta. A new combinational logic minimization
@@ -370,15 +374,19 @@ Stajic runs logged wall time only. We therefore report both
 normalizations (code/time_to_target.py, results/time_to_target.json):
 at the standard preset, over matrices where the competitor reached the
 record, the median ratio of competitor compute to Stajic expected
-time-to-target (tuned configuration, preparation included) is 363x
+time-to-target (tuned configuration, preparation included) is 363x.
+Note the Hadamard comparison uses unequal targets (competitor 47, the
+previously published record; Stajic 46, the new record); the other six
+comparisons use equal targets
 under the estimated core-second normalization and 964x under measured
 wall-sum. The core-scale factor varies by preset (quick ~0.70,
 standard 0.19-0.38) because it absorbs different parallelism and
 contention in the logged runs, and wall-sum is cumulative per-run wall
 time, not elapsed wall-clock; both ratios are provisional estimates
 pending independent reproduction, not established speedups. Preparation cost for Stajic (prepare.py option
-enumeration) was measured at 0.19 s per matrix and is negligible next to
-either solver's search time. Raw artifacts in competitor/: PROTOCOL.md
+enumeration) was measured at 0.19 s per matrix; it is included in the
+Stajic figures above and is a non-negligible fraction of the fastest
+(~1 s) runs, though small next to the competitor totals. Raw artifacts in competitor/: PROTOCOL.md
 (full protocol), run_taha.py (exact commands, idempotent),
 runs_digest.txt (per-run log digest), comparison.json (per-matrix
 times), verification.json (independent verification of all 44 competitor
@@ -390,9 +398,8 @@ Every claimed area number has a circuit file: circuits/area/*.sel
 JeaPeySim-involutory; AES32.sel, LiuSimSFX32.sel at 32×32) plus
 circuits/FSE_LiWang16_32_Involutory_area.sel (243.06 GE, tying the
 record). JeaPeySim-involutory's area witness verifies at 122.38 GE,
-above the 121.05 GE record; it does not tie.
-and circuits/KLSW_80.sel (218.72 GE). Verify any of these with
-code/verify.py.
+above the 121.05 GE record; it does not tie. The KLSW area result of
+218.72 GE is independently verifiable using circuits/KLSW_80.sel.
 
 ## Appendix C: author-led reproduction on separate hardware (Kaggle, 2026-12-22)
 The author reproduced the package on Kaggle's hosted CPU (separate
