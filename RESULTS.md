@@ -31,6 +31,6 @@ LiWang-32 254.78 (+7.33), BeiKraLea 274.11 (+9.99).
 
 ## 16x16 merged area (verified witnesses, circuits/area/)
 Ties: both circulants 116.04. JeaPeySim-inv 122.38 vs 121.05,
-Toeplitz 116.04 vs 111.37, Hadamard 122.72 vs 122.38, SS-inv 109.36
-vs 109.05, Joltik family 125.38 vs 122.72, JPST17 117.71 vs 111.71,
+Toeplitz 112.70 vs 111.37, Hadamard 122.72 vs 122.38, SS-inv 109.36
+vs 109.05, Joltik family 125.38 vs 122.72, JPST17 117.03 vs 111.71,
 SmallAES 123.71 vs 118.39. Every value asserted by verify_all.py.

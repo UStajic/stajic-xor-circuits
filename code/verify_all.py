@@ -48,8 +48,10 @@ def main():
     import json as _json
     area = _json.load(open('results/area16_summary.json'))
     for name, rec in sorted(area.items()):
+        wit = (f'circuits/area/{name}.sel' if rec.get('witness') != 'gate-count'
+               else f'circuits/{name}.sel')
         p = subprocess.run(['python3', 'code/verify.py', f'matrices/{name}.mat.txt',
-                            f'circuits/area/{name}.sel', '2000'],
+                            wit, '2000'],
                            capture_output=True, text=True)
         try:
             v = _json.loads(p.stdout)

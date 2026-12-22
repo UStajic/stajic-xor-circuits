@@ -58,9 +58,16 @@ def main():
             ['python3', 'code/verify.py', f'matrices/{name}.mat.txt',
              f'circuits/area/{name}.sel', '2000'],
             capture_output=True, text=True).stdout)
-        area[name] = {'ge': v['ge'], 'gates': v['min_ge_gates'],
-                      'merges': v['merges'], 'record': aprev,
-                      'diff': round(v['ge'] - aprev, 2)}
+        # best area over BOTH the area witness and the gate-count circuit
+        vg = json.loads(subprocess.run(
+            ['python3', 'code/verify.py', f'matrices/{name}.mat.txt',
+             f'circuits/{name}.sel', '2000'],
+            capture_output=True, text=True).stdout)
+        best = v if v['ge'] <= vg['ge'] else vg
+        area[name] = {'ge': best['ge'], 'gates': best['min_ge_gates'],
+                      'merges': best['merges'], 'record': aprev,
+                      'diff': round(best['ge'] - aprev, 2),
+                      'witness': 'area' if best is v else 'gate-count'}
     json.dump(area, open('results/area16_summary.json', 'w'), indent=1)
     print('area16_summary regenerated')
     print('| Matrix | Prev | Stajic | Prev area |')

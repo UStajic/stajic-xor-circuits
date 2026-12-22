@@ -16,7 +16,8 @@ At 32×32 it matches every published gate record on the genuinely
 32-dimensional matrices except one record inherited from a prior circuit,
 and improves the listed records on three matrices that decompose into two
 identical 16×16 blocks (Hadamard-32 and SKOP-involutory-32: 92 vs 94;
-KLSW merged area 218.72 vs 219.40 GE). Preliminary same-machine experiments indicate competitive circuit
+KLSW merged area 218.72 vs the listed 219.40 GE, qualified in
+Section 5). Preliminary same-machine experiments indicate competitive circuit
 quality with substantially lower observed computational effort;
 differences in timing methodology limit direct quantitative comparison
 between the implementations (Appendix A). All circuits are provided and independently
@@ -47,13 +48,18 @@ cancellation, merged-area accounting); the contribution claimed is the
 search mechanism over that grammar — Boltzmann coordinate descent with
 cyclic reheating and elite-archive restarts — and the resulting
 record-class circuits at low computational effort. Note the benchmark
-contains duplicate problems: JOLTIK and SKOP15 involutory are the same
-matrix, so the eleven 16x16 entries are ten distinct problems.
+contains duplicate problems: the eleven 16x16 entries comprise ten
+distinct literal matrices and eight equivalence classes under
+independent row and column permutations (JOLTIK, SKOP15 involutory and
+LiWang involutory are equivalent, as are the LiuSim and LiWang
+circulants).
 
 Stajic takes a different approach: an exact decomposition grammar per
 output row, searched by Boltzmann coordinate descent. The result is a
-single, simple algorithm — one C++ file, no stages — that matches or
-beats those records at a small fraction of the compute.
+single, simple algorithm — one C++ file, no stages — that achieves
+competitive circuit quality with low observed running times in our
+experiments; a controlled comparison of computational efficiency
+remains future work (Appendix A).
 
 ## 2. Problem formulation
 Let M be n×n over GF(2), n ∈ {16, 32}, with row weights 3–8. A *form* is
@@ -225,7 +231,7 @@ Appendix A). Gate count and merged area are reported separately
 throughout: the competitor remains stronger on several area benchmarks,
 beating ours on SmallScale, and our area ties/gaps are stated per matrix
 rather than folded into the gate-count comparison. On merged area we tie the best published
-values on both circulants (116.04 GE) and trail by 0.31–6.00 GE
+values on both circulants (116.04 GE) and trail by 0.31–5.32 GE
 elsewhere (Table 1; every value is asserted by verify_all.py against
 the area witnesses in circuits/area/).
 
@@ -244,8 +250,13 @@ claimed as 32-dimensional search achievements. Five of the twelve benchmark matr
 permutation, into two identical 16×16 blocks (Hadamard-32,
 SKOP-involutory-32, KLSW, JeaPeySim-subfield-32, 168_130). Doubling the
 16×16 results gives **92 gates for Hadamard-32 and SKOP-involutory-32**
-(listed record 94), KLSW at 80 gates with merged area **218.72 GE**
-(record 219.40), and ties on JeaPeySim-subfield (86) and 168_130 (82).
+(listed record 94; SKOP-involutory's 92 follows from the previously
+known 46-gate 16x16 circuit, Hadamard's from the new 46), KLSW at 80
+gates with merged area **218.72 GE** (listed record 219.40; note
+doubling the published SarSye-involutory-16 area of 109.05 GE would
+imply 218.10 GE, so 218.72 GE improves the listed KLSW value but is
+not claimed as the best known construction), and ties on
+JeaPeySim-subfield (86) and 168_130 (82).
 
 On the seven genuinely 32-dimensional matrices, Stajic matches the gate
 records for AES MixColumns (97), BeiKraLea circulant (104), LiWang-32
@@ -290,9 +301,11 @@ and reports realized gates, merges (forest matching), GE, and depth.
 `python3 code/verify_all.py` checks all 24 gate-count circuits and
 asserts every merged-area value in Table 1 against the area witnesses
 in circuits/area/ and the two headline 32x32 area claims (KLSW
-218.72 GE, LiWang-involutory-32 243.06 GE), 2,000 randomized
-reconstructions each — 37 checks in total — so every published
-number has a checked witness. Explicit gate-level circuits (no reconstruction needed)
+218.72 GE, LiWang-involutory-32 243.06 GE) — 37 checks in total
+(500 randomized reconstructions for the 24 gate-count circuits,
+2,000 for the 13 area assertions) — so every published number has a
+checked witness. Table 1 area values are the best over both the area
+witness and the gate-count circuit for each matrix. Explicit gate-level circuits (no reconstruction needed)
 are in circuits/gate_level/. The verifier reports the minimum-gate and
 minimum-area reconstructions separately (min_gates vs ge), since the two
 optima need not coincide. Search reproduction commands and expected outcomes are in
@@ -452,12 +465,12 @@ Table 1: 16x16 depth-3 results. Gate counts are realized verifier counts; best a
 | LiWang involutory | 46 | 46 | 122.72 | 125.38 |
 | LiuSim circulant | 43 | 43 | 116.04 | 116.04 |
 | LiWang circulant | 43 | 43 | 116.04 | 116.04 |
-| SarSye Toeplitz | 42 | 42 | 111.37 | 116.04 |
+| SarSye Toeplitz | 42 | 42 | 111.37 | 112.70 |
 | SarSye involutory | 40 | 40 | 109.05 | 109.36 |
-| JeaPeySim | 43 | 43 | 111.71 | 117.71 |
+| JeaPeySim | 43 | 43 | 111.71 | 117.03 |
 | JeaPeySim involutory | 46 | 46 | 121.05 | 122.38 |
 
-Table 2: genuinely 32-dimensional matrices. GE shown is for the included gate-record circuit, not an area-optimized circuit, except LiWang involutory-32 whose area-optimized circuit ties 243.06 GE (Appendix B).
+Table 2: genuinely 32-dimensional matrices. GE shown is for the included gate-record circuit (e.g. LiWang involutory-32: 87 gates, 245.04 GE); a separate 89-gate area-optimized circuit ties 243.06 GE (Appendix B).
 
 | Matrix | Prev. gates | Stajic gates | Prev. area (GE) | GE of included circuit |
 |---|---:|---:|---:|---:|

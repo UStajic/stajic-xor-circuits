@@ -4,76 +4,87 @@
   "gates": 48,
   "merges": 14,
   "record": 122.72,
-  "diff": 2.66
+  "diff": 2.66,
+  "witness": "area"
  },
  "SmallAES": {
   "ge": 123.71,
   "gates": 47,
   "merges": 13,
   "record": 118.39,
-  "diff": 5.32
+  "diff": 5.32,
+  "witness": "area"
  },
  "SKOP15_16_Hadamard": {
   "ge": 122.72,
   "gates": 48,
   "merges": 16,
   "record": 122.38,
-  "diff": 0.34
+  "diff": 0.34,
+  "witness": "area"
  },
  "SKOP15_16_Involutory": {
   "ge": 125.38,
   "gates": 48,
   "merges": 14,
   "record": 122.72,
-  "diff": 2.66
+  "diff": 2.66,
+  "witness": "area"
  },
  "LiWang16_16_Involutory": {
   "ge": 125.38,
   "gates": 48,
   "merges": 14,
   "record": 122.72,
-  "diff": 2.66
+  "diff": 2.66,
+  "witness": "area"
  },
  "LiuSim16_16_Circulant": {
   "ge": 116.04,
   "gates": 44,
   "merges": 12,
   "record": 116.04,
-  "diff": 0.0
+  "diff": 0.0,
+  "witness": "area"
  },
  "LiWang16_16_Circulant": {
   "ge": 116.04,
   "gates": 44,
   "merges": 12,
   "record": 116.04,
-  "diff": 0.0
+  "diff": 0.0,
+  "witness": "area"
  },
  "SarSye16_16_Toeplitz": {
-  "ge": 116.04,
-  "gates": 44,
-  "merges": 12,
+  "ge": 112.7,
+  "gates": 42,
+  "merges": 10,
   "record": 111.37,
-  "diff": 4.67
+  "diff": 1.33,
+  "witness": "gate-count"
  },
  "SarSye16_16_Involutory": {
   "ge": 109.36,
   "gates": 40,
   "merges": 8,
   "record": 109.05,
-  "diff": 0.31
+  "diff": 0.31,
+  "witness": "area"
  },
  "JeaPeySim_16": {
-  "ge": 117.71,
-  "gates": 45,
-  "merges": 13,
+  "ge": 117.03,
+  "gates": 43,
+  "merges": 9,
   "record": 111.71,
-  "diff": 6.0
+  "diff": 5.32,
+  "witness": "gate-count"
  },
  "JeaPeySim_16_Involutory": {
   "ge": 122.38,
   "gates": 47,
   "merges": 14,
   "record": 121.05,
-  "diff": 1.33
+  "diff": 1.33,
+  "witness": "area"
  }
 }
