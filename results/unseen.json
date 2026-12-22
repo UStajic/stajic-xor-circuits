@@ -1,0 +1,154 @@
+{
+ "random16_0": {
+  "best_selection_cost": 47,
+  "best_seed": 5001,
+  "witness": "circuits/unseen/random16_0-5001.sel",
+  "verified": {
+   "n": 16,
+   "union_cost": 47,
+   "gates": 47,
+   "merges": 12,
+   "ge": 125.04,
+   "depth": 3,
+   "min_gates": 47,
+   "min_gates_ge": 125.04,
+   "min_ge_gates": 47
+  },
+  "naive_rowwise_gates": 81,
+  "greedy_cse_gates": 52,
+  "boyar_peralta_gates": 47
+ },
+ "random16_1": {
+  "best_selection_cost": 47,
+  "best_seed": 5001,
+  "witness": "circuits/unseen/random16_1-5001.sel",
+  "verified": {
+   "n": 16,
+   "union_cost": 47,
+   "gates": 46,
+   "merges": 12,
+   "ge": 122.04,
+   "depth": 3,
+   "min_gates": 46,
+   "min_gates_ge": 122.04,
+   "min_ge_gates": 46
+  },
+  "naive_rowwise_gates": 85,
+  "greedy_cse_gates": 47,
+  "boyar_peralta_gates": 43
+ },
+ "random16_2": {
+  "best_selection_cost": 50,
+  "best_seed": 5001,
+  "witness": "circuits/unseen/random16_2-5001.sel",
+  "verified": {
+   "n": 16,
+   "union_cost": 50,
+   "gates": 50,
+   "merges": 12,
+   "ge": 134.04,
+   "depth": 3,
+   "min_gates": 50,
+   "min_gates_ge": 134.04,
+   "min_ge_gates": 50
+  },
+  "naive_rowwise_gates": 86,
+  "greedy_cse_gates": 53,
+  "boyar_peralta_gates": 49
+ },
+ "random16_3": {
+  "best_selection_cost": 45,
+  "best_seed": 5001,
+  "witness": "circuits/unseen/random16_3-5001.sel",
+  "verified": {
+   "n": 16,
+   "union_cost": 45,
+   "gates": 45,
+   "merges": 11,
+   "ge": 120.37,
+   "depth": 3,
+   "min_gates": 45,
+   "min_gates_ge": 120.37,
+   "min_ge_gates": 45
+  },
+  "naive_rowwise_gates": 77,
+  "greedy_cse_gates": 47,
+  "boyar_peralta_gates": 45
+ },
+ "random16_4": {
+  "best_selection_cost": 47,
+  "best_seed": 5001,
+  "witness": "circuits/unseen/random16_4-5001.sel",
+  "verified": {
+   "n": 16,
+   "union_cost": 47,
+   "gates": 47,
+   "merges": 11,
+   "ge": 126.37,
+   "depth": 3,
+   "min_gates": 47,
+   "min_gates_ge": 126.37,
+   "min_ge_gates": 47
+  },
+  "naive_rowwise_gates": 78,
+  "greedy_cse_gates": 50,
+  "boyar_peralta_gates": 48
+ },
+ "random16_5": {
+  "best_selection_cost": 44,
+  "best_seed": 5001,
+  "witness": "circuits/unseen/random16_5-5001.sel",
+  "verified": {
+   "n": 16,
+   "union_cost": 44,
+   "gates": 44,
+   "merges": 10,
+   "ge": 118.7,
+   "depth": 3,
+   "min_gates": 44,
+   "min_gates_ge": 118.7,
+   "min_ge_gates": 44
+  },
+  "naive_rowwise_gates": 76,
+  "greedy_cse_gates": 47,
+  "boyar_peralta_gates": 42
+ },
+ "random16_6": {
+  "best_selection_cost": 45,
+  "best_seed": 5001,
+  "witness": "circuits/unseen/random16_6-5001.sel",
+  "verified": {
+   "n": 16,
+   "union_cost": 45,
+   "gates": 45,
+   "merges": 10,
+   "ge": 121.7,
+   "depth": 3,
+   "min_gates": 45,
+   "min_gates_ge": 121.7,
+   "min_ge_gates": 45
+  },
+  "naive_rowwise_gates": 77,
+  "greedy_cse_gates": 47,
+  "boyar_peralta_gates": 43
+ },
+ "random16_7": {
+  "best_selection_cost": 45,
+  "best_seed": 5001,
+  "witness": "circuits/unseen/random16_7-5001.sel",
+  "verified": {
+   "n": 16,
+   "union_cost": 45,
+   "gates": 45,
+   "merges": 14,
+   "ge": 116.38,
+   "depth": 3,
+   "min_gates": 45,
+   "min_gates_ge": 117.71,
+   "min_ge_gates": 45
+  },
+  "naive_rowwise_gates": 76,
+  "greedy_cse_gates": 48,
+  "boyar_peralta_gates": 48
+ }
+}

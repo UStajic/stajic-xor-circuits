@@ -1,0 +1,131 @@
+{
+ "real": {
+  "AES": {
+   "prev_record": 97,
+   "prev_area_record": 258.77,
+   "n": 32,
+   "union_cost": 97,
+   "gates": 97,
+   "merges": 18,
+   "ge": 267.06,
+   "depth": 3
+  },
+  "C_BeiKraLea16_32_Circulant": {
+   "prev_record": 104,
+   "prev_area_record": 264.12,
+   "n": 32,
+   "union_cost": 104,
+   "gates": 104,
+   "merges": 33,
+   "ge": 268.11,
+   "depth": 3
+  },
+  "FSE_LiWang16_32": {
+   "prev_record": 98,
+   "prev_area_record": 247.45,
+   "n": 32,
+   "union_cost": 98,
+   "gates": 98,
+   "merges": 32,
+   "ge": 251.44,
+   "depth": 3
+  },
+  "FSE_LiWang16_32_Involutory": {
+   "prev_record": 87,
+   "prev_area_record": 243.06,
+   "n": 32,
+   "union_cost": 87,
+   "gates": 87,
+   "merges": 12,
+   "ge": 245.04,
+   "depth": 3
+  },
+  "ToSC_SarSye16_32_Toeplitz": {
+   "prev_record": 101,
+   "prev_area_record": 259.45,
+   "n": 32,
+   "union_cost": 101,
+   "gates": 101,
+   "merges": 28,
+   "ge": 265.76,
+   "depth": 3
+  },
+  "FSE_LiuSim16_32_Circulant": {
+   "prev_record": 107,
+   "prev_area_record": 274.79,
+   "n": 32,
+   "union_cost": 107,
+   "gates": 107,
+   "merges": 33,
+   "ge": 277.11,
+   "depth": 3
+  },
+  "FSE_LiuSim16_32_Circulant_SFX": {
+   "prev_record": 106,
+   "prev_area_record": 274.79,
+   "n": 32,
+   "union_cost": 107,
+   "gates": 107,
+   "merges": 33,
+   "ge": 277.11,
+   "depth": 3
+  }
+ },
+ "decomposable": {
+  "Hadamard32_92": {
+   "matrix": "FSE_SKOP15_32_Hadamard",
+   "prev_record": 94,
+   "prev_area_record": 244.76,
+   "n": 32,
+   "union_cost": 92,
+   "gates": 92,
+   "merges": 12,
+   "ge": 260.04,
+   "depth": 3
+  },
+  "SKOPinv32_92": {
+   "matrix": "FSE_SKOP15_32_Involutory",
+   "prev_record": 94,
+   "prev_area_record": 250.42,
+   "n": 32,
+   "union_cost": 92,
+   "gates": 92,
+   "merges": 12,
+   "ge": 260.04,
+   "depth": 3
+  },
+  "KLSW_80": {
+   "matrix": "KLSW",
+   "prev_record": 80,
+   "prev_area_record": 219.4,
+   "n": 32,
+   "union_cost": 80,
+   "gates": 80,
+   "merges": 16,
+   "ge": 218.72,
+   "depth": 3
+  },
+  "JPSTsub_86": {
+   "matrix": "ePrint_JeaPeySim_32_Subfield",
+   "prev_record": 86,
+   "prev_area_record": 223.42,
+   "n": 32,
+   "union_cost": 86,
+   "gates": 86,
+   "merges": 18,
+   "ge": 234.06,
+   "depth": 3
+  },
+  "168_84": {
+   "matrix": "168_130",
+   "prev_record": 82,
+   "prev_area_record": 221.07,
+   "n": 32,
+   "union_cost": 84,
+   "gates": 82,
+   "merges": 16,
+   "ge": 224.72,
+   "depth": 3
+  }
+ }
+}

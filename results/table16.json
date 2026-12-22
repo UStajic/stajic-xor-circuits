@@ -1,0 +1,112 @@
+{
+ "JOLTIK": {
+  "prev_record": 46,
+  "prev_area_record": 122.72,
+  "n": 16,
+  "union_cost": 46,
+  "gates": 46,
+  "merges": 6,
+  "ge": 130.02,
+  "depth": 3
+ },
+ "SmallAES": {
+  "prev_record": 45,
+  "prev_area_record": 118.39,
+  "n": 16,
+  "union_cost": 45,
+  "gates": 45,
+  "merges": 6,
+  "ge": 127.02,
+  "depth": 3
+ },
+ "SKOP15_16_Hadamard": {
+  "prev_record": 47,
+  "prev_area_record": 122.38,
+  "n": 16,
+  "union_cost": 46,
+  "gates": 46,
+  "merges": 8,
+  "ge": 127.36,
+  "depth": 3
+ },
+ "SKOP15_16_Involutory": {
+  "prev_record": 46,
+  "prev_area_record": 122.72,
+  "n": 16,
+  "union_cost": 46,
+  "gates": 46,
+  "merges": 6,
+  "ge": 130.02,
+  "depth": 3
+ },
+ "LiWang16_16_Involutory": {
+  "prev_record": 46,
+  "prev_area_record": 122.72,
+  "n": 16,
+  "union_cost": 46,
+  "gates": 46,
+  "merges": 6,
+  "ge": 130.02,
+  "depth": 3
+ },
+ "LiuSim16_16_Circulant": {
+  "prev_record": 43,
+  "prev_area_record": 116.04,
+  "n": 16,
+  "union_cost": 43,
+  "gates": 43,
+  "merges": 9,
+  "ge": 117.03,
+  "depth": 3
+ },
+ "LiWang16_16_Circulant": {
+  "prev_record": 43,
+  "prev_area_record": 116.04,
+  "n": 16,
+  "union_cost": 43,
+  "gates": 43,
+  "merges": 7,
+  "ge": 119.69,
+  "depth": 3
+ },
+ "SarSye16_16_Toeplitz": {
+  "prev_record": 42,
+  "prev_area_record": 111.37,
+  "n": 16,
+  "union_cost": 42,
+  "gates": 42,
+  "merges": 10,
+  "ge": 112.7,
+  "depth": 3
+ },
+ "SarSye16_16_Involutory": {
+  "prev_record": 40,
+  "prev_area_record": 109.05,
+  "n": 16,
+  "union_cost": 40,
+  "gates": 40,
+  "merges": 7,
+  "ge": 110.69,
+  "depth": 3
+ },
+ "JeaPeySim_16": {
+  "prev_record": 43,
+  "prev_area_record": 111.71,
+  "n": 16,
+  "union_cost": 43,
+  "gates": 43,
+  "merges": 9,
+  "ge": 117.03,
+  "depth": 3
+ },
+ "JeaPeySim_16_Involutory": {
+  "prev_record": 46,
+  "prev_area_record": 121.05,
+  "n": 16,
+  "union_cost": 46,
+  "gates": 46,
+  "merges": 11,
+  "ge": 123.37,
+  "depth": 3
+ }
+}

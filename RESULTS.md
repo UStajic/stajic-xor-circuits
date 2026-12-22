@@ -1,0 +1,36 @@
+# Results (2026-12-22, Iris)
+
+Records: Taha & Reyhani-Masoleh summary.json best XOR2 / UMC area.
+All circuits independently verified (symbolic, depth 3, forest-matching merges).
+
+## Decomposable matrices (2 identical 16x16 blocks) — doubled results
+| Matrix | Block | Doubled | Listed record |
+|---|---|---:|---:|
+| SKOP Hadamard 32 | Hadamard-16 (46) | **92** | 94 |
+| SKOP involutory 32 | SKOP-inv-16/Joltik (46) | **92** | 94 |
+| KLSW | SarSye-inv-16 (40) | 80, area **218.72** | 80, 219.40 |
+| JeaPeySim subfield 32 | JeaPeySim-16 (43) | 86 | 86 |
+| 168_130 | unnamed 16 (41 realized) | 82 | 82 |
+
+## Real 32x32 gate benchmark (16 seeds, 20k sweeps, goal=record)
+AES 97: 15/16. BeiKraLea 104: 16/16. LiWang-32 98: 2/16.
+LiWang-inv 87: 16/16. Toeplitz-32 101: 3/16.
+LiuSim circulant 107: 0/16 (best 108); SFX variant 106: 0/16 (best 107).
+With cycle=128, beta 5->11, 60k sweeps: LiuSim 107 4/4, LiuSim-SFX 107 4/4.
+The SFX 106 record was seeded from SFX23's circuit (stage4fromsfx);
+LNS from 107 (subset 10 and 14, exact CP-SAT repair) did not find 106.
+
+Record-1 push (8 seeds, 60k sweeps): AES 96 0/8, BeiKraLea 103 0/8,
+LiWang-32 97 0/8, LiWang-inv 86 0/8, Toeplitz-32 100 0/8.
+AES 96 also 0/4 at 100k sweeps c128cold. CP-SAT cap-96: see report.
+
+## Area (exact GE, corrected counting; direct objective + polish)
+LiWang-inv **243.06 ties record**. AES 262.42 (+3.65), LiuSim-SFX 276.12
+(+1.33 after polish), LiuSim 279.12 (+4.33), Toeplitz 266.44 (+6.99),
+LiWang-32 254.78 (+7.33), BeiKraLea 274.11 (+9.99).
+
+## Corrected 16x16 area (merge bug fix)
+Earlier claimed area records retracted. Ties: both circulants 116.04,
+JeaPeySim-inv 121.05. Toeplitz 112.05 vs 111.37, Hadamard 122.72 vs
+122.38, SS-inv 109.36 vs 109.05, Joltik family 125.38 vs 122.72,
+JPST17 115.39 vs 111.71, SmallAES 123.71 vs 118.39.

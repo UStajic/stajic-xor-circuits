@@ -1,0 +1,368 @@
+{
+ "quick/SmallAES/xor2": {
+  "ok": true,
+  "gates_xor2": 47,
+  "gates_xor3": 0,
+  "depth": 3,
+  "umc_area": 141.0,
+  "stm_area": 156.51
+ },
+ "quick/SmallAES/umc180": {
+  "ok": true,
+  "gates_xor2": 15,
+  "gates_xor3": 16,
+  "depth": 3,
+  "umc_area": 119.72,
+  "stm_area": 124.51
+ },
+ "quick/JOLTIK/xor2": {
+  "ok": true,
+  "gates_xor2": 47,
+  "gates_xor3": 0,
+  "depth": 3,
+  "umc_area": 141.0,
+  "stm_area": 156.51
+ },
+ "quick/JOLTIK/umc180": {
+  "ok": true,
+  "gates_xor2": 23,
+  "gates_xor3": 12,
+  "depth": 3,
+  "umc_area": 125.04,
+  "stm_area": 132.51
+ },
+ "quick/SKOP15_16_Hadamard/xor2": {
+  "ok": true,
+  "gates_xor2": 47,
+  "gates_xor3": 0,
+  "depth": 3,
+  "umc_area": 141.0,
+  "stm_area": 156.51,
+  "exhaustive_ok": true
+ },
+ "quick/SKOP15_16_Hadamard/umc180": {
+  "ok": true,
+  "gates_xor2": 19,
+  "gates_xor3": 14,
+  "depth": 3,
+  "umc_area": 122.38,
+  "stm_area": 128.51
+ },
+ "quick/LiuSim16_16_Circulant/xor2": {
+  "ok": true,
+  "gates_xor2": 43,
+  "gates_xor3": 0,
+  "depth": 3,
+  "umc_area": 129.0,
+  "stm_area": 143.19,
+  "exhaustive_ok": true
+ },
+ "quick/LiuSim16_16_Circulant/umc180": {
+  "ok": true,
+  "gates_xor2": 20,
+  "gates_xor3": 12,
+  "depth": 3,
+  "umc_area": 116.04,
+  "stm_area": 122.52
+ },
+ "quick/LiWang16_16_Circulant/xor2": {
+  "ok": true,
+  "gates_xor2": 43,
+  "gates_xor3": 0,
+  "depth": 3,
+  "umc_area": 129.0,
+  "stm_area": 143.19,
+  "exhaustive_ok": true
+ },
+ "quick/LiWang16_16_Circulant/umc180": {
+  "ok": true,
+  "gates_xor2": 20,
+  "gates_xor3": 12,
+  "depth": 3,
+  "umc_area": 116.04,
+  "stm_area": 122.52
+ },
+ "quick/SarSye16_16_Toeplitz/xor2": {
+  "ok": true,
+  "gates_xor2": 42,
+  "gates_xor3": 0,
+  "depth": 3,
+  "umc_area": 126.0,
+  "stm_area": 139.86,
+  "exhaustive_ok": true
+ },
+ "quick/SarSye16_16_Toeplitz/umc180": {
+  "ok": true,
+  "gates_xor2": 14,
+  "gates_xor3": 15,
+  "depth": 3,
+  "umc_area": 112.05,
+  "stm_area": 116.52
+ },
+ "quick/JeaPeySim_16/xor2": {
+  "ok": true,
+  "gates_xor2": 43,
+  "gates_xor3": 0,
+  "depth": 3,
+  "umc_area": 129.0,
+  "stm_area": 143.19,
+  "exhaustive_ok": true
+ },
+ "quick/JeaPeySim_16/umc180": {
+  "ok": true,
+  "gates_xor2": 17,
+  "gates_xor3": 13,
+  "depth": 3,
+  "umc_area": 111.71,
+  "stm_area": 117.19
+ },
+ "quick/SKOP15_16_Involutory/xor2": {
+  "ok": true,
+  "gates_xor2": 47,
+  "gates_xor3": 0,
+  "depth": 3,
+  "umc_area": 141.0,
+  "stm_area": 156.51
+ },
+ "quick/SKOP15_16_Involutory/umc180": {
+  "ok": true,
+  "gates_xor2": 23,
+  "gates_xor3": 12,
+  "depth": 3,
+  "umc_area": 125.04,
+  "stm_area": 132.51
+ },
+ "quick/LiWang16_16_Involutory/xor2": {
+  "ok": true,
+  "gates_xor2": 48,
+  "gates_xor3": 0,
+  "depth": 3,
+  "umc_area": 144.0,
+  "stm_area": 159.84
+ },
+ "quick/LiWang16_16_Involutory/umc180": {
+  "ok": true,
+  "gates_xor2": 20,
+  "gates_xor3": 14,
+  "depth": 3,
+  "umc_area": 125.38,
+  "stm_area": 131.84
+ },
+ "quick/SarSye16_16_Involutory/xor2": {
+  "ok": true,
+  "gates_xor2": 40,
+  "gates_xor3": 0,
+  "depth": 3,
+  "umc_area": 120.0,
+  "stm_area": 133.2,
+  "exhaustive_ok": true
+ },
+ "quick/SarSye16_16_Involutory/umc180": {
+  "ok": true,
+  "gates_xor2": 21,
+  "gates_xor3": 10,
+  "depth": 3,
+  "umc_area": 109.7,
+  "stm_area": 116.53
+ },
+ "quick/JeaPeySim_16_Involutory/xor2": {
+  "ok": true,
+  "gates_xor2": 46,
+  "gates_xor3": 0,
+  "depth": 3,
+  "umc_area": 138.0,
+  "stm_area": 153.18,
+  "exhaustive_ok": true
+ },
+ "quick/JeaPeySim_16_Involutory/umc180": {
+  "ok": true,
+  "gates_xor2": 17,
+  "gates_xor3": 15,
+  "depth": 3,
+  "umc_area": 121.05,
+  "stm_area": 126.51
+ },
+ "standard/SmallAES/xor2": {
+  "ok": true,
+  "gates_xor2": 46,
+  "gates_xor3": 0,
+  "depth": 3,
+  "umc_area": 138.0,
+  "stm_area": 153.18
+ },
+ "standard/SmallAES/umc180": {
+  "ok": true,
+  "gates_xor2": 17,
+  "gates_xor3": 15,
+  "depth": 3,
+  "umc_area": 121.05,
+  "stm_area": 126.51
+ },
+ "standard/JOLTIK/xor2": {
+  "ok": true,
+  "gates_xor2": 47,
+  "gates_xor3": 0,
+  "depth": 3,
+  "umc_area": 141.0,
+  "stm_area": 156.51
+ },
+ "standard/JOLTIK/umc180": {
+  "ok": true,
+  "gates_xor2": 23,
+  "gates_xor3": 12,
+  "depth": 3,
+  "umc_area": 125.04,
+  "stm_area": 132.51
+ },
+ "standard/SKOP15_16_Hadamard/xor2": {
+  "ok": true,
+  "gates_xor2": 47,
+  "gates_xor3": 0,
+  "depth": 3,
+  "umc_area": 141.0,
+  "stm_area": 156.51,
+  "exhaustive_ok": true
+ },
+ "standard/SKOP15_16_Hadamard/umc180": {
+  "ok": true,
+  "gates_xor2": 19,
+  "gates_xor3": 14,
+  "depth": 3,
+  "umc_area": 122.38,
+  "stm_area": 128.51
+ },
+ "standard/LiuSim16_16_Circulant/xor2": {
+  "ok": true,
+  "gates_xor2": 43,
+  "gates_xor3": 0,
+  "depth": 3,
+  "umc_area": 129.0,
+  "stm_area": 143.19,
+  "exhaustive_ok": true
+ },
+ "standard/LiuSim16_16_Circulant/umc180": {
+  "ok": true,
+  "gates_xor2": 20,
+  "gates_xor3": 12,
+  "depth": 3,
+  "umc_area": 116.04,
+  "stm_area": 122.52
+ },
+ "standard/LiWang16_16_Circulant/xor2": {
+  "ok": true,
+  "gates_xor2": 43,
+  "gates_xor3": 0,
+  "depth": 3,
+  "umc_area": 129.0,
+  "stm_area": 143.19,
+  "exhaustive_ok": true
+ },
+ "standard/LiWang16_16_Circulant/umc180": {
+  "ok": true,
+  "gates_xor2": 20,
+  "gates_xor3": 12,
+  "depth": 2,
+  "umc_area": 116.04,
+  "stm_area": 122.52
+ },
+ "standard/SarSye16_16_Toeplitz/xor2": {
+  "ok": true,
+  "gates_xor2": 42,
+  "gates_xor3": 0,
+  "depth": 3,
+  "umc_area": 126.0,
+  "stm_area": 139.86,
+  "exhaustive_ok": true
+ },
+ "standard/SarSye16_16_Toeplitz/umc180": {
+  "ok": true,
+  "gates_xor2": 20,
+  "gates_xor3": 11,
+  "depth": 3,
+  "umc_area": 111.37,
+  "stm_area": 117.86
+ },
+ "standard/JeaPeySim_16/xor2": {
+  "ok": true,
+  "gates_xor2": 43,
+  "gates_xor3": 0,
+  "depth": 3,
+  "umc_area": 129.0,
+  "stm_area": 143.19,
+  "exhaustive_ok": true
+ },
+ "standard/JeaPeySim_16/umc180": {
+  "ok": true,
+  "gates_xor2": 17,
+  "gates_xor3": 13,
+  "depth": 3,
+  "umc_area": 111.71,
+  "stm_area": 117.19
+ },
+ "standard/SKOP15_16_Involutory/xor2": {
+  "ok": true,
+  "gates_xor2": 47,
+  "gates_xor3": 0,
+  "depth": 3,
+  "umc_area": 141.0,
+  "stm_area": 156.51
+ },
+ "standard/SKOP15_16_Involutory/umc180": {
+  "ok": true,
+  "gates_xor2": 23,
+  "gates_xor3": 12,
+  "depth": 3,
+  "umc_area": 125.04,
+  "stm_area": 132.51
+ },
+ "standard/LiWang16_16_Involutory/xor2": {
+  "ok": true,
+  "gates_xor2": 47,
+  "gates_xor3": 0,
+  "depth": 3,
+  "umc_area": 141.0,
+  "stm_area": 156.51
+ },
+ "standard/LiWang16_16_Involutory/umc180": {
+  "ok": true,
+  "gates_xor2": 23,
+  "gates_xor3": 12,
+  "depth": 3,
+  "umc_area": 125.04,
+  "stm_area": 132.51
+ },
+ "standard/SarSye16_16_Involutory/xor2": {
+  "ok": true,
+  "gates_xor2": 40,
+  "gates_xor3": 0,
+  "depth": 3,
+  "umc_area": 120.0,
+  "stm_area": 133.2,
+  "exhaustive_ok": true
+ },
+ "standard/SarSye16_16_Involutory/umc180": {
+  "ok": true,
+  "gates_xor2": 21,
+  "gates_xor3": 10,
+  "depth": 3,
+  "umc_area": 109.7,
+  "stm_area": 116.53
+ },
+ "standard/JeaPeySim_16_Involutory/xor2": {
+  "ok": true,
+  "gates_xor2": 46,
+  "gates_xor3": 0,
+  "depth": 3,
+  "umc_area": 138.0,
+  "stm_area": 153.18,
+  "exhaustive_ok": true
+ },
+ "standard/JeaPeySim_16_Involutory/umc180": {
+  "ok": true,
+  "gates_xor2": 17,
+  "gates_xor3": 15,
+  "depth": 3,
+  "umc_area": 121.05,
+  "stm_area": 126.51
+ }
+}
