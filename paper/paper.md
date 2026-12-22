@@ -79,7 +79,7 @@ output row; realized gates can be lower when forms go unused or when
 a form that is also an output is reused as that output's gate (the
 verifier reports the realized gate count).
 
-**Completeness (with one explicit caveat).** Claim: for every depth-≤3
+**Completeness under restricted circuit assumptions.** Claim: for every depth-≤3
 XOR2 circuit there is a selection whose cost C = n + |union of forms| is
 at most the circuit's gate count, *provided* no output signal is reused
 as an input to another output gate and every non-output gate has weight
@@ -131,7 +131,10 @@ and an exact infeasibility result for C (e.g. CP-SAT at a cap) would
 exists. All gate counts claimed in this paper are realized counts from
 the independent verifier, never selection costs.
 
-Merged area: a fan-out-1 gate feeding another gate can merge with it
+Merged area: merge optimization is exact for each reconstructed
+circuit (maximum matching, below), while the best area across
+randomized reconstructions is a sampled result. A fan-out-1 gate
+feeding another gate can merge with it
 into an XOR3 gate. Merges form a maximum matching on the forest of
 fan-out-1 non-output gates — chain merges are not realizable, a subtlety
 that invalidates naive bipartite-matching counts. We use UMC 180nm areas
@@ -272,7 +275,8 @@ remaining matrices found nothing; AES at 96 gates was neither found
 (0/8 at 60k sweeps, 0/4 at 100k) nor proven impossible (CP-SAT
 feasibility at cap 96: UNKNOWN after 30 minutes). On merged area,
 LiWang-involutory-32 ties the record exactly (243.06 GE); other matrices
-trail by 1.3–10 GE, indicating the singles proxy needs exact-area
+trail by 1.3–6.3 GE (best verified witnesses), indicating the singles
+proxy needs exact-area
 awareness at this size.
 
 ## 6. Generalization to unseen matrices
@@ -283,11 +287,13 @@ in matrices/unseen/) never used during development. Stajic (8 seeds,
 76–86 for naive row-wise implementation (mean 79.5 vs 46.1). Against
 stronger baselines (code/unseen_experiment.py): greedy common-
 subexpression elimination averages 48.9 gates and depth-unbounded
-Boyar–Peralta (best of 200 randomized tie-breaks) 45.6 — the latter
+a randomized Boyar–Peralta-inspired greedy heuristic (best of 200
+randomized tie-breaks; not a faithful implementation of the
+Boyar–Peralta distance-vector algorithm) 45.6 — the latter
 slightly below Stajic, as expected since it is not depth-constrained;
 Stajic's circuits are depth 3. Budgets are not matched and are reported
 for transparency (results/unseen_budgets.json): greedy CSE ~0.002 s per
-matrix, Boyar–Peralta ~36 s (200 Python trials), Stajic ~52 s (8 runs
+matrix, BP-inspired heuristic ~36 s (200 Python trials), Stajic ~52 s (8 runs
 of 20k sweeps, best taken). A matched-budget comparison is future work. All 64 run witnesses and logs are in
 circuits/unseen/ and results/unseen_logs.json, and the generation
 script regenerates matrices, witnesses, and baselines deterministically.

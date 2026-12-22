@@ -1,6 +1,6 @@
 # Reproduction guide
 
-You need: Python 3 (any recent version) and a C++17 compiler (g++ or clang++).
+You need: Python 3.10+ and a C++17 compiler (g++ or clang++; tested with Python 3.12, g++ 13.3).
 No internet, no packages for the main checks.
 
 ## 1. Check every claimed circuit (the proof) — 1 minute

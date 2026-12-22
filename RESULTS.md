@@ -24,10 +24,14 @@ Record-1 push (8 seeds, 60k sweeps): AES 96 0/8, BeiKraLea 103 0/8,
 LiWang-32 97 0/8, LiWang-inv 86 0/8, Toeplitz-32 100 0/8.
 AES 96 also 0/4 at 100k sweeps c128cold. CP-SAT cap-96: see report.
 
-## Area (exact GE, corrected counting; direct objective + polish)
-LiWang-inv **243.06 ties record**. AES 262.42 (+3.65), LiuSim-SFX 276.12
-(+1.33 after polish), LiuSim 279.12 (+4.33), Toeplitz 266.44 (+6.99),
-LiWang-32 254.78 (+7.33), BeiKraLea 274.11 (+9.99).
+## Area (exact GE, corrected counting; best verified witness)
+LiWang-inv **243.06 ties record**. LiuSim-SFX 276.12 (+1.33, polished
+witness), LiuSim 277.11 (+2.32, gate-count circuit), AES 262.42
+(+3.65, polished witness), BeiKraLea 268.11 (+3.99, gate-count
+circuit), LiWang-32 251.44 (+3.99, gate-count circuit), Toeplitz
+265.76 (+6.31, gate-count circuit). Earlier direct-objective sweep
+values (LiuSim 279.12, Toeplitz 266.44, LiWang-32 254.78, BeiKraLea
+274.11) were superseded by these better witnesses.
 
 ## 16x16 merged area (best verified witness per matrix; see results/area16_summary.json)
 Ties: both circulants 116.04. JeaPeySim-inv 122.38 vs 121.05,

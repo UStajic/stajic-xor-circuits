@@ -68,7 +68,7 @@ def main():
                             f'circuits/{circ}.sel', '2000'],
                            capture_output=True, text=True)
         v = _json.loads(p.stdout)
-        good = abs(v['ge'] - claimed) < 0.005
+        good = abs(v['ge'] - claimed) < 0.005 and v['depth'] <= 3
         ok &= good
         print(f"{'OK  ' if good else 'FAIL'} area32:{circ:29s} GE={v['ge']} (claimed {claimed})")
     print('ALL CIRCUITS VERIFIED' if ok else 'VERIFICATION FAILED')
