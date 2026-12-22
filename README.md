@@ -24,7 +24,9 @@ file, no pipeline stages.
   prior published circuit; Stajic reaches 107.
 - **32×32 decomposable** (two identical 16×16 blocks, reported
   separately): Hadamard-32 and SKOP-involutory-32 at **92 gates**
-  (listed 94); KLSW merged area **218.72 GE** (listed 219.40).
+  (listed 94); KLSW merged area **218.72 GE** (listed 219.40; doubling the published
+SarSye-involutory-16 area implies 218.10 GE, so this is not claimed
+as the best known construction — see paper Section 5).
 - **Compute:** in a same-machine head-to-head against the released
   Taha–Reyhani-Masoleh code (ePrint 2026/2980) indicates substantially
   lower observed computational effort; timing-methodology differences

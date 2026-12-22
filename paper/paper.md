@@ -62,7 +62,9 @@ experiments; a controlled comparison of computational efficiency
 remains future work (Appendix A).
 
 ## 2. Problem formulation
-Let M be n×n over GF(2), n ∈ {16, 32}, with row weights 3–8. A *form* is
+Let M be an n×n binary matrix over GF(2), n ∈ {16, 32}, with pairwise
+distinct rows of Hamming weight 3–8 (all benchmark matrices satisfy
+this). A *form* is
 a subset of inputs of weight 2, 3, or 4, computable at depth ≤ 2 (weight
 2 at depth 1; weights 3–4 as an XOR of a weight-2 form and one or two
 inputs, or of two weight-2 forms). An output row y of weight w is
@@ -233,7 +235,7 @@ beating ours on SmallScale, and our area ties/gaps are stated per matrix
 rather than folded into the gate-count comparison. On merged area we tie the best published
 values on both circulants (116.04 GE) and trail by 0.31–5.32 GE
 elsewhere (Table 1; every value is asserted by verify_all.py against
-the area witnesses in circuits/area/).
+the best verified witness per matrix; see Table 1 caption).
 
 Figure 1 (paper/figure1_convergence.png) shows best-cost traces for
 two reproduction runs: Hadamard-16 reaching 46 at sweep 3,299 and AES
@@ -300,7 +302,7 @@ reconstructs the circuit, checks it symbolically against the matrix,
 and reports realized gates, merges (forest matching), GE, and depth.
 `python3 code/verify_all.py` checks all 24 gate-count circuits and
 asserts every merged-area value in Table 1 against the area witnesses
-in circuits/area/ and the two headline 32x32 area claims (KLSW
+over both witness sets and the two headline 32x32 area claims (KLSW
 218.72 GE, LiWang-involutory-32 243.06 GE) — 37 checks in total
 (500 randomized reconstructions for the 24 gate-count circuits,
 2,000 for the 13 area assertions) — so every published number has a
@@ -409,7 +411,9 @@ times), verification.json (independent verification of all 44 competitor
 circuits).
 
 ## Appendix B: area witnesses
-Every claimed area number has a circuit file: circuits/area/*.sel
+Every claimed area number has a circuit file: the selected witness
+(gate-count circuit or circuits/area/*.sel, per
+results/area16_summary.json)
 (16×16 best-area selections, incl. the tied circulants and
 JeaPeySim-involutory; AES32.sel, LiuSimSFX32.sel at 32×32) plus
 circuits/FSE_LiWang16_32_Involutory_area.sel (243.06 GE, tying the
@@ -421,7 +425,9 @@ above the 121.05 GE record; it does not tie. The KLSW area result of
 The author reproduced the package on Kaggle's hosted CPU (separate
 from the development machine; this is author-led reproduction, not
 confirmation by an unrelated researcher): sha256sum -c clean; verify_all.py reported
-ALL CIRCUITS VERIFIED (24/24); the search found SKOP15 Hadamard at 46
+ALL CIRCUITS VERIFIED (24/24 in the archive revision reproduced
+there; the current package performs 37 checks including area
+assertions); the search found SKOP15 Hadamard at 46
 gates in 1.04 s (seed 8301, identical evaluation count 54,631,440 to the
 development machine, confirming per-seed determinism across hardware),
 AES MixColumns at 97 gates in 1.13 s (seed 8001), and LiuSim circulant
@@ -454,7 +460,7 @@ literature are depth-unrestricted and do not affect the depth-3 record.
 
 ## Tables
 
-Table 1: 16x16 depth-3 results. Gate counts are realized verifier counts; best area is from the separate area-optimized circuits in circuits/area/ (gate-optimal and area-optimal circuits differ). Bold = improves the previous record.
+Table 1: 16x16 depth-3 results. Gate counts are realized verifier counts; best area is the minimum verified merged area over the gate-count and area-optimized (circuits/area/) witnesses for each matrix, selected witness identified in results/area16_summary.json. Bold = improves the previous record.
 
 | Matrix | Prev. gates | Stajic gates | Prev. area (GE) | Stajic best area (GE) |
 |---|---:|---:|---:|---:|
