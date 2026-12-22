@@ -17,7 +17,8 @@ SKOP-inv-32 = 92, KLSW area = 218.72 GE, AES = 97.
     python3 code/prepare.py matrices/SKOP15_16_Hadamard.mat.txt opts_had
     ./stajic opts_had 8301 20000 46 had.sel
     python3 code/verify.py matrices/SKOP15_16_Hadamard.mat.txt had.sel 500
-Expected: solver reaches best 46 (seed 8301 verified; hit rate ~1 in 3 for the tuned configuration (10/32; default schedule 8/64)
+Expected: solver reaches best 46 (seed 8301 verified; hit rate ~1 in 3 for the tuned configuration, now the default (10/32;
+earlier untuned configuration 8/64)
 at 20k sweeps, see results/stats.json); verifier prints gates 46, depth 3.
 
 AES 32x32 (record 97):

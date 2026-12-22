@@ -9,7 +9,7 @@ out=[r'\documentclass[11pt]{article}',r'\usepackage[utf8]{inputenc}',r'\usepacka
 r'\title{The Stajic Algorithm: Boltzmann Coordinate Descent for Low-Depth XOR Circuits}',
 r'\author{Uglje\v{s}a Staji\'{c} \\ Independent researcher \\ ugljesa@faturify.com}',r'\date{December 2026}',r'\begin{document}',r'\maketitle']
 def esc(s):
-    s=re.sub(r'!\[[^\]]*\]\(([^)]+)\)',r'\\includegraphics[width=0.9\\textwidth]{\1}',s)
+    s=re.sub(r'!\[[^\]]*\]\(([^)]+)\)',r'@@FIG@@\1@@',s)
     s=s.replace('\\','\\textbackslash{}').replace('&','\\&').replace('%','\\%').replace('#','\\#').replace('_','\\_')
     s=re.sub(r'\*\*(.+?)\*\*',r'\\textbf{\1}',s); s=re.sub(r'`([^`]+)`',r'\\texttt{\1}',s)
     s=re.sub(r'(?<!\*)\*([^*]+)\*(?!\*)',r'\\textit{\1}',s)
@@ -17,6 +17,7 @@ def esc(s):
                 ('∪',r'$\cup$'),('∈',r'$\in$'),('·',r'$\cdot$'),('→',r'$\to$'),('≠',r'$\neq$'),
                 ('∝',r'$\propto$'),('β',r'$\beta$'),('≈',r'$\approx$'),
                 ('−','-'),('–','--'),('—','---'),('∎',r'$\blacksquare$')]: s=s.replace(a,b)
+    s=re.sub(r'@@FIG@@([^@]+)@@',lambda m:r'\includegraphics[width=0.9\textwidth]{'+m.group(1).replace(r'\_','_')+'}',s)
     return s
 skip=True; in_list=False; in_table=False
 for line in md:

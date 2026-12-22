@@ -205,7 +205,8 @@ Stajic matches all eleven published depth-3 XOR2 records and improves
 SKOP15 Hadamard to **46 gates** (published 47), verified exhaustively.
 Fresh-seed reliability (64 seeds, 20k sweeps, goal = record): JOLTIK
 55/64 (Wilson 95% CI [0.75, 0.93]), SmallScale AES 52/64 ([0.70, 0.89]),
-Hadamard-46 8/64 ([0.06, 0.23]) at the default schedule; the tuned
+Hadamard-46 8/64 ([0.06, 0.23]) under the earlier untuned
+configuration (v3m2); the tuned
 beta40 configuration reaches 10/32 ≈ 1 in 3 (results/stats.json), which
 is the configuration the reproduction guide's seed uses. (Statistics
 labels: 'beta40' denotes this tuned schedule — cycle = 64,
@@ -390,7 +391,8 @@ JeaPeySim-involutory; AES32.sel, LiuSimSFX32.sel at 32×32) plus
 circuits/FSE_LiWang16_32_Involutory_area.sel (243.06 GE, tying the
 record). JeaPeySim-involutory's area witness verifies at 122.38 GE,
 above the 121.05 GE record; it does not tie.
-circuits/KLSW_80.sel (218.72 GE). Verify any with code/verify.py.
+and circuits/KLSW_80.sel (218.72 GE). Verify any of these with
+code/verify.py.
 
 ## Appendix C: author-led reproduction on separate hardware (Kaggle, 2026-12-22)
 The author reproduced the package on Kaggle's hosted CPU (separate
