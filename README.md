@@ -69,7 +69,6 @@ PASS/FAIL output.
 | `competitor/` | Head-to-head protocol, commands, per-run digest, verification of all 44 competitor circuits |
 | `REPRODUCE.md` | Step-by-step reproduction guide |
 | `RESULTS.md` | Results summary |
-| `SUBMISSION.md` | Submission metadata and checklist |
 
 ## Honest caveats
 
