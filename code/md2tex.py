@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Convert paper/paper.md to paper/paper.tex (minimal, for this manuscript)."""
+"""Minimal markdown->LaTeX converter for this manuscript.
+NOTE: the distributed paper.tex is the authoritative LaTeX source;
+this script is a lightweight fallback and may not reproduce all
+formatting. It refuses to overwrite paper.tex with a stub."""
 import re
 md=open('paper/paper.md').read().splitlines()
 out=[r'\documentclass[11pt]{article}',r'\usepackage[utf8]{inputenc}',r'\usepackage[T1]{fontenc}',r'\usepackage{amsmath,amssymb,booktabs,hyperref}',
@@ -17,7 +20,7 @@ def esc(s):
 skip=True; in_list=False; in_table=False
 for line in md:
     if skip:
-        if line.startswith('**Ugljesa'): skip=False
+        if line.startswith('**Uglje'): skip=False
         continue
     if line.startswith('## Abstract'): out.append(r'\begin{abstract}'); continue
     if line.startswith('## '):
@@ -42,5 +45,8 @@ for line in md:
 if in_table: out.append(r'\end{tabular}')
 if in_list: out.append(r'\end{itemize}')
 out.append(r'\end{document}')
+if len(out) < 100:
+    raise SystemExit('md2tex: refusing to overwrite paper.tex with a stub '
+                     f'({len(out)} lines); manuscript start not found')
 open('paper/paper.tex','w').write('\n'.join(out)+'\n')
-print('tex ok')
+print('tex ok', len(out), 'lines')

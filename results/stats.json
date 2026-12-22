@@ -7,7 +7,7 @@
    0.212,
    0.434
   ],
-  "median_hit_sweep": 9864
+  "median_hit_sweep": 9744.0
  },
  "results/bench_main.csv:v2memory:JeaPeySim_16": {
   "hits": 64,
@@ -17,7 +17,7 @@
    0.943,
    1
   ],
-  "median_hit_sweep": 2726
+  "median_hit_sweep": 2654.5
  },
  "results/bench_main.csv:v2memory:JeaPeySim_16_Involutory": {
   "hits": 64,
@@ -27,7 +27,7 @@
    0.943,
    1
   ],
-  "median_hit_sweep": 1901
+  "median_hit_sweep": 1861.5
  },
  "results/bench_main.csv:v2memory:LiWang16_16_Circulant": {
   "hits": 63,
@@ -47,7 +47,7 @@
    0.381,
    0.619
   ],
-  "median_hit_sweep": 12792
+  "median_hit_sweep": 12192.0
  },
  "results/bench_main.csv:v2memory:LiuSim16_16_Circulant": {
   "hits": 62,
@@ -57,7 +57,7 @@
    0.893,
    0.991
   ],
-  "median_hit_sweep": 2815
+  "median_hit_sweep": 2747.0
  },
  "results/bench_main.csv:v2memory:SKOP15_16_Hadamard": {
   "hits": 0,
@@ -77,7 +77,7 @@
    0.212,
    0.434
   ],
-  "median_hit_sweep": 9864
+  "median_hit_sweep": 9744.0
  },
  "results/bench_main.csv:v2memory:SarSye16_16_Involutory": {
   "hits": 64,
@@ -87,7 +87,7 @@
    0.943,
    1
   ],
-  "median_hit_sweep": 784
+  "median_hit_sweep": 775.5
  },
  "results/bench_main.csv:v2memory:SarSye16_16_Toeplitz": {
   "hits": 60,
@@ -97,7 +97,7 @@
    0.85,
    0.975
   ],
-  "median_hit_sweep": 3287
+  "median_hit_sweep": 3143.5
  },
  "results/bench_main.csv:v2memory:SmallAES": {
   "hits": 7,
@@ -147,7 +147,7 @@
    0.893,
    0.991
   ],
-  "median_hit_sweep": 944
+  "median_hit_sweep": 943.5
  },
  "results/bench_main.csv:v2restart:LiWang16_16_Involutory": {
   "hits": 19,
@@ -207,7 +207,7 @@
    0.599,
    0.814
   ],
-  "median_hit_sweep": 2080
+  "median_hit_sweep": 1881.5
  },
  "results/bench_main.csv:v2restart:SmallAES": {
   "hits": 20,
@@ -217,7 +217,7 @@
    0.212,
    0.434
   ],
-  "median_hit_sweep": 6440
+  "median_hit_sweep": 6161.5
  },
  "results/bench_main.csv:v3m1:JOLTIK": {
   "hits": 0,
@@ -257,7 +257,7 @@
    0.025,
    0.15
   ],
-  "median_hit_sweep": 13376
+  "median_hit_sweep": 8336.0
  },
  "results/bench_main.csv:v3m1:LiWang16_16_Involutory": {
   "hits": 0,
@@ -317,7 +317,7 @@
    0.065,
    0.228
   ],
-  "median_hit_sweep": 16992
+  "median_hit_sweep": 16943.0
  },
  "results/bench_main.csv:v3m1:SmallAES": {
   "hits": 0,
@@ -347,7 +347,7 @@
    0.943,
    1
   ],
-  "median_hit_sweep": 545
+  "median_hit_sweep": 538.0
  },
  "results/bench_main.csv:v3m2:JeaPeySim_16_Involutory": {
   "hits": 64,
@@ -357,7 +357,7 @@
    0.943,
    1
   ],
-  "median_hit_sweep": 599
+  "median_hit_sweep": 594.0
  },
  "results/bench_main.csv:v3m2:LiWang16_16_Circulant": {
   "hits": 64,
@@ -367,7 +367,7 @@
    0.943,
    1
   ],
-  "median_hit_sweep": 619
+  "median_hit_sweep": 618.0
  },
  "results/bench_main.csv:v3m2:LiWang16_16_Involutory": {
   "hits": 59,
@@ -387,7 +387,7 @@
    0.943,
    1
   ],
-  "median_hit_sweep": 623
+  "median_hit_sweep": 615.5
  },
  "results/bench_main.csv:v3m2:SKOP15_16_Hadamard": {
   "hits": 8,
@@ -397,7 +397,7 @@
    0.065,
    0.228
   ],
-  "median_hit_sweep": 9130
+  "median_hit_sweep": 9054.0
  },
  "results/bench_main.csv:v3m2:SKOP15_16_Involutory": {
   "hits": 55,
@@ -417,7 +417,7 @@
    0.943,
    1
   ],
-  "median_hit_sweep": 410
+  "median_hit_sweep": 405.5
  },
  "results/bench_main.csv:v3m2:SarSye16_16_Toeplitz": {
   "hits": 64,
@@ -427,7 +427,7 @@
    0.943,
    1
   ],
-  "median_hit_sweep": 949
+  "median_hit_sweep": 947.5
  },
  "results/bench_main.csv:v3m2:SmallAES": {
   "hits": 52,
@@ -437,7 +437,7 @@
    0.7,
    0.889
   ],
-  "median_hit_sweep": 9840
+  "median_hit_sweep": 9782.0
  },
  "results/bench_final.csv:base:JOLTIK": {
   "hits": 31,
@@ -457,7 +457,7 @@
    0.893,
    1
   ],
-  "median_hit_sweep": 742
+  "median_hit_sweep": 688.5
  },
  "results/bench_final.csv:base:JeaPeySim_16_Involutory": {
   "hits": 32,
@@ -467,7 +467,7 @@
    0.893,
    1
   ],
-  "median_hit_sweep": 636
+  "median_hit_sweep": 627.5
  },
  "results/bench_final.csv:base:LiWang16_16_Circulant": {
   "hits": 32,
@@ -477,7 +477,7 @@
    0.893,
    1
   ],
-  "median_hit_sweep": 359
+  "median_hit_sweep": 353.5
  },
  "results/bench_final.csv:base:LiWang16_16_Involutory": {
   "hits": 29,
@@ -497,7 +497,7 @@
    0.893,
    1
   ],
-  "median_hit_sweep": 446
+  "median_hit_sweep": 397.0
  },
  "results/bench_final.csv:base:SKOP15_16_Hadamard": {
   "hits": 5,
@@ -527,7 +527,7 @@
    0.893,
    1
   ],
-  "median_hit_sweep": 441
+  "median_hit_sweep": 433.5
  },
  "results/bench_final.csv:base:SarSye16_16_Toeplitz": {
   "hits": 32,
@@ -537,7 +537,7 @@
    0.893,
    1
   ],
-  "median_hit_sweep": 942
+  "median_hit_sweep": 937.0
  },
  "results/bench_final.csv:base:SmallAES": {
   "hits": 24,
@@ -547,7 +547,7 @@
    0.579,
    0.867
   ],
-  "median_hit_sweep": 8128
+  "median_hit_sweep": 7999.5
  },
  "results/bench_final.csv:beta40:JOLTIK": {
   "hits": 31,
@@ -567,7 +567,7 @@
    0.893,
    1
   ],
-  "median_hit_sweep": 537
+  "median_hit_sweep": 474.5
  },
  "results/bench_final.csv:beta40:JeaPeySim_16_Involutory": {
   "hits": 32,
@@ -577,7 +577,7 @@
    0.893,
    1
   ],
-  "median_hit_sweep": 611
+  "median_hit_sweep": 609.5
  },
  "results/bench_final.csv:beta40:LiWang16_16_Circulant": {
   "hits": 32,
@@ -587,7 +587,7 @@
    0.893,
    1
   ],
-  "median_hit_sweep": 423
+  "median_hit_sweep": 412.5
  },
  "results/bench_final.csv:beta40:LiWang16_16_Involutory": {
   "hits": 30,
@@ -597,7 +597,7 @@
    0.799,
    0.983
   ],
-  "median_hit_sweep": 7527
+  "median_hit_sweep": 7524.5
  },
  "results/bench_final.csv:beta40:LiuSim16_16_Circulant": {
   "hits": 32,
@@ -607,7 +607,7 @@
    0.893,
    1
   ],
-  "median_hit_sweep": 365
+  "median_hit_sweep": 356.5
  },
  "results/bench_final.csv:beta40:SKOP15_16_Hadamard": {
   "hits": 10,
@@ -617,7 +617,7 @@
    0.18,
    0.486
   ],
-  "median_hit_sweep": 5729
+  "median_hit_sweep": 5115.0
  },
  "results/bench_final.csv:beta40:SKOP15_16_Involutory": {
   "hits": 31,
@@ -637,7 +637,7 @@
    0.893,
    1
   ],
-  "median_hit_sweep": 730
+  "median_hit_sweep": 725.5
  },
  "results/bench_final.csv:beta40:SarSye16_16_Toeplitz": {
   "hits": 32,
@@ -647,7 +647,7 @@
    0.893,
    1
   ],
-  "median_hit_sweep": 576
+  "median_hit_sweep": 574.5
  },
  "results/bench_final.csv:beta40:SmallAES": {
   "hits": 29,
@@ -687,7 +687,7 @@
    0.806,
    1
   ],
-  "median_hit_sweep": 636
+  "median_hit_sweep": 602.5
  },
  "results/bench32_off0.csv:bench32:FSE_LiWang16_32": {
   "hits": 2,
@@ -697,7 +697,7 @@
    0.035,
    0.36
   ],
-  "median_hit_sweep": 6714
+  "median_hit_sweep": 6006.0
  },
  "results/bench32_off0.csv:bench32:FSE_LiWang16_32_Involutory": {
   "hits": 16,
@@ -707,7 +707,7 @@
    0.806,
    1
   ],
-  "median_hit_sweep": 987
+  "median_hit_sweep": 984.5
  },
  "results/bench32_off0.csv:bench32:FSE_LiuSim16_32_Circulant": {
   "hits": 0,
@@ -757,7 +757,7 @@
    0.806,
    1
   ],
-  "median_hit_sweep": 1939
+  "median_hit_sweep": 1846.0
  },
  "results/bench32_off0.csv:bench32:ToSC_SarSye16_32_Toeplitz": {
   "hits": 3,
@@ -777,6 +777,6 @@
    0.806,
    1
   ],
-  "median_hit_sweep": 2070
+  "median_hit_sweep": 1893.0
  }
 }

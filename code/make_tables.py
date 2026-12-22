@@ -8,6 +8,7 @@ ePrint 2026/2980, summary.json (commit 2237261)."""
 import csv
 import json
 import math
+import statistics
 import subprocess
 from collections import defaultdict
 
@@ -105,7 +106,7 @@ def main():
             stats[f'{fn}:{cfg}:{mat}'] = {
                 'hits': k, 'runs': n, 'rate': round(k / n, 3) if n else None,
                 'wilson95': wilson(k, n),
-                'median_hit_sweep': sweeps[len(sweeps) // 2] if sweeps else None}
+                'median_hit_sweep': statistics.median(sweeps) if sweeps else None}
     json.dump(stats, open('results/stats.json', 'w'), indent=1)
     print(f'\nstats entries: {len(stats)} -> results/stats.json')
 
