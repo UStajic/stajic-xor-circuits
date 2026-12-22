@@ -278,8 +278,9 @@ matrix, Boyar–Peralta ~36 s (200 Python trials), Stajic ~52 s (8 runs
 of 20k sweeps, best taken). A matched-budget comparison is future work. All 64 run witnesses and logs are in
 circuits/unseen/ and results/unseen_logs.json, and the generation
 script regenerates matrices, witnesses, and baselines deterministically.
-No records exist for these matrices; the point is that the same untuned
-configuration produces depth-3 gate counts comparable to benchmark records on unseen inputs.
+No records exist for these matrices; the point is generalization: the
+same default configuration, without matrix-specific parameter tuning,
+produced verified depth-3 circuits on all eight unseen matrices.
 
 ## 7. Verification
 Every claimed circuit is included in `circuits/` as a selection file and
@@ -372,14 +373,16 @@ seconds; converting them to core-seconds uses an estimated core-scale
 factor of about 0.70 for this VM, which is an estimate, not a measurement.
 Stajic runs logged wall time only. We therefore report both
 normalizations (code/time_to_target.py, results/time_to_target.json):
-at the standard preset, over matrices where the competitor reached the
-record, the median ratio of competitor compute to Stajic expected
-time-to-target (tuned configuration, preparation included) is 363x.
-Note the Hadamard comparison uses unequal targets (competitor 47, the
-previously published record; Stajic 46, the new record); the other six
-comparisons use equal targets
-under the estimated core-second normalization and 964x under measured
-wall-sum. The core-scale factor varies by preset (quick ~0.70,
+at the standard preset, across the seven benchmark entries for which
+the competing implementation reached the previous record, the median
+ratio of competitor computational effort to Stajic expected
+time-to-target (tuned configuration, preparation included) was 363x
+under estimated core-second normalization and 964x under cumulative
+wall-time normalization. Six comparisons used identical gate-count
+targets; the Hadamard comparison used unequal targets (47 gates for
+the competitor, the previously published record; 46 for Stajic, the
+new record). Both ratios are exploratory estimates subject to the
+timing limitations below. The core-scale factor varies by preset (quick ~0.70,
 standard 0.19-0.38) because it absorbs different parallelism and
 contention in the logged runs, and wall-sum is cumulative per-run wall
 time, not elapsed wall-clock; both ratios are provisional estimates
