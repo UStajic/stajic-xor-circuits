@@ -1,0 +1,46 @@
+{
+ "matrix": "FSE_LiuSim16_32_Circulant_SFX",
+ "runs": [
+  {
+   "seed": 9801,
+   "config": "cycle=128 beta0=5.0 beta1=11.0",
+   "sweeps_budget": 60000,
+   "goal": 107,
+   "best": 107,
+   "evals": 456907392,
+   "seconds": 26.437,
+   "hit": true
+  },
+  {
+   "seed": 9802,
+   "config": "cycle=128 beta0=5.0 beta1=11.0",
+   "sweeps_budget": 60000,
+   "goal": 107,
+   "best": 107,
+   "evals": 8956913904,
+   "seconds": 341.732,
+   "hit": true
+  },
+  {
+   "seed": 9803,
+   "config": "cycle=128 beta0=5.0 beta1=11.0",
+   "sweeps_budget": 60000,
+   "goal": 107,
+   "best": 107,
+   "evals": 8377235136,
+   "seconds": 329.115,
+   "hit": true
+  },
+  {
+   "seed": 9804,
+   "config": "cycle=128 beta0=5.0 beta1=11.0",
+   "sweeps_budget": 60000,
+   "goal": 107,
+   "best": 108,
+   "evals": 8994240000,
+   "seconds": 339.563,
+   "hit": false
+  }
+ ],
+ "note": "Hard-matrix schedule runs; 3/4 reached 107, seed 9804 reached 108. Wall seconds on shared VM, 4 runs in parallel."
+}

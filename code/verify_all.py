@@ -58,6 +58,17 @@ def main():
         good = abs(v['ge'] - rec['ge']) < 0.005 and v['depth'] <= 3
         ok &= good
         print(f"{'OK  ' if good else 'FAIL'} area:{name:33s} GE={v['ge']} (claimed {rec['ge']})")
+    # Assert headline 32x32 area claims.
+    for circ, mat, claimed in [('KLSW_80', 'KLSW', 218.72),
+                               ('FSE_LiWang16_32_Involutory_area',
+                                'FSE_LiWang16_32_Involutory', 243.06)]:
+        p = subprocess.run(['python3', 'code/verify.py', f'matrices/{mat}.mat.txt',
+                            f'circuits/{circ}.sel', '2000'],
+                           capture_output=True, text=True)
+        v = _json.loads(p.stdout)
+        good = abs(v['ge'] - claimed) < 0.005
+        ok &= good
+        print(f"{'OK  ' if good else 'FAIL'} area32:{circ:29s} GE={v['ge']} (claimed {claimed})")
     print('ALL CIRCUITS VERIFIED' if ok else 'VERIFICATION FAILED')
     sys.exit(0 if ok else 1)
 

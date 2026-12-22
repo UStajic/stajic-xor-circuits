@@ -6,7 +6,8 @@ No internet, no packages for the main checks.
 ## 1. Check every claimed circuit (the proof) — 1 minute
 From the unzipped folder:
     python3 code/verify_all.py
-Expected: 24 lines starting with OK, ending with "ALL CIRCUITS VERIFIED".
+Expected: 37 lines starting with OK (24 gate-count circuits + 11 area
+witnesses + 2 headline 32x32 area claims), ending with "ALL CIRCUITS VERIFIED".
 This checks each circuit symbolically against its matrix and confirms the
 gate counts in the paper, including Hadamard-16 = 46, Hadamard-32 = 92,
 SKOP-inv-32 = 92, KLSW area = 218.72 GE, AES = 97.

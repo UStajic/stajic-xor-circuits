@@ -16,7 +16,7 @@ All circuits independently verified (symbolic, depth 3, forest-matching merges).
 AES 97: 15/16. BeiKraLea 104: 16/16. LiWang-32 98: 2/16.
 LiWang-inv 87: 16/16. Toeplitz-32 101: 3/16.
 LiuSim circulant 107: 0/16 (best 108); SFX variant 106: 0/16 (best 107).
-With cycle=128, beta 5->11, 60k sweeps: LiuSim 107 4/4, LiuSim-SFX 107 4/4.
+With cycle=128, beta 5->11, 60k sweeps: LiuSim 107 4/4 (results/liusim_hard_runs.json), LiuSim-SFX 107 3/4, one seed 108 (results/liusim_sfx_hard_runs.json).
 The SFX 106 record was seeded from SFX23's circuit (stage4fromsfx);
 LNS from 107 (subset 10 and 14, exact CP-SAT repair) did not find 106.
 

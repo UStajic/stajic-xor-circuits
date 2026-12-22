@@ -32,8 +32,8 @@ file, no pipeline stages.
   Typical reproduction runs find Hadamard-46 and AES-97 in about one
   second each on ordinary hosted CPUs.
 
-All circuits are included and independently verifiable. An independent
-reproduction on Kaggle (checksums, all 24 circuits, Hadamard/AES/LiuSim
+All circuits are included and independently verifiable. An author-led
+reproduction on separate hardware (Kaggle) (checksums, all 24 circuits, Hadamard/AES/LiuSim
 searches, table regeneration — ALL CHECKS PASSED) is public at
 https://www.kaggle.com/code/ugljesastajic/notebookc7d116c829
 
@@ -78,7 +78,7 @@ gates). The search does not credit output reuse. Decomposable and
 genuinely 32-dimensional results are always reported separately.
 Merged-area numbers use forest matching for XOR3 merges (chain merges
 are not realizable). Speedup ratios are provisional estimates pending
-independent reproduction. Details in the paper, Sections 2 and 4–5 and
+independent reproduction of the timing ratios. Details in the paper, Sections 2 and 4–5 and
 Appendix A.
 
 ## License

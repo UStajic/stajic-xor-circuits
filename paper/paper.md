@@ -65,9 +65,11 @@ with cancellation. This yields a finite set of *options* per row: sets of
 dependency sets of root-operand pairs (a, b) with a ⊕ b = y: the forms
 in the dependency trees of a and b. (XORing the whole dependency set does
 not in general give y; reconstruction follows the tree structure.) A *selection* picks one option per row; its cost
-is n + |union of chosen forms|, an upper bound on gate count that is
-tight when every chosen form is used in the reconstruction (the verifier
-reports the realized gate count, which can be lower).
+is n + |union of chosen forms|, an upper bound on gate count. It is
+tight when every chosen form is used and no form coincides with an
+output row; realized gates can be lower when forms go unused or when
+a form that is also an output is reused as that output's gate (the
+verifier reports the realized gate count).
 
 **Completeness (with one explicit caveat).** Claim: for every depth-≤3
 XOR2 circuit there is a selection whose cost C = n + |union of forms| is
@@ -103,17 +105,18 @@ such a form can appear in a selection; the limitation is representation
 and counting, not exclusion. If a circuit reuses an output signal as an
 input to another output gate, the reused output's gate is already paid
 for, but our cost C = n + |union| charges the row form again as an
-intermediate form, and reconstruction builds it as a separate gate.
-Selections therefore do not credit output reuse, and a circuit exploiting
-it could realize fewer gates than any selection cost we report. Output reuse does occur in practice: the included 168_130 gate-level
-circuit reuses two output signals as inputs to later output gates,
-which is part of how its selection cost 84 realizes 82 gates. The
-search objective does not credit this effect, so selections can
-understate what reconstruction achieves; we do not prove output reuse
-cannot help further. (ii) *Selection
+intermediate form. The search objective therefore does not credit
+output reuse, although reconstruction can realize it: when a chosen
+form equals an output row, that form's gate can serve as the output
+gate instead of being built twice. This occurs in the included
+168_130 circuit: all 52 selected forms are present, two of them also
+serve as outputs, and exactly those two reuses explain why selection
+cost 84 realizes 82 gates. A circuit exploiting output reuse can thus
+realize fewer gates than its selection cost; we do not prove output
+reuse cannot help further. (ii) *Selection
 cost vs realized cost*: C counts every chosen form, but reconstruction
-may leave some forms unused, so realized gates can be strictly less than
-C — e.g. our 168_130 selection has C = 84 and realizes 82 gates.
+may leave some forms unused, and output reuse (above) can save further
+gates, so realized gates can be strictly less than C.
 Consequently the search objective is an upper bound on realized cost,
 and an exact infeasibility result for C (e.g. CP-SAT at a cap) would
 **not** by itself prove that no circuit with that realized gate count
@@ -147,7 +150,7 @@ by an exact-area polish that re-optimizes rows against the true merged
 area. A seeded large-neighborhood search with exact CP-SAT repair and a
 CP-SAT gate-cap feasibility checker are included as auxiliary tools.
 
-Pseudocode (one run; parameters in Table 4):
+Pseudocode (one run; parameters below):
 
 ```
 enumerate options per row (prepare.py); elite = {}
@@ -167,7 +170,7 @@ for sweep s = 0 .. budget-1:
 return best selection
 ```
 
-Table 4: parameters. Score = 300*cost - bonus*singles + pen*max(0,
+Parameters. Score = 300·cost − bonus·singles + pen·max(0,
 cost-cap); pure gate count is bonus = pen = 0, the area variant uses
 bonus = 133 with a cap penalty.
 
@@ -208,10 +211,9 @@ code/make_tables.py into results/stats.json. In a same-machine
 head-to-head, Taha–Reyhani-Masoleh's released code reached the record on
 7 of 11 matrices at both quick and standard presets (missing SmallScale,
 Joltik/SKOP-involutory, LiWang-involutory; Hadamard only the old 47),
-using, at the standard preset, a median 363× Stajic's expected
-time-to-target under estimated core-second normalization, or 964×
-under measured wall-sum (tuned configuration; see Appendix A for the
-timing methodology and its limits). Gate count and merged area are reported separately
+with substantially higher observed computational effort (exploratory
+timing ratios and their methodological limitations are confined to
+Appendix A). Gate count and merged area are reported separately
 throughout: the competitor remains stronger on several area benchmarks,
 beating ours on SmallScale, and our area ties/gaps are stated per matrix
 rather than folded into the gate-count comparison. On merged area we tie the best published
@@ -298,7 +300,7 @@ unknown), and exact-area-aware search at 32×32.
 - [BP10] J. Boyar, R. Peralta. A new combinational logic minimization
   technique with applications to cryptology. SEA 2010, LNCS 6045:178–189.
   (Boyar–Peralta heuristic lineage; see also J. Boyar, R. Peralta, A
-  small depth-16 circuit for the AES S-box, ISW 2012, LNCS 7412:287–298.)
+  small depth-16 circuit for the AES S-box, IFIP SEC 2012, IFIP AICT 376:287–298.)
 - [SFX23] H. Shi, X. Feng, S. Xu. A framework with improved heuristics to
   optimize low-latency implementations of linear layers. IACR Trans.
   Symmetric Cryptol. 2023(4):489–510. doi:10.46586/tosc.v2023.i4.489-510.
@@ -323,9 +325,9 @@ unknown), and exact-area-aware search at 32×32.
   in GF(2^n) with applications to MDS matrices. CRYPTO 2016, LNCS
   9814:625–653. doi:10.1007/978-3-662-53018-4_23. (BeiKraLea circulant.)
 - [LS16] M. Liu, S. M. Sim. Lightweight MDS generalized circulant
-  matrices. FSE 2016, LNCS 9783:95–113. (LiuSim circulant.)
+  matrices. FSE 2016, LNCS 9783:101–120. (LiuSim circulant.)
 - [LW16] Y. Li, M. Wang. On the construction of lightweight circulant
-  involutory MDS matrices. FSE 2016, LNCS 9783:73–94. (LiWang circulant
+  involutory MDS matrices. FSE 2016, LNCS 9783:121–139. (LiWang circulant
   and involutory.)
 - [SS16] S. Sarkar, H. Syed. Lightweight diffusion layer: importance of
   Toeplitz matrices. IACR Trans. Symmetric Cryptol. 2016(1):95–113.
