@@ -48,3 +48,13 @@ The search uses established Gibbs sampling, simulated annealing, and
 iterated local search principles; see references [GG84], [KGV83],
 and [LMS03] in the paper. No third-party implementation of those
 techniques is included.
+
+## Redistribution terms
+
+Citation and provenance notes above do not by themselves establish
+permission to redistribute third-party material, and no such
+permission is claimed here. The applicable terms for the benchmark
+matrices and other third-party material should be confirmed with
+their original sources before redistributing the complete archive;
+users who need certainty should obtain the matrices from the
+original collections cited above.

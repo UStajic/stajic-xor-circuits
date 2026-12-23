@@ -1,4 +1,4 @@
-// Exact-area coordinate-descent polish of a selection (generic n <= 32).
+// Exact-area coordinate polish of a selection (generic n <= 32).
 // For each row, tries every option; scores the resulting form set by exact
 // XOR3-merged UMC area (best over R reconstructions; merges = maximum
 // matching on the forest of fan-out-1 non-output gates). Accepts strict

@@ -1,5 +1,5 @@
-// Stajic solver (generic n <= 32): Boltzmann (softmax) coordinate descent over
-// depth-3 XOR circuit decompositions, with elite-archive restarts.
+// Stajic solver (generic n <= 32): annealed Gibbs (Boltzmann/softmax coordinate
+// sampling) search over depth-3 XOR circuit decompositions, with elite-archive restarts.
 //
 //   score = 300*cost - BONUS*singles + PEN*max(0, cost-CAP)   [hundredths of GE]
 //   cost    = n + |union of intermediate forms|  (XOR2 gates at depth <= 3)

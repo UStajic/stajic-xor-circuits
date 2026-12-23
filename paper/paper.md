@@ -189,9 +189,11 @@ With all other rows fixed, this resampling is a single-site Gibbs
 (heat-bath) update [GG84]. β anneals cyclically between β0 and β1
 over a cycle of sweeps, in the simulated-annealing sense [KGV83]
 with periodic reheating; the best selection seen is kept in an elite
-archive, and after each cycle the search restarts from an elite
-perturbed by re-randomizing a fraction of rows, as in iterated
-local search [LMS03]. This combination — soft coordinate moves, cyclic reheating, elite
+archive. At the beginning of each cycle, when the elite archive is
+nonempty, the search restarts from a randomly selected elite
+solution, perturbed by re-randomizing each row independently with
+probability 1/perturb_den, with probability 2/3, and from a random
+selection otherwise, as in iterated local search [LMS03]. This combination — soft coordinate moves, cyclic reheating, elite
 restarts — is the core of the method. Hard matrices benefit from longer
 cycles and colder annealing (cycle = 128, β: 5 → 11); the default is
 cycle = 64, β: 4 → 9.
@@ -356,13 +358,16 @@ Every claimed circuit is included in `circuits/` as a selection file and
 can be checked independently of the search code: `code/verify.py`
 reconstructs the circuit, checks it symbolically against the matrix,
 and reports realized gates, merges (forest matching), GE, and depth.
-`python3 code/verify_all.py` checks all 24 gate-count circuits and
-asserts every merged-area value in Table 1 against the area witnesses
-over both witness sets and the two headline 32x32 area claims (KLSW
-218.72 GE, LiWang-involutory-32 243.06 GE) — 37 checks in total
-(500 randomized reconstructions for the 24 gate-count circuits,
-2,000 for the 13 area assertions) — so every published number has a
-checked witness. Table 1 area values are the best over both the area
+The automated verification suite (`python3 code/verify_all.py`,
+37 checks in total) checks all 24 benchmark gate-count circuits
+(500 randomized reconstructions each), asserts all eleven Table 1
+merged-area results against the area witnesses over both witness
+sets, and asserts the two headline 32x32 merged-area claims (KLSW
+218.72 GE, LiWang-involutory-32 243.06 GE; 2,000 randomized
+reconstructions for the 13 area assertions). Additional circuit
+witnesses (e.g. the supplementary AES-32 and LiuSim-SFX-32 area
+selections in circuits/area/) are supplied for independent
+verification with `code/verify.py`. Table 1 area values are the best over both the area
 witness and the gate-count circuit for each matrix. Explicit gate-level circuits (no reconstruction needed)
 are in circuits/gate_level/. The verifier reports the minimum-gate and
 minimum-area reconstructions separately (min_gates vs ge), since the two
@@ -371,8 +376,8 @@ optima need not coincide. Search reproduction commands and expected outcomes are
 archived at https://github.com/UStajic/stajic-xor-circuits.
 
 ## 8. Conclusion
-A single Boltzmann coordinate-descent search over a decomposition
-grammar produces competitive depth-3 XOR circuits across the evaluated
+A single annealed Gibbs search over a row-decomposition grammar
+produces competitive depth-3 XOR circuits across the evaluated
 benchmarks. It improves one listed 16×16 gate-count record and three
 decomposable 32×32 benchmark results, matches six of seven gate-count
 records on genuinely 32-dimensional matrices (the exception is the
@@ -485,7 +490,8 @@ times), verification.json (independent verification of all 44 competitor
 circuits).
 
 ## Appendix B: area witnesses
-Every claimed area number has a circuit file: the selected witness
+Every area number asserted by the verification suite has a circuit
+file: the selected witness
 (gate-count circuit or circuits/area/*.sel, per
 results/area16_summary.json)
 (16×16 best-area selections, incl. the tied circulants and
@@ -534,7 +540,11 @@ literature are depth-unrestricted and do not affect the depth-3 record.
 
 ## Tables
 
-Table 1: 16x16 depth-3 results. Gate counts are realized verifier counts; best area is the minimum verified merged area over the gate-count and area-optimized (circuits/area/) witnesses for each matrix, selected witness identified in results/area16_summary.json. Bold = improves the previous record.
+Table 1: 16x16 depth-3 results. Gate counts are realized verifier counts; best area is the minimum verified merged area over the gate-count and area-optimized (circuits/area/) witnesses for each matrix, selected witness identified in results/area16_summary.json. Bold = improves the previous record. Gate-count and best-area
+columns generally come from different circuits; for example, the
+Hadamard-16 gate-count circuit has 46 gates and 127.36 GE merged
+area, while a separate area-optimized circuit has 48 gates and
+122.72 GE.
 
 | Matrix | Prev. gates | Stajic gates | Prev. area (GE) | Stajic best area (GE) |
 |---|---:|---:|---:|---:|

@@ -6,7 +6,7 @@ this script is a lightweight fallback, writes paper/paper_fallback.tex
 import re
 md=open('paper/paper.md').read().splitlines()
 out=[r'\documentclass[11pt]{article}',r'\usepackage[utf8]{inputenc}',r'\usepackage[T1]{fontenc}',r'\usepackage{amsmath,amssymb,booktabs,hyperref,graphicx}',
-r'\title{The Stajic Algorithm: Boltzmann Coordinate Descent for Low-Depth XOR Circuits}',
+r'\title{Stajic: An Annealed Gibbs Search Algorithm for Low-Depth XOR Circuit Synthesis}',
 r'\author{Uglje\v{s}a Staji\'{c} \\ Independent researcher \\ ugljesa@faturify.com}',r'\date{December 2026}',r'\begin{document}',r'\maketitle']
 def esc(s):
     s=re.sub(r'!\[[^\]]*\]\(([^)]+)\)',r'@@FIG@@\1@@',s)
