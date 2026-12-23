@@ -1,6 +1,4 @@
-# The Stajic Algorithm
-
-**Boltzmann coordinate descent for low-depth XOR circuits**
+# Stajic: An Annealed Gibbs Search Algorithm for Low-Depth XOR Circuit Synthesis
 
 By [Uglješa Stajić](mailto:ugljesa@faturify.com) — Independent researcher
 
@@ -9,9 +7,11 @@ circuits (linear straight-line programs) for the linear layers of block
 ciphers. Each output row is decomposed into intermediate forms of weight
 2–4; a circuit is a choice of one decomposition per row, and its cost is
 the number of output gates plus the size of the union of chosen forms.
-The search performs Boltzmann (softmax) coordinate descent over rows,
-with cyclic temperature annealing and elite-archive restarts — one C++
-file, no pipeline stages.
+The search performs annealed Gibbs sampling (Boltzmann/softmax
+coordinate sampling) over rows, with cyclic temperature annealing
+and elite-archive restarts — established Gibbs sampling, simulated
+annealing and iterated-local-search principles integrated with a
+row-decomposition representation; one C++ file, no pipeline stages.
 
 ## Headline results
 
@@ -23,8 +23,10 @@ file, no pipeline stages.
   (107). The one exception is LiuSim-SFX 106, a record inherited from a
   prior published circuit; Stajic reaches 107.
 - **32×32 decomposable** (two identical 16×16 blocks, reported
-  separately): Hadamard-32 and SKOP-involutory-32 at **92 gates**
-  (listed 94); KLSW merged area **218.72 GE** (listed 219.40; doubling the published
+  separately; derived by doubling, not independent search):
+  Hadamard-32 **92 gates** (listed 94, from the new 16×16 circuit)
+  and SKOP-involutory-32 **92 gates** (listed 94, from a previously
+  known 16×16 circuit); KLSW merged area **218.72 GE** (listed 219.40; doubling the published
 SarSye-involutory-16 area implies 218.10 GE, so this is not claimed
 as the best known construction — see paper Section 5).
 - **Merged area:** matches the best published values on two of eleven
@@ -75,6 +77,7 @@ PASS/FAIL output.
 | `results/` | Machine-readable tables, hit-rate statistics, timing data |
 | `competitor/` | Head-to-head protocol, commands, per-run digest, verification of all 44 competitor circuits |
 | `REPRODUCE.md` | Step-by-step reproduction guide |
+| `THIRD_PARTY_NOTICES.md` | Provenance of externally sourced material |
 | `RESULTS.md` | Results summary |
 
 ## Honest caveats

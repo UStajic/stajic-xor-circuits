@@ -1,4 +1,4 @@
-# The Stajic Algorithm: Boltzmann Coordinate Descent for Low-Depth XOR Circuits
+# Stajic: An Annealed Gibbs Search Algorithm for Low-Depth XOR Circuit Synthesis
 
 **Uglješa Stajić** — Independent researcher — ugljesa@faturify.com — December 2026
 
@@ -8,18 +8,21 @@ low-depth XOR circuits (linear straight-line programs) for the linear
 layers of block ciphers. Each output row is decomposed into intermediate
 forms of weight 2–4; a circuit is a choice of one decomposition per row,
 and its cost is the number of output gates plus the size of the union of
-chosen forms. Stajic performs Boltzmann (softmax) coordinate descent over
-rows with an elite-archive restart mechanism and cyclic temperature
-annealing. On the full 16×16 SFX23 benchmark (eleven entries comprising
+chosen forms. Stajic performs annealed Gibbs search — Boltzmann (softmax)
+coordinate sampling over rows — with an elite-archive restart
+mechanism and cyclic temperature annealing. On the full 16×16 SFX23 benchmark (eleven entries comprising
 eight equivalence classes under row and column permutations) it matches
 every published depth-3 XOR2 record and improves one (SKOP15 Hadamard,
 46 vs 47 gates).
 At 32×32 it matches every published gate record on the genuinely
 32-dimensional matrices except one record inherited from a prior circuit,
 and improves the listed records on three matrices that decompose into two
-identical 16×16 blocks (Hadamard-32 and SKOP-involutory-32: 92 vs 94;
-KLSW merged area 218.72 vs the listed 219.40 GE, qualified in
-Section 5). Gate count and merged area trade off: on merged area Stajic
+identical 16×16 blocks, by doubling rather than by independent
+32-dimensional search (Hadamard-32: 92 vs 94, derived from the new
+16×16 circuit; SKOP-involutory-32: 92 vs 94, derived from a previously
+known 16×16 circuit; KLSW merged area 218.72 vs the listed 219.40 GE,
+qualified in Section 5 and not claimed as the best known construction).
+The Hadamard-16 improvement is the only new record found by search. Gate count and merged area trade off: on merged area Stajic
 matches the best published values on two of the eleven 16×16 entries
 (the two circulants) and trails the remaining nine, and on the seven
 genuinely 32-dimensional matrices it matches one published area value
@@ -28,7 +31,7 @@ the other six. All circuits are provided and independently
 verifiable with the included checker.
 
 **Keywords:** linear layers; XOR circuits; straight-line programs;
-low-latency implementation; Boltzmann sampling; coordinate descent;
+low-latency implementation; Gibbs sampling; simulated annealing;
 AES MixColumns; MDS matrices.
 
 ## 1. Introduction
@@ -46,12 +49,24 @@ paper preset.
 Related work falls into three lines: matrix construction (lightweight
 MDS matrices [SKOP15, BKL16, LS16, LW16, SS16, JPST17]), depth-unbounded
 SLP heuristics in the Boyar–Peralta lineage [BP10, KLSW17], and
-low-latency synthesis frameworks [SFX23, HILL26, TRM26]. The established
+low-latency synthesis frameworks [SFX23, HILL26, TRM26], including
+depth-constrained linear optimization (DCLO) [BFP19]. The established
 elements here are the decomposition grammar's ingredients (forms,
 cancellation, merged-area accounting); the contribution claimed is the
-search mechanism over that grammar — Boltzmann coordinate descent with
-cyclic reheating and elite-archive restarts — and the resulting
-record-class circuits. Note the benchmark
+search mechanism over that grammar — annealed Gibbs sampling over row
+choices with cyclic reheating and elite-archive restarts — and the
+resulting record-class circuits.
+
+We refer to the proposed method as the Stajic algorithm. Its
+probabilistic coordinate updates are a form of single-site Gibbs
+sampling (heat-bath updates) [GG84] driven by a simulated-annealing
+temperature schedule [KGV83], and its restart strategy draws on
+established elite-based iterated local search [LMS03]. The
+contribution of this work lies in their specific integration with a
+row-decomposition representation and a shared-intermediate-form
+objective for depth-constrained XOR circuit synthesis; we make no
+claim of originality for the underlying general-purpose stochastic
+optimization principles. Note the benchmark
 contains duplicate problems: the eleven 16x16 entries comprise ten
 distinct literal matrices and eight equivalence classes under
 independent row and column permutations (JOLTIK, SKOP15 involutory and
@@ -59,7 +74,7 @@ LiWang involutory are equivalent, as are the LiuSim and LiWang
 circulants).
 
 Stajic takes a different approach: an exact decomposition grammar per
-output row, searched by Boltzmann coordinate descent. The result is a
+output row, searched by annealed Gibbs sampling. The result is a
 single, simple algorithm — one C++ file, no stages — that achieves
 competitive circuit quality in our experiments; exploratory same-machine
 timing observations and their methodological limitations are reported
@@ -170,10 +185,13 @@ counts, and the next option is sampled from the softmax distribution
 P(option) ∝ exp(−β·delta/300), where delta is the score difference
 in units of 1/300 gate (score = 300·cost − bonus·singles + …), so
 that area-oriented tie-breaking terms can be added (see below).
-β anneals cyclically between β0 and β1 over a cycle of sweeps; the best
-selection seen is kept in an elite archive, and after each cycle the
-search restarts from an elite perturbed by re-randomizing a fraction of
-rows. This combination — soft coordinate moves, cyclic reheating, elite
+With all other rows fixed, this resampling is a single-site Gibbs
+(heat-bath) update [GG84]. β anneals cyclically between β0 and β1
+over a cycle of sweeps, in the simulated-annealing sense [KGV83]
+with periodic reheating; the best selection seen is kept in an elite
+archive, and after each cycle the search restarts from an elite
+perturbed by re-randomizing a fraction of rows, as in iterated
+local search [LMS03]. This combination — soft coordinate moves, cyclic reheating, elite
 restarts — is the core of the method. Hard matrices benefit from longer
 cycles and colder annealing (cycle = 128, β: 5 → 11); the default is
 cycle = 64, β: 4 → 9.
@@ -236,7 +254,10 @@ option set.
 ## 4. Results at 16×16
 Stajic matches all eleven published depth-3 XOR2 records (eleven
 entries, eight equivalence classes; Section 1) and improves
-SKOP15 Hadamard to **46 gates** (published 47), verified exhaustively.
+SKOP15 Hadamard to **46 gates** (published 47). The resulting
+46-gate circuit was verified for functional correctness and
+compliance with the depth-3 constraint by the included checker;
+no claim of global optimality is made.
 Fresh-seed reliability (64 seeds, 20k sweeps, goal = record): JOLTIK
 55/64 (Wilson 95% CI [0.75, 0.92]), SmallScale AES 52/64 ([0.70, 0.89]),
 Hadamard-46 8/64 ([0.06, 0.23]) under the earlier untuned
@@ -247,7 +268,7 @@ is the configuration the reproduction guide's seed uses. (Statistics
 labels: 'beta40' denotes this tuned schedule — cycle = 64,
 β: 4.0 → 9.0, now the implementation default; the label is historical
 and does not mean β → 40. 'v3m2' denotes the earlier untuned
-coordinate-descent schedule, and 'base' the original baseline.) Full hit rates, CIs, and median
+annealing schedule, and 'base' the original baseline.) Full hit rates, CIs, and median
 time-to-target (in sweeps) for every configuration are regenerated by
 code/make_tables.py into results/stats.json. In a same-machine
 head-to-head, Taha–Reyhani-Masoleh's released code reached the
@@ -364,6 +385,20 @@ Appendix A. Open problems: AES 96
 (existence unknown) and exact-area-aware search at 32×32.
 
 ## References
+- [GG84] S. Geman, D. Geman. Stochastic relaxation, Gibbs
+  distributions, and the Bayesian restoration of images. IEEE Trans.
+  Pattern Anal. Mach. Intell. 6(6):721–741, 1984.
+  doi:10.1109/TPAMI.1984.4767596. (Gibbs sampling / heat-bath updates.)
+- [KGV83] S. Kirkpatrick, C. D. Gelatt Jr., M. P. Vecchi. Optimization
+  by simulated annealing. Science 220(4598):671–680, 1983.
+  doi:10.1126/science.220.4598.671.
+- [LMS03] H. R. Lourenço, O. C. Martin, T. Stützle. Iterated local
+  search. In Handbook of Metaheuristics, Int. Ser. Oper. Res. Manage.
+  Sci. 57, Kluwer, 2003, pp. 320–353. doi:10.1007/0-306-48056-5_11.
+- [BFP19] J. Boyar, M. G. Find, R. Peralta. Small low-depth circuits
+  for cryptographic applications. Cryptogr. Commun. 11(1):109–127,
+  2019. doi:10.1007/s12095-018-0296-3. (Depth-constrained linear
+  optimization, DCLO.)
 - [BP10] J. Boyar, R. Peralta. A new combinational logic minimization
   technique with applications to cryptology. SEA 2010, LNCS 6049:178–189. doi:10.1007/978-3-642-13193-6_16.
   (Boyar–Peralta heuristic lineage; see also J. Boyar, R. Peralta, A
