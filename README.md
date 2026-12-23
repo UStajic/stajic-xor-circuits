@@ -27,12 +27,17 @@ file, no pipeline stages.
   (listed 94); KLSW merged area **218.72 GE** (listed 219.40; doubling the published
 SarSye-involutory-16 area implies 218.10 GE, so this is not claimed
 as the best known construction — see paper Section 5).
-- **Compute:** a same-machine head-to-head against the released
-  Taha–Reyhani-Masoleh code (ePrint 2026/2980) indicates substantially
-  lower observed computational effort; timing-methodology differences
-  limit direct quantitative comparison (paper, Appendix A).
-  Typical reproduction runs find Hadamard-46 and AES-97 in about one
-  second each on ordinary hosted CPUs.
+- **Merged area:** matches the best published values on two of eleven
+  16×16 entries (the circulants) and one of seven genuinely
+  32-dimensional matrices (LiWang-involutory-32); trails the rest.
+- **Compute:** exploratory same-machine timing observations against the
+  released Taha–Reyhani-Masoleh code (ePrint 2026/2980) are reported
+  with their methodological limitations in the paper, Appendix A.
+  Selected-seed author-led reproduction runs on Kaggle reached
+  Hadamard-46 in 1.04 s (seed 8301) and AES-97 in 1.13 s (seed 8001);
+  across seeds Hadamard-46 succeeds in 10/32 tuned runs (median
+  successful wall time 3.81 s) and AES-97 in 15/16 runs (median
+  successful time 5.09 s).
 
 All circuits are included and independently verifiable. An author-led
 reproduction on separate hardware (Kaggle) (checksums, all 24 circuits, Hadamard/AES/LiuSim
@@ -63,7 +68,7 @@ PASS/FAIL output.
 
 | Path | Contents |
 |---|---|
-| `paper/` | Manuscript (`paper.md`, `paper.tex`, `paper.pdf`, Figure 1) |
+| `paper/` | Manuscript (`paper.md`, `paper.tex`, `paper.typ`, `paper.pdf`, Figure 1) |
 | `code/` | Search (`stajic.cpp`), area polish, preparation, verifier, table/timing scripts |
 | `circuits/` | 24 claimed circuits, gate-level exports (`gate_level/`), area witnesses (`area/`), unseen-matrix witnesses |
 | `matrices/` | Benchmark matrices verbatim, plus unseen test matrices |

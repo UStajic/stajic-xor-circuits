@@ -10,17 +10,21 @@ forms of weight 2–4; a circuit is a choice of one decomposition per row,
 and its cost is the number of output gates plus the size of the union of
 chosen forms. Stajic performs Boltzmann (softmax) coordinate descent over
 rows with an elite-archive restart mechanism and cyclic temperature
-annealing. On the full 16×16 SFX23 benchmark it matches every published
-depth-3 XOR2 record and improves one (SKOP15 Hadamard, 46 vs 47 gates).
+annealing. On the full 16×16 SFX23 benchmark (eleven entries comprising
+eight equivalence classes under row and column permutations) it matches
+every published depth-3 XOR2 record and improves one (SKOP15 Hadamard,
+46 vs 47 gates).
 At 32×32 it matches every published gate record on the genuinely
 32-dimensional matrices except one record inherited from a prior circuit,
 and improves the listed records on three matrices that decompose into two
 identical 16×16 blocks (Hadamard-32 and SKOP-involutory-32: 92 vs 94;
 KLSW merged area 218.72 vs the listed 219.40 GE, qualified in
-Section 5). Preliminary same-machine experiments indicate competitive circuit
-quality with substantially lower observed computational effort;
-differences in timing methodology limit direct quantitative comparison
-between the implementations (Appendix A). All circuits are provided and independently
+Section 5). Gate count and merged area trade off: on merged area Stajic
+matches the best published values on two of the eleven 16×16 entries
+(the two circulants) and trails the remaining nine, and on the seven
+genuinely 32-dimensional matrices it matches one published area value
+(LiWang-involutory-32, via a separate area-optimized circuit) and trails
+the other six. All circuits are provided and independently
 verifiable with the included checker.
 
 **Keywords:** linear layers; XOR circuits; straight-line programs;
@@ -47,7 +51,7 @@ elements here are the decomposition grammar's ingredients (forms,
 cancellation, merged-area accounting); the contribution claimed is the
 search mechanism over that grammar — Boltzmann coordinate descent with
 cyclic reheating and elite-archive restarts — and the resulting
-record-class circuits at low computational effort. Note the benchmark
+record-class circuits. Note the benchmark
 contains duplicate problems: the eleven 16x16 entries comprise ten
 distinct literal matrices and eight equivalence classes under
 independent row and column permutations (JOLTIK, SKOP15 involutory and
@@ -57,9 +61,10 @@ circulants).
 Stajic takes a different approach: an exact decomposition grammar per
 output row, searched by Boltzmann coordinate descent. The result is a
 single, simple algorithm — one C++ file, no stages — that achieves
-competitive circuit quality with low observed running times in our
-experiments; a controlled comparison of computational efficiency
-remains future work (Appendix A).
+competitive circuit quality in our experiments; exploratory same-machine
+timing observations and their methodological limitations are reported
+in Appendix A, and a controlled comparison of computational efficiency
+remains future work.
 
 ## 2. Problem formulation
 Let M be an n×n binary matrix over GF(2), n ∈ {16, 32}, with pairwise
@@ -98,12 +103,29 @@ y_i by XORing all its elements (e.g. t1 = a⊕b, t2 = t1⊕c, y = t2⊕d:
 t1⊕t2⊕d = c⊕d ≠ y); reconstruction follows the dependency structure,
 which is exactly what prepare.py enumerates and verify.py rebuilds. F_i
 is therefore an enumerated option for row i. Cancellation inside an
-intermediate tree needs one normalization step: if a depth-2 gate
-computes t = p ⊕ q where p, q share an input, then t has weight ≤ 2 and
-is itself an input, a weight-2 form, or zero; replacing the subtree by
-that shallower signal does not increase gate count or depth, so we may
-assume every intermediate gate's form has the weight its depth suggests
-(weight 2 at depth 1, weight 3–4 at depth 2) and is in the grammar. The union over i of F_i is
+intermediate tree needs one normalization step, which we justify
+explicitly. Let a non-output depth-2 gate compute t = p ⊕ q, where p
+and q are each an input or a weight-2 form. If p and q share an input,
+the symmetric difference t = p △ q has weight ≤ 2, so t is zero, an
+input, or a weight-2 form — in each case computable at depth ≤ 1 (or
+not at all, if zero). Replace every use of t by that shallower signal:
+if t is an input or weight-2 form, its consumers keep their function
+and their depth does not increase, since the replacement has depth
+≤ 1 < 2 = depth(t); the gate computing t can then be deleted, and the
+gates computing p and q are kept only if used elsewhere, so the total
+gate count does not increase. If t = 0, each consumer s = t ⊕ r
+equals r, so s can be bypassed in favour of r (depth(s) ≥ depth(r),
+function preserved) and both t and s deleted; if s is an output gate,
+the output equals r, a depth-≤2 signal whose forms are already in the
+grammar, and the selection below still applies. Applying this
+bottom-up to every such gate yields a circuit of no greater gate
+count and depth in which every intermediate gate's form has the
+weight its depth suggests (weight 2 at depth 1, weight 3–4 at
+depth 2) and is in the grammar. This normalization is the only
+transformation used; no claim is made for circuits violating the two
+stated assumptions (output reuse, non-output gates of weight > 4 —
+the latter cannot occur at depth ≤ 2 in any case, since a depth-2
+signal is the XOR of two weight-≤2 signals). The union over i of F_i is
 a subset of {f(g) : g ∈ G}, so |union| ≤ |G| and
 C = n + |union| ≤ n + |G| = total gates. ∎
 
@@ -212,7 +234,8 @@ the binding constraint on hard matrices is annealing schedule, not the
 option set.
 
 ## 4. Results at 16×16
-Stajic matches all eleven published depth-3 XOR2 records and improves
+Stajic matches all eleven published depth-3 XOR2 records (eleven
+entries, eight equivalence classes; Section 1) and improves
 SKOP15 Hadamard to **46 gates** (published 47), verified exhaustively.
 Fresh-seed reliability (64 seeds, 20k sweeps, goal = record): JOLTIK
 55/64 (Wilson 95% CI [0.75, 0.92]), SmallScale AES 52/64 ([0.70, 0.89]),
@@ -227,12 +250,13 @@ and does not mean β → 40. 'v3m2' denotes the earlier untuned
 coordinate-descent schedule, and 'base' the original baseline.) Full hit rates, CIs, and median
 time-to-target (in sweeps) for every configuration are regenerated by
 code/make_tables.py into results/stats.json. In a same-machine
-head-to-head, Taha–Reyhani-Masoleh's released code reached the record on
-7 of 11 matrices at both quick and standard presets (missing SmallScale,
-Joltik/SKOP-involutory, LiWang-involutory; Hadamard only the old 47),
-with substantially higher observed computational effort (exploratory
-timing ratios and their methodological limitations are confined to
-Appendix A). Gate count and merged area are reported separately
+head-to-head, Taha–Reyhani-Masoleh's released code reached the
+previously published record on 7 of 11 entries at both quick and
+standard presets (missing SmallScale, Joltik/SKOP-involutory and
+LiWang-involutory, and reaching only the old 47 on Hadamard); against
+the updated records including Hadamard-46, the count is 6 of 11.
+Exploratory timing observations and their methodological limitations
+are confined to Appendix A. Gate count and merged area are reported separately
 throughout: the competitor remains stronger on several area benchmarks,
 beating ours on SmallScale, and our area ties/gaps are stated per matrix
 rather than folded into the gate-count comparison. On merged area we tie the best published
@@ -241,9 +265,14 @@ elsewhere (Table 1; every value is asserted by verify_all.py against
 the best verified witness per matrix; see Table 1 caption).
 
 Figure 1 (paper/figure1_convergence.png) shows best-cost traces for
-two reproduction runs: Hadamard-16 reaching 46 at sweep 3,299 and AES
-MixColumns reaching 97 at sweep 1,319, each in about one second on
-Kaggle (Appendix C).
+two selected-seed reproduction runs from the author-led Kaggle
+reproduction (Appendix C): Hadamard-16 reaching 46 at sweep 3,299
+(1.04 s, seed 8301) and AES MixColumns reaching 97 at sweep 1,319
+(1.13 s, seed 8001). These are individual selected seeds, not typical
+runtimes: across seeds, Hadamard-46 succeeds in 10/32 tuned runs at
+20k sweeps (median successful wall time 3.81 s on the development
+machine; results/bench_final.csv) and AES-97 in 15/16 runs (median
+successful time 5.09 s; results/bench32_off0.csv).
 
 ![Best cost vs sweep (log scale) for Hadamard-16 and AES MixColumns reproduction runs; dashed line = previous record.](figure1_convergence.png)
 
@@ -327,14 +356,16 @@ benchmarks. It improves one listed 16×16 gate-count record and three
 decomposable 32×32 benchmark results, matches six of seven gate-count
 records on genuinely 32-dimensional matrices (the exception is the
 seeded LiuSim-SFX 106), and matches two published 16×16 merged-area
-results and one 32×32 merged-area result. Preliminary timing
-experiments indicate promising computational efficiency, subject to
-the methodological limitations in Appendix A. Open problems: AES 96
+results and one 32×32 merged-area result; it trails the remaining
+published merged-area values (nine of eleven 16×16 entries, six of
+seven genuinely 32-dimensional matrices). Exploratory timing
+observations are reported with their methodological limitations in
+Appendix A. Open problems: AES 96
 (existence unknown) and exact-area-aware search at 32×32.
 
 ## References
 - [BP10] J. Boyar, R. Peralta. A new combinational logic minimization
-  technique with applications to cryptology. SEA 2010, LNCS 6045:178–189.
+  technique with applications to cryptology. SEA 2010, LNCS 6049:178–189. doi:10.1007/978-3-642-13193-6_16.
   (Boyar–Peralta heuristic lineage; see also J. Boyar, R. Peralta, A
   small depth-16 circuit for the AES S-box, IFIP SEC 2012, IFIP AICT 376:287–298.)
 - [SFX23] H. Shi, X. Feng, S. Xu. A framework with improved heuristics to
@@ -385,7 +416,9 @@ Same machine for both solvers: VM, 4 vCPU visible (~1.5 shared cores),
 Competitor: [TRM26] released code at commit 2237261, driven by slpd.py;
 presets quick (stage 1: 8 runs width 500; stages 2--4: 2 seeds) and
 standard (stage 1: 14 runs width 2000; stages 2--4: 4 seeds). The
-competitor reached the record on 7 of 11 matrices at each preset; it did
+competitor reached the previously published record on 7 of 11 entries
+at each preset (6 of 11 against the updated records including
+Hadamard-46); it did
 not reach it on SmallScale, Joltik/SKOP-involutory, or LiWang-involutory,
 and reached only the old 47 on Hadamard.
 

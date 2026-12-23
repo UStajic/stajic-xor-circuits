@@ -1,0 +1,224 @@
+#set document(title: "The Stajic Algorithm: Boltzmann Coordinate Descent for Low-Depth XOR Circuits", author: "Uglješa Stajić")
+#set page(paper: "a4", margin: 2.4cm, numbering: "1")
+#set text(font: "Libertinus Serif", size: 11pt, lang: "en")
+#set par(justify: true, leading: 0.65em)
+#set heading(numbering: "1.")
+#show heading.where(level: 1): it => block(above: 1.2em, below: 0.6em)[#text(size: 13pt, weight: "bold")[#it]]
+#align(center)[
+  #text(size: 17pt, weight: "bold")[The Stajic Algorithm: Boltzmann Coordinate Descent for Low-Depth XOR Circuits]
+  #v(0.6em)
+  #text(size: 12pt)[Uglješa Stajić]
+  #v(0.2em)
+  Independent researcher \
+  ugljesa\@faturify.com
+  #v(0.2em)
+  December 2026
+]
+#v(1em)
+#block(inset: (x: 1.2em))[
+  #align(center)[*Abstract*]
+  #v(0.4em)
+We present Stajic, a stochastic local-search algorithm for discovering low-depth XOR circuits (linear straight-line programs) for the linear layers of block ciphers. Each output row is decomposed into intermediate forms of weight 2--4; a circuit is a choice of one decomposition per row, and its cost is the number of output gates plus the size of the union of chosen forms. Stajic performs Boltzmann (softmax) coordinate descent over rows with an elite-archive restart mechanism and cyclic temperature annealing. On the full 16×16 SFX23 benchmark (eleven entries comprising eight equivalence classes under row and column permutations) it matches every published depth-3 XOR2 record and improves one (SKOP15 Hadamard, 46 vs 47 gates). At 32×32 it matches every published gate record on the genuinely 32-dimensional matrices except one record inherited from a prior circuit, and improves the listed records on three matrices that decompose into two identical 16×16 blocks (Hadamard-32 and SKOP-involutory-32: 92 vs 94; KLSW merged area 218.72 vs the listed 219.40 GE, qualified in Section 5). Gate count and merged area trade off: on merged area Stajic matches the best published values on two of the eleven 16×16 entries (the two circulants) and trails the remaining nine, and on the seven genuinely 32-dimensional matrices it matches one published area value (LiWang-involutory-32, via a separate area-optimized circuit) and trails the other six. All circuits are provided and independently verifiable with the included checker.
+
+#strong[Keywords:] linear layers; XOR circuits; straight-line programs; low-latency implementation; Boltzmann sampling; coordinate descent; AES MixColumns; MDS matrices.
+
+]
+#v(0.8em)
+= Introduction
+<introduction>
+The linear layer of a block cipher is a binary matrix M; implementing it in hardware or masked software requires an XOR circuit computing y = Mx. Two costs matter: gate count (area) and depth (latency). Depth-3 circuits for 16×16 and 32×32 cipher matrices have been studied by Boyar--Peralta style heuristics, by the SFX23 benchmark collection, and most recently by Taha and Reyhani-Masoleh, whose four-stage pipeline (beam search over near-ties of a depth-bounded Boyar--Peralta search, backward splitting, beam search, and large-neighborhood search) produced the current records at a cost of roughly 94 thread-hours for eleven 16×16 matrices at their paper preset.
+
+Related work falls into three lines: matrix construction (lightweight MDS matrices \[SKOP15, BKL16, LS16, LW16, SS16, JPST17\]), depth-unbounded SLP heuristics in the Boyar--Peralta lineage \[BP10, KLSW17\], and low-latency synthesis frameworks \[SFX23, HILL26, TRM26\]. The established elements here are the decomposition grammar's ingredients (forms, cancellation, merged-area accounting); the contribution claimed is the search mechanism over that grammar --- Boltzmann coordinate descent with cyclic reheating and elite-archive restarts --- and the resulting record-class circuits. Note the benchmark contains duplicate problems: the eleven 16x16 entries comprise ten distinct literal matrices and eight equivalence classes under independent row and column permutations (JOLTIK, SKOP15 involutory and LiWang involutory are equivalent, as are the LiuSim and LiWang circulants).
+
+Stajic takes a different approach: an exact decomposition grammar per output row, searched by Boltzmann coordinate descent. The result is a single, simple algorithm --- one C++ file, no stages --- that achieves competitive circuit quality in our experiments; exploratory same-machine timing observations and their methodological limitations are reported in Appendix A, and a controlled comparison of computational efficiency remains future work.
+
+= Problem formulation
+<problem-formulation>
+Let M be an n×n binary matrix over GF(2), n ∈ {16, 32}, with pairwise distinct rows of Hamming weight 3--8 (all benchmark matrices satisfy this). A #emph[form] is a subset of inputs of weight 2, 3, or 4, computable at depth ≤ 2 (weight 2 at depth 1; weights 3--4 as an XOR of a weight-2 form and one or two inputs, or of two weight-2 forms). An output row y of weight w is computed at depth ≤ 3 as the XOR of two depth-≤2 quantities, possibly with cancellation. This yields a finite set of #emph[options] per row: sets of dependency sets of root-operand pairs (a, b) with a ⊕ b = y: the forms in the dependency trees of a and b. (XORing the whole dependency set does not in general give y; reconstruction follows the tree structure.) A #emph[selection] picks one option per row; its cost is n + |union of chosen forms|, an upper bound on gate count. It is tight when every chosen form is used and no form coincides with an output row; realized gates can be lower when forms go unused or when a form that is also an output is reused as that output's gate (the verifier reports the realized gate count).
+
+#strong[Completeness under restricted circuit assumptions.] Claim: for every depth-≤3 XOR2 circuit there is a selection whose cost C = n + |union of forms| is at most the circuit's gate count, #emph[provided] no output signal is reused as an input to another output gate and every non-output gate has weight ≤ 4. Proof sketch: an output gate computes y = a ⊕ b with depth(a), depth(b) ≤ 2. A depth-1 signal has weight 2; a depth-2 signal is the XOR of two weight-≤2 signals, hence weight ≤ 4, and is a form (or an input, or a weight-2 form). Cancellation is included: a and b may share inputs, so y = a ⊕ b with |a|, |b| ≤ 4 and a △ b = y is enumerated among the options. Formally: let G be the set of non-output gates, each computing a form f(g) of weight ≤ 4. For row i, the output gate combines two root operands $a_i$, $b_i$ with $a_i$ ⊕ $b_i$ = $y_i$ (cancellation included). Let $F_i$ be the set of forms of all non-output gates in the dependency trees of $a_i$ and $b_i$ --- the root operands themselves when they are gates, plus the weight-2 sub-forms they are built from. Note $F_i$ does #strong[not] reconstruct $y_i$ by XORing all its elements (e.g.~t1 = a⊕b, t2 = t1⊕c, y = t2⊕d: t1⊕t2⊕d = c⊕d ≠ y); reconstruction follows the dependency structure, which is exactly what prepare.py enumerates and verify.py rebuilds. $F_i$ is therefore an enumerated option for row i. Cancellation inside an intermediate tree needs one normalization step, which we justify explicitly. Let a non-output depth-2 gate compute t = p ⊕ q, where p and q are each an input or a weight-2 form. If p and q share an input, the symmetric difference t = p △ q has weight ≤ 2, so t is zero, an input, or a weight-2 form --- in each case computable at depth ≤ 1 (or not at all, if zero). Replace every use of t by that shallower signal: if t is an input or weight-2 form, its consumers keep their function and their depth does not increase, since the replacement has depth ≤ 1 \< 2 = depth(t); the gate computing t can then be deleted, and the gates computing p and q are kept only if used elsewhere, so the total gate count does not increase. If t = 0, each consumer s = t ⊕ r equals r, so s can be bypassed in favour of r (depth(s) ≥ depth(r), function preserved) and both t and s deleted; if s is an output gate, the output equals r, a depth-≤2 signal whose forms are already in the grammar, and the selection below still applies. Applying this bottom-up to every such gate yields a circuit of no greater gate count and depth in which every intermediate gate's form has the weight its depth suggests (weight 2 at depth 1, weight 3--4 at depth 2) and is in the grammar. This normalization is the only transformation used; no claim is made for circuits violating the two stated assumptions (output reuse, non-output gates of weight \> 4 --- the latter cannot occur at depth ≤ 2 in any case, since a depth-2 signal is the XOR of two weight-≤2 signals). The union over i of $F_i$ is a subset of {f(g) : g ∈ G}, so |union| ≤ |G| and C = n + |union| ≤ n + |G| = total gates. ∎
+
+Two cases fall outside the claim. (i) #emph[Output reuse];: prepare.py does not exclude forms equal to another output row, so such a form can appear in a selection; the limitation is representation and counting, not exclusion. If a circuit reuses an output signal as an input to another output gate, the reused output's gate is already paid for, but our cost C = n + |union| charges the row form again as an intermediate form. The search objective therefore does not credit output reuse, although reconstruction can realize it: when a chosen form equals an output row, that form's gate can serve as the output gate instead of being built twice. This occurs in the included 168\_130 circuit: all 52 selected forms are present, two of them also serve as outputs, and exactly those two reuses explain why selection cost 84 realizes 82 gates. A circuit exploiting output reuse can thus realize fewer gates than its selection cost; we do not prove output reuse cannot help further. (ii) #emph[Selection cost vs realized cost];: C counts every chosen form, but reconstruction may leave some forms unused, and output reuse (above) can save further gates, so realized gates can be strictly less than C. Consequently the search objective is an upper bound on realized cost, and an exact infeasibility result for C (e.g.~CP-SAT at a cap) would #strong[not] by itself prove that no circuit with that realized gate count exists. All gate counts claimed in this paper are realized counts from the independent verifier, never selection costs.
+
+Merged area: merge optimization is exact for each reconstructed circuit (maximum matching, below), while the best area across randomized reconstructions is a sampled result. A fan-out-1 gate feeding another gate can merge with it into an XOR3 gate. Merges form a maximum matching on the forest of fan-out-1 non-output gates --- chain merges are not realizable, a subtlety that invalidates naive bipartite-matching counts. We use UMC 180nm areas (XOR2 = 3.00 GE, XOR3 = 4.67 GE; each merge saves 1.33 GE).
+
+= The Stajic algorithm
+<the-stajic-algorithm>
+State: one option per row, with form reference counts, current cost, and the number of #emph[single-use] forms. A sweep visits rows in random order. For row i, every option's exact delta cost is computed from reference counts, and the next option is sampled from the softmax distribution P(option) ∝ exp(−β·delta/300), where delta is the score difference in units of 1/300 gate (score = 300·cost − bonus·singles + …), so that area-oriented tie-breaking terms can be added (see below). β anneals cyclically between β0 and β1 over a cycle of sweeps; the best selection seen is kept in an elite archive, and after each cycle the search restarts from an elite perturbed by re-randomizing a fraction of rows. This combination --- soft coordinate moves, cyclic reheating, elite restarts --- is the core of the method. Hard matrices benefit from longer cycles and colder annealing (cycle = 128, β: 5 → 11); the default is cycle = 64, β: 4 → 9.
+
+An area variant scores selections by 300·cost − 133·singles + a penalty above a gate cap, trading gates for mergeable single-use forms, followed by an exact-area polish that re-optimizes rows against the true merged area. A seeded large-neighborhood search with exact CP-SAT repair and a CP-SAT gate-cap feasibility checker are included as auxiliary tools.
+
+Pseudocode (one run; parameters below):
+
+```
+enumerate options per row (prepare.py); elite = {}
+for sweep s = 0 .. budget-1:
+    if s mod cycle == 0:            # restart
+        with prob. 2/3 (if elite nonempty): start from a random elite,
+            re-randomizing each row independently with prob. 1/perturb_den
+        else: random selection
+    beta = beta0 + (beta1 - beta0) * (s mod cycle) / cycle
+    for rows i in random order:
+        remove row i's forms from reference counts
+        for each option o of row i: delta(o) = exact score change
+        sample new option with P(o) proportional to exp(-beta*delta/300)
+        add its forms to reference counts
+    if score improved: record best; stop if goal reached
+    if score <= best + 300 and phase mod 3 == 0: insert into elite (max 32)
+        # phase = s mod cycle, matching the implementation
+return best selection
+```
+
+Parameters. Score = 300·cost − bonus·singles + pen·max(0, cost-cap); pure gate count is bonus = pen = 0, the area variant uses bonus = 133 with a cap penalty.
+
+#figure(
+  align(center)[#table(
+    columns: (21.43%, 28.57%, 28.57%, 21.43%),
+    align: (auto,right,right,auto,),
+    table.header([Parameter], [Default], [Hard-matrix], [Meaning],),
+    table.hline(),
+    [cycle], [64], [128], [sweeps per annealing cycle / restart],
+    [beta0 -\> beta1], [4.0 -\> 9.0], [5.0 -\> 11.0], [inverse temperature range],
+    [elite size], [32], [32], [archived best selections],
+    [perturb\_den], [4], [4], [restart re-randomizes \~1/4 of rows],
+    [bonus / pen], [0 / 0], [0 / 0], [area-variant weights (133 / cap)],
+  )]
+  , kind: table
+  )
+
+Complexity: option enumeration is a one-time \~0.19 s per matrix at 16x16 (Section 4, Appendix A); options per row range from \~10^2 to \~10^4 (e.g.~Hadamard-16: 16,560 options total, max 1,035 per row; LiuSim-32: 147,744 total, max 11,313 per row). One sweep evaluates every option of every row once, each evaluation O(1) via reference counts (at most 6 forms per option), so a sweep is linear in the total option count; 20,000 sweeps is the standard budget.
+
+Ablation observations shaped the final design: restricting options to cancellation-free decompositions sharply degrades performance (mode 1 in earlier experiments reached records far less often than the unrestricted grammar), and neither option pruning (capping extra forms) nor a weight-3-form bonus helps at 32×32; the binding constraint on hard matrices is annealing schedule, not the option set.
+
+= Results at 16×16
+<results-at-1616>
+Stajic matches all eleven published depth-3 XOR2 records (eleven entries, eight equivalence classes; Section 1) and improves SKOP15 Hadamard to #strong[46 gates] (published 47), verified exhaustively. Fresh-seed reliability (64 seeds, 20k sweeps, goal = record): JOLTIK 55/64 (Wilson 95% CI \[0.75, 0.92\]), SmallScale AES 52/64 (\[0.70, 0.89\]), Hadamard-46 8/64 (\[0.06, 0.23\]) under the earlier untuned configuration (v3m2); the tuned beta40 configuration reaches 10/32 ≈ 1 in 3 (Wilson 95% CI \[0.18, 0.49\]; results/stats.json), which is the configuration the reproduction guide's seed uses. (Statistics labels: 'beta40' denotes this tuned schedule --- cycle = 64, β: 4.0 → 9.0, now the implementation default; the label is historical and does not mean β → 40. 'v3m2' denotes the earlier untuned coordinate-descent schedule, and 'base' the original baseline.) Full hit rates, CIs, and median time-to-target (in sweeps) for every configuration are regenerated by code/make\_tables.py into results/stats.json. In a same-machine head-to-head, Taha--Reyhani-Masoleh's released code reached the previously published record on 7 of 11 entries at both quick and standard presets (missing SmallScale, Joltik/SKOP-involutory and LiWang-involutory, and reaching only the old 47 on Hadamard); against the updated records including Hadamard-46, the count is 6 of 11. Exploratory timing observations and their methodological limitations are confined to Appendix A. Gate count and merged area are reported separately throughout: the competitor remains stronger on several area benchmarks, beating ours on SmallScale, and our area ties/gaps are stated per matrix rather than folded into the gate-count comparison. On merged area we tie the best published values on both circulants (116.04 GE) and trail by 0.31--5.32 GE elsewhere (Table 1; every value is asserted by verify\_all.py against the best verified witness per matrix; see Table 1 caption).
+
+Figure 1 (paper/figure1\_convergence.png) shows best-cost traces for two selected-seed reproduction runs from the author-led Kaggle reproduction (Appendix C): Hadamard-16 reaching 46 at sweep 3,299 (1.04 s, seed 8301) and AES MixColumns reaching 97 at sweep 1,319 (1.13 s, seed 8001). These are individual selected seeds, not typical runtimes: across seeds, Hadamard-46 succeeds in 10/32 tuned runs at 20k sweeps (median successful wall time 3.81 s on the development machine; results/bench\_final.csv) and AES-97 in 15/16 runs (median successful time 5.09 s; results/bench32\_off0.csv).
+
+#figure(image("figure1_convergence.png"),
+  caption: [
+    Best cost vs sweep (log scale) for Hadamard-16 and AES MixColumns reproduction runs; dashed line = previous record.
+  ]
+)
+
+= Results at 32×32
+<results-at-3232>
+Decomposable and genuinely 32-dimensional matrices are reported in separate tables (results/table32.json: 'decomposable' vs 'real'); records on decomposable matrices follow from 16×16 results and are not claimed as 32-dimensional search achievements. Five of the twelve benchmark matrices decompose, under an input permutation, into two identical 16×16 blocks (Hadamard-32, SKOP-involutory-32, KLSW, JeaPeySim-subfield-32, 168\_130). Doubling the 16×16 results gives #strong[92 gates for Hadamard-32 and SKOP-involutory-32] (listed record 94; SKOP-involutory's 92 follows from the previously known 46-gate 16x16 circuit, Hadamard's from the new 46), KLSW at 80 gates with merged area #strong[218.72 GE] (listed record 219.40; note doubling the published SarSye-involutory-16 area of 109.05 GE would imply 218.10 GE, so 218.72 GE improves the listed KLSW value but is not claimed as the best known construction), and ties on JeaPeySim-subfield (86) and 168\_130 (82).
+
+On the seven genuinely 32-dimensional matrices, Stajic matches the gate records for AES MixColumns (97), BeiKraLea circulant (104), LiWang-32 (98), LiWang-involutory-32 (87), Toeplitz-32 (101), and LiuSim circulant (107, 4/4 seeds with the hard-matrix schedule; raw runs in results/liusim\_hard\_runs.json). The single exception is LiuSim-SFX at 106, a record seeded from SFX23's published circuit rather than found from the matrix; Stajic reached 107 in 3 of 4 hard-schedule seeds (results/liusim\_sfx\_hard\_runs.json) and seeded exact LNS did not close the last gate. Additional experiments targeting one fewer gate on all five remaining matrices found nothing; AES at 96 gates was neither found (0/8 at 60k sweeps, 0/4 at 100k) nor proven impossible (CP-SAT feasibility at cap 96: UNKNOWN after 30 minutes). On merged area, LiWang-involutory-32 ties the record exactly (243.06 GE); other matrices trail by 1.3--6.3 GE (best verified witnesses), indicating the singles proxy needs exact-area awareness at this size.
+
+= Generalization to unseen matrices
+<generalization-to-unseen-matrices>
+To check the method is not tuned to the benchmark, we generated eight random invertible 16×16 matrices (row weights 4--8, seed 424242, included in matrices/unseen/) never used during development. Stajic (8 seeds, 20k sweeps each) found verified depth-3 circuits of 44--50 gates, versus 76--86 for naive row-wise implementation (mean 79.5 vs 46.1). Against stronger baselines (code/unseen\_experiment.py): greedy common- subexpression elimination averages 48.9 gates and depth-unbounded a randomized Boyar--Peralta-inspired greedy heuristic (best of 200 randomized tie-breaks; not a faithful implementation of the Boyar--Peralta distance-vector algorithm) 45.6 --- the latter slightly below Stajic, as expected since it is not depth-constrained; Stajic's circuits are depth 3. Budgets are not matched and are reported for transparency (results/unseen\_budgets.json): greedy CSE \~0.002 s per matrix, BP-inspired heuristic \~36 s (200 Python trials), Stajic \~52 s (8 runs of 20k sweeps, best taken). A matched-budget comparison is future work. All 64 run witnesses and logs are in circuits/unseen/ and results/unseen\_logs.json, and the generation script regenerates matrices, witnesses, and baselines deterministically. No records exist for these matrices; the point is generalization: the same default configuration, without matrix-specific parameter tuning, produced verified depth-3 circuits on all eight unseen matrices.
+
+= Verification
+<verification>
+Every claimed circuit is included in `circuits/` as a selection file and can be checked independently of the search code: `code/verify.py` reconstructs the circuit, checks it symbolically against the matrix, and reports realized gates, merges (forest matching), GE, and depth. `python3 code/verify_all.py` checks all 24 gate-count circuits and asserts every merged-area value in Table 1 against the area witnesses over both witness sets and the two headline 32x32 area claims (KLSW 218.72 GE, LiWang-involutory-32 243.06 GE) --- 37 checks in total (500 randomized reconstructions for the 24 gate-count circuits, 2,000 for the 13 area assertions) --- so every published number has a checked witness. Table 1 area values are the best over both the area witness and the gate-count circuit for each matrix. Explicit gate-level circuits (no reconstruction needed) are in circuits/gate\_level/. The verifier reports the minimum-gate and minimum-area reconstructions separately (min\_gates vs ge), since the two optima need not coincide. Search reproduction commands and expected outcomes are in `REPRODUCE.md`. Code, circuits, matrices and this manuscript are archived at https:\/\/github.com/UStajic/stajic-xor-circuits.
+
+= Conclusion
+<conclusion>
+A single Boltzmann coordinate-descent search over a decomposition grammar produces competitive depth-3 XOR circuits across the evaluated benchmarks. It improves one listed 16×16 gate-count record and three decomposable 32×32 benchmark results, matches six of seven gate-count records on genuinely 32-dimensional matrices (the exception is the seeded LiuSim-SFX 106), and matches two published 16×16 merged-area results and one 32×32 merged-area result; it trails the remaining published merged-area values (nine of eleven 16×16 entries, six of seven genuinely 32-dimensional matrices). Exploratory timing observations are reported with their methodological limitations in Appendix A. Open problems: AES 96 (existence unknown) and exact-area-aware search at 32×32.
+
+#heading(numbering: none, level: 1)[References]
+<references>
+- \[BP10\] J. Boyar, R. Peralta. A new combinational logic minimization technique with applications to cryptology. SEA 2010, LNCS 6049:178--189. doi:10.1007/978-3-642-13193-6\_16. (Boyar--Peralta heuristic lineage; see also J. Boyar, R. Peralta, A small depth-16 circuit for the AES S-box, IFIP SEC 2012, IFIP AICT 376:287--298.)
+- \[SFX23\] H. Shi, X. Feng, S. Xu. A framework with improved heuristics to optimize low-latency implementations of linear layers. IACR Trans. Symmetric Cryptol. 2023(4):489--510. doi:10.46586/tosc.v2023.i4.489-510.
+- \[HILL26\] Y. Li, Y. Wei, L. Li, J. Guo. HILL: efficient low-latency implementations of linear layers via heuristic search. IACR Trans. Symmetric Cryptol. 2026(1):506--526. doi:10.46586/tosc.v2026.i1.506-526.
+- \[TRM26\] M. Taha, A. Reyhani-Masoleh. Ties, splits and neighborhoods: new area records for low-latency linear layers. Cryptology ePrint Archive 2026/2980, 2026-11-21. Code: github.com/Carleton-SCI/ low-latency-linear-layers (commit 2237261 used here).
+- \[Zhao26\] P. Zhao, Q. Liu, J. Chen, Q. Yu, C. Jia, M. Wang. Beyond stepwise transformation: MILP model for low-area implementations of linear layers. Cryptology ePrint Archive 2026/3077, 2026-11-27.
+- \[Vol26\] E. Volokitin. Breaking low-depth linear layer and ISO/IEC S-box circuit records via layer-wise shared-pair trees, DAG-adjacent value-set search, and 2,040-automorphism tower-field transfer. Cryptology ePrint Archive 2026/3315, 2026-12-11.
+- \[SKOP15\] S. M. Sim, K. Khoo, F. Oggier, T. Peyrin. Lightweight MDS involution matrices. FSE 2015, LNCS 9054:471--493. (Hadamard and involutory matrices; JOLTIK diffusion layer.)
+- \[BKL16\] C. Beierle, T. Kranz, G. Leander. Lightweight multiplication in GF(2^n) with applications to MDS matrices. CRYPTO 2016, LNCS 9814:625--653. doi:10.1007/978-3-662-53018-4\_23. (BeiKraLea circulant.)
+- \[LS16\] M. Liu, S. M. Sim. Lightweight MDS generalized circulant matrices. FSE 2016, LNCS 9783:101--120. (LiuSim circulant.)
+- \[LW16\] Y. Li, M. Wang. On the construction of lightweight circulant involutory MDS matrices. FSE 2016, LNCS 9783:121--139. (LiWang circulant and involutory.)
+- \[SS16\] S. Sarkar, H. Syed. Lightweight diffusion layer: importance of Toeplitz matrices. IACR Trans. Symmetric Cryptol. 2016(1):95--113. doi:10.13154/tosc.v2016.i1.95-113. (SarSye Toeplitz and involutory.)
+- \[JPST17\] J. Jean, T. Peyrin, S. M. Sim, J. Tourteaux. Optimizing implementations of lightweight building blocks. IACR Trans. Symmetric Cryptol. 2017(4):130--168. doi:10.13154/tosc.v2017.i4.130-168. (JeaPeySim matrices, incl.~subfield construction.)
+- \[KLSW17\] T. Kranz, G. Leander, K. Stoffelen, F. Wiemer. Shorter linear straight-line programs for MDS matrices. IACR Trans. Symmetric Cryptol. 2017(4):188--211. doi:10.13154/tosc.v2017.i4.188-211. (KLSW matrix; AES MixColumns 97-gate lineage.) Matrices are included verbatim in matrices/ as distributed with \[SFX23\]/\[TRM26\].
+
+#heading(numbering: none, level: 1)[Appendix A: head-to-head protocol and timing methodology]
+<appendix-a-head-to-head-protocol-and-timing-methodology>
+Same machine for both solvers: VM, 4 vCPU visible (\~1.5 shared cores), 7 GB RAM, g++ 13.3, Python 3.12. Both run single-threaded per run. Competitor: \[TRM26\] released code at commit 2237261, driven by slpd.py; presets quick (stage 1: 8 runs width 500; stages 2--4: 2 seeds) and standard (stage 1: 14 runs width 2000; stages 2--4: 4 seeds). The competitor reached the previously published record on 7 of 11 entries at each preset (6 of 11 against the updated records including Hadamard-46); it did not reach it on SmallScale, Joltik/SKOP-involutory, or LiWang-involutory, and reached only the old 47 on Hadamard.
+
+Timing normalization, stated plainly: competitor stage logs record wall seconds; converting them to core-seconds uses an estimated core-scale factor of about 0.70 for this VM, which is an estimate, not a measurement. Stajic runs logged wall time only. We therefore report both normalizations (code/time\_to\_target.py, results/time\_to\_target.json): at the standard preset, across the seven benchmark entries for which the competing implementation reached the previous record, the median ratio of competitor computational effort to Stajic expected time-to-target (tuned configuration, preparation included) was 363x under estimated core-second normalization and 964x under cumulative wall-time normalization. Six comparisons used identical gate-count targets; the Hadamard comparison used unequal targets (47 gates for the competitor, the previously published record; 46 for Stajic, the new record). Both ratios are exploratory estimates subject to the timing limitations below. The core-scale factor varies by preset (quick \~0.70, standard 0.19-0.38) because it absorbs different parallelism and contention in the logged runs, and wall-sum is cumulative per-run wall time, not elapsed wall-clock; both ratios are provisional estimates pending independent reproduction, not established speedups. Preparation cost for Stajic (prepare.py option enumeration) was measured at 0.19 s per matrix; it is included in the Stajic figures above and is a non-negligible fraction of the fastest (\~1 s) runs, though small next to the competitor totals. Raw artifacts in competitor/: PROTOCOL.md (full protocol), run\_taha.py (exact commands, idempotent), runs\_digest.txt (per-run log digest), comparison.json (per-matrix times), verification.json (independent verification of all 44 competitor circuits).
+
+#heading(numbering: none, level: 1)[Appendix B: area witnesses]
+<appendix-b-area-witnesses>
+Every claimed area number has a circuit file: the selected witness (gate-count circuit or circuits/area/\*.sel, per results/area16\_summary.json) (16×16 best-area selections, incl.~the tied circulants and JeaPeySim-involutory; AES32.sel, LiuSimSFX32.sel at 32×32) plus circuits/FSE\_LiWang16\_32\_Involutory\_area.sel (243.06 GE, tying the record). JeaPeySim-involutory's area witness verifies at 122.38 GE, above the 121.05 GE record; it does not tie. The KLSW area result of 218.72 GE is independently verifiable using circuits/KLSW\_80.sel.
+
+#heading(numbering: none, level: 1)[Appendix C: author-led reproduction on separate hardware (Kaggle, 2026-12-22)]
+<appendix-c-author-led-reproduction-on-separate-hardware-kaggle-2026-12-22>
+The author reproduced the package on Kaggle's hosted CPU (separate from the development machine; this is author-led reproduction, not confirmation by an unrelated researcher): sha256sum -c clean; verify\_all.py reported ALL CIRCUITS VERIFIED (24/24 in the archive revision reproduced there; the current package performs 37 checks including area assertions); the search found SKOP15 Hadamard at 46 gates in 1.04 s (seed 8301, identical evaluation count 54,631,440 to the development machine, confirming per-seed determinism across hardware), AES MixColumns at 97 gates in 1.13 s (seed 8001), and LiuSim circulant at 107 gates in 85.9 s with the hard-matrix schedule (seed 9801); make\_tables.py regenerated all tables matching this paper. Kaggle CPUs are shared/virtualized, so these timings support the seconds-scale claim but do not by themselves establish the Appendix A ratios. The saved notebook with full outputs is public at https:\/\/www.kaggle.com/code/ugljesastajic/notebookc7d116c829.
+
+#heading(numbering: none, level: 1)[Appendix D: literature check]
+<appendix-d-literature-check>
+Records compared against \[TRM26\] summary.json (2026-11-21) and cross-checked against \[SFX23\] and \[HILL26\]. A search of recent ePrint listings (December 2026, terms: linear layers, XOR circuits, low-latency) on 2026-12-22 found two later linear-layer papers, neither of which changes the depth-3 records compared here. \[Zhao26\] (2026/3077, 2026-11-27) is a low-area MILP transformation using two-, three- and four-input XOR gates in the STM 130 nm library (AES MixColumns 236.99 GE there); it is not a depth-3 XOR2/XOR3 result in the UMC 180 nm accounting used in this paper, so its areas are not directly comparable to Tables 1--3. \[Vol26\] (2026/3315, 2026-12-11) reports low-depth records on larger NIST linear benchmarks (mostly 64×64, and 32×32 matrices at depth 4--6); it does not report circuits for the SFX23 depth-3 problems in Tables 1--3, and no Hadamard-16, JOLTIK or AES MixColumns depth-3 result appears in it. Subject to those two distinctions, no later publication improving Hadamard-16 (47), the doubled 32×32 listings (94/94/219.40 GE), or the other cited records was found. AES 97 is also listed in NIST's AES circuit collection (added 2026); the 88-XOR MixColumns circuits in the recent bitsliced literature are depth-unrestricted and do not affect the depth-3 record.
+
+#heading(numbering: none, level: 1)[Tables]
+<tables>
+#block(breakable: false)[
+Table 1: 16x16 depth-3 results. Gate counts are realized verifier counts; best area is the minimum verified merged area over the gate-count and area-optimized (circuits/area/) witnesses for each matrix, selected witness identified in results/area16\_summary.json. Bold = improves the previous record.
+
+#figure(
+  align(center)[#table(
+    columns: (36%, 15%, 15%, 17%, 17%),
+    align: (auto,right,right,right,right,),
+    table.header([Matrix], [Prev. gates], [Stajic gates], [Prev. area (GE)], [Stajic best area (GE)],),
+    table.hline(),
+    [JOLTIK], [46], [46], [122.72], [125.38],
+    [SmallScale AES], [45], [45], [118.39], [123.71],
+    [SKOP15 Hadamard], [47], [#strong[46]], [122.38], [122.72],
+    [SKOP15 involutory], [46], [46], [122.72], [125.38],
+    [LiWang involutory], [46], [46], [122.72], [125.38],
+    [LiuSim circulant], [43], [43], [116.04], [116.04],
+    [LiWang circulant], [43], [43], [116.04], [116.04],
+    [SarSye Toeplitz], [42], [42], [111.37], [112.70],
+    [SarSye involutory], [40], [40], [109.05], [109.36],
+    [JeaPeySim], [43], [43], [111.71], [117.03],
+    [JeaPeySim involutory], [46], [46], [121.05], [122.38],
+  )]
+  , kind: table
+  )
+]
+
+#block(breakable: false)[
+Table 2: genuinely 32-dimensional matrices. GE shown is for the included gate-record circuit (e.g.~LiWang involutory-32: 87 gates, 245.04 GE); a separate 89-gate area-optimized circuit ties 243.06 GE (Appendix B).
+
+#figure(
+  align(center)[#table(
+    columns: (36%, 15%, 15%, 17%, 17%),
+    align: (auto,right,right,right,right,),
+    table.header([Matrix], [Prev. gates], [Stajic gates], [Prev. area (GE)], [GE of included circuit],),
+    table.hline(),
+    [AES MixColumns], [97], [97], [258.77], [267.06],
+    [BeiKraLea circulant], [104], [104], [264.12], [268.11],
+    [LiWang-32], [98], [98], [247.45], [251.44],
+    [LiWang involutory-32], [87], [87], [243.06], [245.04],
+    [Toeplitz-32], [101], [101], [259.45], [265.76],
+    [LiuSim circulant], [107], [107], [274.79], [277.11],
+    [LiuSim circulant (SFX)], [106], [107], [274.79], [277.11],
+  )]
+  , kind: table
+  )
+]
+
+#block(breakable: false)[
+Table 3: decomposable 32x32 matrices (two identical 16x16 blocks; results follow by doubling and are not claimed as 32-dimensional search achievements). Bold = improves the listed record.
+
+#figure(
+  align(center)[#table(
+    columns: (36%, 15%, 15%, 17%, 17%),
+    align: (auto,right,right,right,right,),
+    table.header([Matrix], [Listed gates], [Doubled gates], [Listed area (GE)], [GE of doubled circuit],),
+    table.hline(),
+    [Hadamard-32], [94], [#strong[92]], [244.76], [260.04],
+    [SKOP involutory-32], [94], [#strong[92]], [250.42], [260.04],
+    [KLSW], [80], [80], [219.40], [#strong[218.72]],
+    [JeaPeySim subfield-32], [86], [86], [223.42], [234.06],
+    [168\_130], [82], [82], [221.07], [224.72],
+  )]
+  , kind: table
+  )
+]
+
+Machine-readable versions: results/table16.json, results/table32.json, results/area16\_summary.json, regenerated by code/make\_tables.py.
