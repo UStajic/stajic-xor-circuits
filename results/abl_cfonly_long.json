@@ -1,0 +1,130 @@
+[
+ {
+  "matrix": "SKOP15_16_Hadamard",
+  "seed": 9101,
+  "sweeps": 306667,
+  "evals": 331200360,
+  "best": 48,
+  "hit": 0
+ },
+ {
+  "matrix": "SKOP15_16_Hadamard",
+  "seed": 9102,
+  "sweeps": 306667,
+  "evals": 331200360,
+  "best": 48,
+  "hit": 0
+ },
+ {
+  "matrix": "SKOP15_16_Hadamard",
+  "seed": 9103,
+  "sweeps": 306667,
+  "evals": 331200360,
+  "best": 48,
+  "hit": 0
+ },
+ {
+  "matrix": "SKOP15_16_Hadamard",
+  "seed": 9104,
+  "sweeps": 306667,
+  "evals": 331200360,
+  "best": 48,
+  "hit": 0
+ },
+ {
+  "matrix": "SKOP15_16_Hadamard",
+  "seed": 9105,
+  "sweeps": 306667,
+  "evals": 331200360,
+  "best": 48,
+  "hit": 0
+ },
+ {
+  "matrix": "SKOP15_16_Hadamard",
+  "seed": 9106,
+  "sweeps": 306667,
+  "evals": 331200360,
+  "best": 48,
+  "hit": 0
+ },
+ {
+  "matrix": "SKOP15_16_Hadamard",
+  "seed": 9107,
+  "sweeps": 306667,
+  "evals": 331200360,
+  "best": 48,
+  "hit": 0
+ },
+ {
+  "matrix": "SKOP15_16_Hadamard",
+  "seed": 9108,
+  "sweeps": 306667,
+  "evals": 331200360,
+  "best": 48,
+  "hit": 0
+ },
+ {
+  "matrix": "JOLTIK",
+  "seed": 9101,
+  "sweeps": 152000,
+  "evals": 273600000,
+  "best": 49,
+  "hit": 0
+ },
+ {
+  "matrix": "JOLTIK",
+  "seed": 9102,
+  "sweeps": 152000,
+  "evals": 273600000,
+  "best": 49,
+  "hit": 0
+ },
+ {
+  "matrix": "JOLTIK",
+  "seed": 9103,
+  "sweeps": 152000,
+  "evals": 273600000,
+  "best": 49,
+  "hit": 0
+ },
+ {
+  "matrix": "JOLTIK",
+  "seed": 9104,
+  "sweeps": 152000,
+  "evals": 273600000,
+  "best": 49,
+  "hit": 0
+ },
+ {
+  "matrix": "JOLTIK",
+  "seed": 9105,
+  "sweeps": 152000,
+  "evals": 273600000,
+  "best": 49,
+  "hit": 0
+ },
+ {
+  "matrix": "JOLTIK",
+  "seed": 9106,
+  "sweeps": 152000,
+  "evals": 273600000,
+  "best": 49,
+  "hit": 0
+ },
+ {
+  "matrix": "JOLTIK",
+  "seed": 9107,
+  "sweeps": 152000,
+  "evals": 273600000,
+  "best": 49,
+  "hit": 0
+ },
+ {
+  "matrix": "JOLTIK",
+  "seed": 9108,
+  "sweeps": 152000,
+  "evals": 273600000,
+  "best": 49,
+  "hit": 0
+ }
+]

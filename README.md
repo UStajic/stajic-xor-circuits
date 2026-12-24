@@ -32,6 +32,14 @@ as the best known construction — see paper Section 5).
 - **Merged area:** matches the best published values on two of eleven
   16×16 entries (the circulants) and one of seven genuinely
   32-dimensional matrices (LiWang-involutory-32); trails the rest.
+- **Ablations:** controlled fresh-seed ablations (paper Section 7)
+  attribute the effect to the integration of the cancellation-allowing
+  grammar and shared-form objective (removing either: 0/128 record
+  hits), elite-archive reuse (pooled 79.7% → 47.7% without it;
+  AES-32 15/16 → 1/16) and annealed sampling (greedy 50.0%,
+  constant-temperature 63.3%); incremental scoring is
+  trajectory-identical to full rescoring at about 13× lower CPU per
+  candidate evaluation. Effects are matrix-dependent (see paper).
 - **Compute:** exploratory same-machine timing observations against the
   released Taha–Reyhani-Masoleh code (ePrint 2026/2980) are reported
   with their methodological limitations in the paper, Appendix A.
@@ -71,10 +79,10 @@ PASS/FAIL output.
 | Path | Contents |
 |---|---|
 | `paper/` | Manuscript (`paper.md`, `paper.tex`, `paper.typ`, `paper.pdf`, Figure 1) |
-| `code/` | Search (`stajic.cpp`), area polish, preparation, verifier, table/timing scripts |
+| `code/` | Search (`stajic.cpp`), area polish, preparation, verifier, table/timing scripts, ablation solvers/drivers/analyzers (`abl_*`) |
 | `circuits/` | 24 claimed circuits, gate-level exports (`gate_level/`), area witnesses (`area/`), unseen-matrix witnesses |
 | `matrices/` | Benchmark matrices verbatim, plus unseen test matrices |
-| `results/` | Machine-readable tables, hit-rate statistics, timing data |
+| `results/` | Machine-readable tables, hit-rate statistics, timing data, ablation runs/summaries (`abl_*`) |
 | `competitor/` | Head-to-head protocol, commands, per-run digest, verification of all 44 competitor circuits |
 | `REPRODUCE.md` | Step-by-step reproduction guide |
 | `THIRD_PARTY_NOTICES.md` | Provenance of externally sourced material |
@@ -88,7 +96,7 @@ gates). The search does not credit output reuse. Decomposable and
 genuinely 32-dimensional results are always reported separately.
 Merged-area numbers use forest matching for XOR3 merges (chain merges
 are not realizable). Speedup ratios are provisional estimates pending
-independent reproduction of the timing ratios. Details in the paper, Sections 2 and 4–5 and
+independent reproduction of the timing ratios. Details in the paper, Sections 2, 4–5 and 7 and
 Appendix A.
 
 ## License
