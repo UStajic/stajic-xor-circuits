@@ -3,32 +3,36 @@
 **Uglješa Stajić** — Independent researcher — ugljesa@faturify.com — December 2026
 
 ## Abstract
-We present Stajic, a stochastic local-search algorithm for discovering
-low-depth XOR circuits (linear straight-line programs) for the linear
-layers of block ciphers. Each output row is decomposed into intermediate
-forms of weight 2–4; a circuit is a choice of one decomposition per row,
-and its cost is the number of output gates plus the size of the union of
-chosen forms. Stajic performs annealed Gibbs search — Boltzmann (softmax)
-coordinate sampling over rows — with an elite-archive restart
-mechanism and cyclic temperature annealing. On the full 16×16 SFX23 benchmark (eleven entries comprising
-eight equivalence classes under row and column permutations) it matches
-every published depth-3 XOR2 record and improves one (SKOP15 Hadamard,
-46 vs 47 gates).
-At 32×32 it matches every published gate record on the genuinely
-32-dimensional matrices except one record inherited from a prior circuit,
-and improves the listed records on three matrices that decompose into two
-identical 16×16 blocks, by doubling rather than by independent
-32-dimensional search (Hadamard-32: 92 vs 94, derived from the new
-16×16 circuit; SKOP-involutory-32: 92 vs 94, derived from a previously
-known 16×16 circuit; KLSW merged area 218.72 vs the listed 219.40 GE,
-qualified in Section 5 and not claimed as the best known construction).
-The Hadamard-16 improvement is the only new record found by search. Gate count and merged area trade off: on merged area Stajic
-matches the best published values on two of the eleven 16×16 entries
-(the two circulants) and trails the remaining nine, and on the seven
-genuinely 32-dimensional matrices it matches one published area value
-(LiWang-involutory-32, via a separate area-optimized circuit) and trails
-the other six. Controlled ablations on fresh seeds (Section 7) show the cancellation-allowing grammar and shared-form objective are necessary (removing either eliminates record hits), while elite-archive reuse and annealed sampling each contribute large pooled gains; effects are matrix-dependent and are not uniform on the hardest matrix. In author-led same-machine Kaggle comparisons under equal 60 CPU-second caps (10 paired seeds, 13 matrices including six holdouts; Appendix A), Stajic's best gate count was lower than the tested quick/standard competitor presets on seven matrices, tied on one, and it was the only solver to produce a verified circuit within the cap on five; the competitor pipelines were budget-truncated and their full paper preset was not tested. All circuits are provided and independently
-verifiable with the included checker.
+Stajic finds a 46-gate depth-3 XOR circuit for the SKOP15 Hadamard
+16×16 matrix, improving the previously published record of 47 gates —
+the only new record found by search in this work, to the best of our
+knowledge. Stajic is a stochastic local-search algorithm for low-depth
+XOR circuits (linear straight-line programs) for cipher linear layers:
+each output row is decomposed into intermediate forms of weight 2–4, a
+circuit is one decomposition choice per row, and cost is the output
+gates plus the union of chosen forms. Search is annealed Gibbs sampling
+(Boltzmann coordinate sampling over rows) with cyclic temperature
+annealing and elite-archive restarts. On the full 16×16 SFX23 benchmark
+(eleven entries, eight equivalence classes under row/column
+permutations) it matches every other published depth-3 XOR2 record. At
+32×32 it matches every published gate record on the genuinely
+32-dimensional matrices except one inherited from a prior circuit;
+improvements on three block-decomposable matrices follow by doubling
+16×16 circuits, not independent 32-dimensional search, and the KLSW
+area improvement over the listed value is qualified in Section 5 and
+not claimed as best known. On merged area it matches the best
+published values on only two of eleven 16×16 entries and one of seven
+genuinely 32-dimensional matrices, trailing the rest. Controlled
+ablations (Section 7) show the cancellation-allowing grammar, shared-form
+objective, elite-archive reuse and annealed sampling each contribute
+within the tested grammar, budget and benchmarks, with matrix-dependent
+effects. In author-led same-machine Kaggle comparisons under equal
+60 CPU-second caps (Appendix A), Stajic's best gate count was lower
+than the tested quick/standard competitor presets on seven of 13
+matrices, tied on one, and it was the only solver producing a verified
+circuit within the cap on five; competitor pipelines were
+budget-truncated and their full paper (research) preset was not tested.
+All circuits are provided and verifiable with the included checker.
 
 **Keywords:** linear layers; XOR circuits; straight-line programs;
 low-latency implementation; Gibbs sampling; simulated annealing;
@@ -90,7 +94,11 @@ configurations.
 ## 2. Problem formulation
 Let M be an n×n binary matrix over GF(2), n ∈ {16, 32}, with pairwise
 distinct rows of Hamming weight 3–8 (all benchmark matrices satisfy
-this). A *form* is
+this). This is a depth-3 study: the supplied SarSye involutory-32
+matrix (matrices/ToSC_SarSye16_32_Involutory.mat.txt), whose listed
+record is at depth 4 and whose minimum depth is 4, is excluded from
+all depth-3 tables and comparisons; it is included in the package
+only for provenance. A *form* is
 a subset of inputs of weight 2, 3, or 4, computable at depth ≤ 2 (weight
 2 at depth 1; weights 3–4 as an XOR of a weight-2 form and one or two
 inputs, or of two weight-2 forms). An output row y of weight w is
@@ -421,15 +429,18 @@ with exact McNemar p-values against the full algorithm.
 | constbeta + noelite | 70/128 (54.7%) | — | — | — |
 
 The five natural reviewer questions are answered as follows.
-(1) *Representation.* The formulation is necessary but not
-sufficient: restricting to cancellation-free decompositions
+(1) *Representation.* Within the tested grammar, budget and benchmarks, the formulation
+appears necessary but not sufficient: restricting to cancellation-free decompositions
 (cfonly) or removing the shared-form objective (noshare, delta =
 option size ignoring sharing) eliminates record hits entirely
-(0/128 each, and 0/16 on AES). The cfonly failure is a grammar
-ceiling, not a budget effect: run at equal total candidate
-evaluations (up to 331M evaluations, far beyond the standard budget),
-it still succeeds 0/16 and plateaus at exactly 48/49 gates on
-Hadamard/JOLTIK (results/abl_cfonly_long.json). A mathematically
+(0/128 each, and 0/16 on AES). The cfonly failure does not appear to be a budget effect within the
+tested range: run at equal total candidate evaluations (up to 331M
+evaluations, far beyond the standard budget), it still succeeds 0/16
+and plateaus at exactly 48/49 gates on Hadamard/JOLTIK
+(results/abl_cfonly_long.json). Unsuccessful searches alone do not
+prove that cancellation-free decompositions cannot reach the records;
+they show only that this search, grammar restriction and budget did
+not reach them. A mathematically
 equivalent alternative representation with the same move operator
 does not exist — the per-row option set is exactly the set of
 form-sets realizable by a root pair, so relabeling states changes
@@ -467,7 +478,7 @@ class (no depth constraint, unmatched budget).
 (5) *Principal innovation.* No single component reproduces the full
 algorithm; the contribution is the integration. The formulation
 (cancellation-allowing grammar plus exact shared-form objective)
-makes records reachable; elite-archive annealed Gibbs search makes
+makes records reachable in these experiments; elite-archive annealed Gibbs search makes
 them reachable reliably; incremental reference-count scoring makes
 each candidate evaluation cheap (below). Combined ablations show
 partial substitution — noelite+greedy (51.6%) and
@@ -776,7 +787,9 @@ under the caps — recorded stage jobs were stage 1: 1,058, stage 2:
 86, stage 3: 8 and stage 4: 7, and only 2/136 quick and 0/136
 standard pipelines completed within cap — and the full paper
 preset was not tested. Claims therefore concern the tested
-quick/standard presets under CPU caps, not the competitor method
+quick/standard presets under CPU caps — presets the competitor authors
+themselves distinguish from their full research (paper) configuration
+— not the competitor method
 at its full published budget (roughly 94 thread-hours for eleven
 16x16 matrices at the paper preset). Sample sizes are n = 10
 paired seeds at 60 CPU-seconds (a 0/10 hit rate has Wilson 95%
@@ -880,7 +893,13 @@ Table 1: 16x16 depth-3 results. Gate counts are realized verifier counts; best a
 columns generally come from different circuits; for example, the
 Hadamard-16 gate-count circuit has 46 gates and 127.36 GE merged
 area, while a separate area-optimized circuit has 48 gates and
-122.72 GE.
+122.72 GE. The LiWang involutory previous-gates baseline of
+46 is not listed directly for that matrix in the [TRM26] repository
+(which lists 47); it follows from permutation equivalence with
+JOLTIK and SKOP15 involutory, for which 46-gate depth-3 circuits are
+listed, since row/column permutations preserve gate count and depth.
+We verified this equivalence directly on the supplied matrices. The
+same applies to its previous-area baseline.
 
 | Matrix | Prev. gates | Stajic gates | Prev. area (GE) | Stajic best area (GE) |
 |---|---:|---:|---:|---:|
