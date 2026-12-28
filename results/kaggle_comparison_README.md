@@ -55,7 +55,7 @@ ERT is the sum of attempt costs divided by hits.
 
 ## Verification and negatives
 
-All 7,217 archived witnesses were independently checked for
+All 7,217 archived witnesses were checked by the author for
 symbolic GF(2) correctness and depth ≤ 3 with zero failures
 (Experiment 1 Stajic 448; Experiment 2 Stajic 4,914; Experiment 2
 competitor 1,855). Negative results are retained in the summaries:

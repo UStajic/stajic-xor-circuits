@@ -310,7 +310,8 @@ two selected-seed reproduction runs from the author-led Kaggle
 reproduction (Appendix C): Hadamard-16 reaching 46 at sweep 3,299
 (1.04 s, seed 8301) and AES MixColumns reaching 97 at sweep 1,319
 (1.13 s, seed 8001). These are individual selected seeds, not typical
-runtimes: across seeds, Hadamard-46 succeeds in 10/32 tuned runs at
+runtimes: across seeds in the historical tuning dataset (seeds
+8301--8332, tuned configuration), Hadamard-46 succeeds in 10/32 runs at
 20k sweeps (median successful wall time 3.81 s on the development
 machine; results/bench_final.csv) and AES-97 in 15/16 runs (median
 successful time 5.09 s; results/bench32_off0.csv).
@@ -386,7 +387,12 @@ variants; budget is 20,000 sweeps with early stop at the target.
 Failed runs are included: expected time-to-target (ERT) is censored
 (total sweeps spent, failures charged the full budget, divided by
 hits). Paired comparisons against the full algorithm use the exact
-McNemar test on discordant seed pairs. The best circuit of every cell
+McNemar test on discordant seed pairs. These are pre-specified
+ablation comparisons against the full algorithm, reported without
+multiple-comparison correction and pooled over four matrices;
+"necessary" below means necessary within the tested grammar, budget
+and benchmark set, not a universal mathematical claim. The best
+circuit of every cell
 was independently verified (symbolic check, gate recount, depth 3;
 results/abl_verify_best.json, results/abl_verify_best2.json). Raw
 runs: results/abl_results.csv (896 runs) and
@@ -534,16 +540,20 @@ Every claimed circuit is included in `circuits/` as a selection file and
 can be checked independently of the search code: `code/verify.py`
 reconstructs the circuit, checks it symbolically against the matrix,
 and reports realized gates, merges (forest matching), GE, and depth.
-The automated verification suite (`python3 code/verify_all.py`,
-37 checks in total) checks all 24 benchmark gate-count circuits
-(500 randomized reconstructions each), asserts all eleven Table 1
-merged-area results against the area witnesses over both witness
-sets, and asserts the two headline 32x32 merged-area claims (KLSW
+The automated verification suite (`python3 code/verify_all.py`)
+performs 37 publication assertions — all 24 benchmark gate-count
+circuits (500 randomized reconstructions each), all eleven Table 1
+merged-area results asserted against the area witnesses over both
+witness sets, and the two headline 32x32 merged-area claims (KLSW
 218.72 GE, LiWang-involutory-32 243.06 GE; 2,000 randomized
-reconstructions for the 13 area assertions). Additional circuit
-witnesses (e.g. the supplementary AES-32 and LiuSim-SFX-32 area
-selections in circuits/area/) are supplied for independent
-verification with `code/verify.py`. Table 1 area values are the best over both the area
+reconstructions for the 13 area assertions) — and then traverses
+the full supplied corpus: every one of the 101 selection files under
+circuits/ (including the 64 unseen-matrix witnesses and the
+supplementary AES-32 and LiuSim-SFX-32 area selections) is
+reconstructed once and checked symbolically at depth at most 3, and
+every one of the 24 explicit gate-level exports is checked
+deterministically (also available directly via
+`code/verify.py MATRIX CIRCUIT.circ.txt --gate-level`). Table 1 area values are the best over both the area
 witness and the gate-count circuit for each matrix. Explicit gate-level circuits (no reconstruction needed)
 are in circuits/gate_level/. The verifier reports the minimum-gate and
 minimum-area reconstructions separately (min_gates vs ge), since the two
@@ -604,6 +614,12 @@ stated there. Open problems: AES 96
   S-box circuit records via layer-wise shared-pair trees, DAG-adjacent
   value-set search, and 2,040-automorphism tower-field transfer.
   Cryptology ePrint Archive 2026/3315, 2026-12-11.
+- [KBSK26] N. Kim, S. Baek, W. Song, J. Kim. Synthesizing low-depth
+  circuits of linear layers. Cryptology ePrint Archive 2026/3296,
+  2026-12-10.
+- [Kwon26] D. Kwon. Enumeration and classification of primitive
+  shortening patterns in s-XOR circuits. Cryptology ePrint Archive
+  2026/3568, 2026-12.
 - [SKOP15] S. M. Sim, K. Khoo, F. Oggier, T. Peyrin. Lightweight MDS
   involution matrices. FSE 2015, LNCS 9054:471–493. (Hadamard and
   involutory matrices; JOLTIK diffusion layer.)
@@ -638,10 +654,14 @@ configurations, upload digests and caveats are archived in
 results/kaggle_comparison.json, results/kaggle_exp1_summary.csv,
 results/kaggle_exp2_summary.csv and
 results/kaggle_comparison_README.md. All 7,217 archived circuit
-witnesses from the two experiments were independently checked for
+witnesses from the two experiments were checked by the author for
 symbolic GF(2) correctness and depth at most 3, with zero failures
 (Experiment 1 Stajic 448; Experiment 2 Stajic 4,914; Experiment 2
-competitor 1,855).
+competitor 1,855). The raw witness archives are not redistributed in
+this package; SHA-256 digests in results/kaggle_comparison.json
+identify the audited executed notebooks and result archives, so
+this count is an author-reported verification of an external raw
+archive, not evidence inspectable from the package alone.
 
 **Experiment 2 (primary; 694/694 planned records).** Thirteen
 matrices — seven published matrices and six deterministic holdouts
@@ -781,8 +801,8 @@ The author reproduced the package on Kaggle's hosted CPU (separate
 from the development machine; this is author-led reproduction, not
 confirmation by an unrelated researcher): sha256sum -c clean; verify_all.py reported
 ALL CIRCUITS VERIFIED (24/24 in the archive revision reproduced
-there; the current package performs 37 checks including area
-assertions); the search found SKOP15 Hadamard at 46
+there; the current package performs 37 publication assertions including area
+assertions, plus full-corpus traversal); the search found SKOP15 Hadamard at 46
 gates in 1.04 s (seed 8301, identical evaluation count 54,631,440 to the
 development machine, confirming per-seed determinism across hardware),
 AES MixColumns at 97 gates in 1.13 s (seed 8001), and LiuSim circulant
@@ -796,30 +816,55 @@ Experiment 1 (708 records, 00:29:01–02:14:09 UTC) and Experiment 2
 summaries, configurations and SHA-256 digests of the executed
 notebooks and result archives in results/kaggle_comparison.json
 and results/kaggle_comparison_README.md. All 7,217 archived
-witnesses from those experiments passed independent symbolic
-verification at depth at most 3. The saved
+witnesses from those experiments passed the author's symbolic
+verification at depth at most 3 (raw archives external to this
+package; digests in results/kaggle_comparison.json). The saved
 notebook with full outputs is public at https://www.kaggle.com/code/ugljesastajic/notebookc7d116c829.
 
 ## Appendix D: literature check
 Records compared against [TRM26] summary.json (2026-11-21) and
 cross-checked against [SFX23] and [HILL26]. A search of recent
-ePrint listings (December 2026, terms: linear layers, XOR circuits,
-low-latency) on 2026-12-22 found two later linear-layer papers,
-neither of which changes the depth-3 records compared here.
-[Zhao26] (2026/3077, 2026-11-27) is a low-area MILP transformation using
-two-, three- and four-input XOR gates in the STM 130 nm library
-(AES MixColumns 236.99 GE there); it is not a depth-3 XOR2/XOR3 result
-in the UMC 180 nm accounting used in this paper, so its areas are not
-directly comparable to Tables 1--3. [Vol26] (2026/3315, 2026-12-11)
-reports low-depth records on larger NIST linear benchmarks (mostly
-64×64, and 32×32 matrices at depth 4--6); it does not report circuits
-for the SFX23 depth-3 problems in Tables 1--3, and no Hadamard-16,
-JOLTIK or AES MixColumns depth-3 result appears in it. Subject to those
-two distinctions, no later publication improving Hadamard-16 (47), the
+ePrint listings (terms: linear layers, XOR circuits, low-latency),
+first run 2026-12-22 and updated 2026-12-28, found four later
+linear-layer papers, none of which changes the depth-3 out-of-place
+records compared here. [Zhao26] (2026/3077, 2026-11-27) is a
+low-area MILP transformation using two-, three- and four-input XOR
+gates in the STM 130 nm library (AES MixColumns 236.99 GE there); it
+is not a depth-3 XOR2/XOR3 result in the UMC 180 nm accounting used
+in this paper, so its areas are not directly comparable to
+Tables 1--3. [KBSK26] (2026/3296, 2026-12-10) synthesizes in-place
+XOR circuits (sequential updates x_i <- x_i xor x_j, equivalently
+ancilla-free CNOT circuits; AES MixColumns 98 XORs at depth 9);
+in-place depth and gate counts are a different comparison class
+from the out-of-place depth-3 circuits here, and out-of-place
+implementations are outside its comparisons. [Vol26] (2026/3315,
+2026-12-11) reports low-depth records on larger NIST linear
+benchmarks (mostly 64×64, and 32×32 matrices at depth 4--6); it
+does not report circuits for the SFX23 depth-3 problems in
+Tables 1--3, and no Hadamard-16, JOLTIK or AES MixColumns depth-3
+result appears in it. [Kwon26] (2026/3568, December 2026) studies
+shortening patterns in sequential (s-XOR) circuits without a depth
+constraint and reports lower s-XOR counts for 12 matrices, including
+AES MixColumns at 89 gates; these are not minimum-depth results and
+do not affect the depth-3 records above. Subject to those
+distinctions, no later publication improving Hadamard-16 (47), the
 doubled 32×32 listings (94/94/219.40 GE), or the other cited records
-was found. AES 97 is also listed in NIST's AES circuit collection
-(added 2026); the 88-XOR MixColumns circuits in the recent bitsliced
-literature are depth-unrestricted and do not affect the depth-3 record.
+was found as of 2026-12-28. AES 97 is also listed in NIST's AES
+circuit collection (added 2026); the 88-XOR MixColumns circuits in
+the recent bitsliced literature are depth-unrestricted and do not
+affect the depth-3 record.
+
+Two LiuSim circulant variants are included because the upstream
+collections differ: matrices/FSE_LiuSim16_32_Circulant.mat.txt is
+the matrix computed by the HILL repository circuits (GF(2) rank 31),
+while matrices/FSE_LiuSim16_32_Circulant_SFX.mat.txt is the matrix
+computed by the SFX23 circuit (rank 32); they differ in two entries
+in one row. Both files are byte-identical to the corresponding
+files in the [TRM26] repository bench/ directory at commit 2237261
+(apart from the two-line header added here), whose bench README
+documents the same provenance. Results for the two variants are
+reported separately throughout (107 gates reached on both; the
+listed SFX-variant record is 106).
 
 ## Tables
 

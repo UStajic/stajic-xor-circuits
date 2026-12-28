@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Verify every circuit in circuits/ against its matrix. No dependencies.
+"""Verify all publication-claimed benchmark assertions (37 checks:
+24 gate-count circuits, 11 Table 1 area values, 2 headline 32x32
+area claims), then traverse the full supplied corpus: every .sel
+selection under circuits/ (101 files, one deterministic reconstruction
+each) and every explicit gate-level export (24 files, deterministic
+symbolic check). No dependencies.
 Run from the package root:  python3 code/verify_all.py
 Exits non-zero if any circuit fails or disagrees with the claimed table."""
 import json
@@ -27,7 +32,7 @@ CLAIMS = {  # circuit -> (matrix, gates, depth)
     'Hadamard32_92': ('FSE_SKOP15_32_Hadamard', 92, 3),
     'SKOPinv32_92': ('FSE_SKOP15_32_Involutory', 92, 3),
     'KLSW_80': ('KLSW', 80, 3), 'JPSTsub_86': ('ePrint_JeaPeySim_32_Subfield', 86, 3),
-    '168_84': ('168_130', 82, 3),
+    '168_130_82': ('168_130', 82, 3),
 }
 
 def main():
@@ -71,6 +76,39 @@ def main():
         good = abs(v['ge'] - claimed) < 0.005 and v['depth'] <= 3
         ok &= good
         print(f"{'OK  ' if good else 'FAIL'} area32:{circ:29s} GE={v['ge']} (claimed {claimed})")
+    # Full-corpus traversal: every supplied selection + gate-level export.
+    sys.path.insert(0, 'code')
+    from verify import evaluate as _ev, evaluate_gate_level as _egl
+    from pathlib import Path as _P
+    _area_map = {'AES32': 'AES', 'LiuSimSFX32': 'FSE_LiuSim16_32_Circulant_SFX'}
+    _sel = sorted(_P('circuits').rglob('*.sel'))
+    _sel_ok = 0
+    for _f in _sel:
+        if _f.parent.name == 'unseen':
+            _mat = f"matrices/unseen/{_f.stem.rsplit('-', 1)[0]}.mat.txt"
+        elif _f.parent.name == 'area':
+            _mat = f"matrices/{_area_map.get(_f.stem, _f.stem)}.mat.txt"
+        else:
+            _mat = f"matrices/{CLAIMS.get(_f.stem, (_f.stem,))[0]}.mat.txt"
+        try:
+            _v = _ev(_mat, str(_f), 1)
+            _good = _v['depth'] <= 3
+        except Exception as _e:
+            print(f'FAIL corpus {_f}: {_e}'); _good = False
+        _sel_ok += _good; ok &= _good
+    print(f'corpus selections: {_sel_ok}/{len(_sel)} verified (depth<=3)')
+    _gl = sorted(_P('circuits/gate_level').glob('*.circ.txt'))
+    _gl_ok = 0
+    for _f in _gl:
+        _stem = _f.name[:-len('.circ.txt')]
+        _mat, _gates, _depth = CLAIMS[_stem]
+        try:
+            _v = _egl(f'matrices/{_mat}.mat.txt', str(_f))
+            _good = _v['gates'] == _gates and _v['depth'] <= _depth
+        except Exception as _e:
+            print(f'FAIL gate-level {_f}: {_e}'); _good = False
+        _gl_ok += _good; ok &= _good
+    print(f'gate-level exports: {_gl_ok}/{len(_gl)} verified')
     print('ALL CIRCUITS VERIFIED' if ok else 'VERIFICATION FAILED')
     sys.exit(0 if ok else 1)
 

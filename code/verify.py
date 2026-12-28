@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""Verify a solver selection: correctness (symbolic mask check, exhaustive
-for n<=20), gate count, depth, and exact merged area.
+"""Verify a solver selection: correctness by symbolic GF(2) mask
+propagation (exact for linear circuits; no input enumeration), gate
+count, depth, and exact merged area. Also verifies explicit gate-level
+circuits deterministically with --gate-level (no reconstruction).
 
 Merged area uses maximum matching on the forest of fan-out-1 non-output
 gates (an absorbed gate absorbs none; chain merges are not realizable).
 GE = 3.00*gates - 1.33*merges (UMC 180nm XOR2=3.00, XOR3=4.67).
 Best GE is over randomized reconstructions of the form sets.
 
-Usage: verify.py MATRIX.mat.txt SELECTION [RECONSTRUCTIONS] [--nist OUT]
+Usage: verify.py MATRIX.mat.txt SELECTION [RECONSTRUCTIONS] [--export OUT]
+       verify.py MATRIX.mat.txt CIRCUIT.circ.txt --gate-level
 """
 import json
 import random
@@ -150,8 +153,29 @@ def export_circuit(matrix_path, sel_path, out_path, reconstructions=500):
         f.write(' '.join(map(str, outputs)) + '\n')
     return ge, len(gates)
 
+def evaluate_gate_level(matrix_path, circ_path):
+    """Deterministically verify an explicit gate-level circuit file:
+    line 1 'n_inputs n_gates', one 'a b' gate per line (inputs 0..n-1,
+    gate k is node n+k), last line output node ids. Symbolic GF(2)
+    mask propagation; asserts topological order and exact outputs."""
+    n, ys = read_matrix(matrix_path)
+    lines = [l for l in Path(circ_path).read_text().splitlines() if l.strip()]
+    n_in, n_gates = map(int, lines[0].split())
+    assert n_in == n, (n_in, n)
+    gates = [tuple(map(int, l.split())) for l in lines[1:1 + n_gates]]
+    assert len(gates) == n_gates
+    outputs = list(map(int, lines[1 + n_gates].split()))
+    for k, (a, b) in enumerate(gates):
+        assert 0 <= a < n + k and 0 <= b < n + k, (k, a, b)
+    d = check_circuit(n, gates, outputs, ys)
+    merges, ge = merges_and_ge(gates, outputs, n)
+    return dict(n=n, gates=len(gates), merges=merges, ge=ge, depth=d)
+
 if __name__ == '__main__':
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    if '--gate-level' in sys.argv:
+        print(json.dumps(evaluate_gate_level(args[0], args[1])))
+        sys.exit(0)
     rec = int(args[2]) if len(args) > 2 else 200
     print(json.dumps(evaluate(args[0], args[1], rec)))
     if '--export' in sys.argv:

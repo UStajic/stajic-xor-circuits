@@ -30,7 +30,7 @@ PREV32_DECOMP = {  # circuit -> (matrix, prev gates, prev area)
     'SKOPinv32_92': ('FSE_SKOP15_32_Involutory', 94, 250.42),
     'KLSW_80': ('KLSW', 80, 219.40),
     'JPSTsub_86': ('ePrint_JeaPeySim_32_Subfield', 86, 223.42),
-    '168_84': ('168_130', 82, 221.07)}
+    '168_130_82': ('168_130', 82, 221.07)}
 
 def verify(mat, circ):
     return json.loads(subprocess.run(

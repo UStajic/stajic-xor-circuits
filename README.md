@@ -48,20 +48,29 @@ as the best known construction — see paper Section 5).
   competitor presets on seven matrices, tied on one, and it was the
   only solver to produce a verified circuit within the cap on five;
   competitor pipelines were budget-truncated and the full paper
-  preset was not tested. All 7,217 archived witnesses passed
-  independent symbolic verification at depth ≤ 3.
+  preset was not tested. All 7,217 archived witnesses passed the
+  author's symbolic verification at depth ≤ 3 (raw archives are
+  external to this package; digests in
+  results/kaggle_comparison.json).
   Selected-seed author-led reproduction runs on Kaggle reached
   Hadamard-46 in 1.04 s (seed 8301) and AES-97 in 1.13 s (seed 8001);
-  across seeds Hadamard-46 succeeds in 10/32 tuned runs (median
-  successful wall time 3.81 s) and AES-97 in 15/16 runs (median
-  successful time 5.09 s).
+  across seeds in the historical tuning dataset (seeds 8301–8332,
+  tuned configuration) Hadamard-46 succeeds in 10/32 runs (median
+  successful wall time 3.81 s; the later Kaggle Experiment 1,
+  seeds 1–32, tuned arm, recorded 9/32 — Appendix A) and AES-97 in
+  15/16 runs (median successful time 5.09 s).
 
 All circuits are included and independently verifiable. An author-led
-reproduction on separate hardware (Kaggle) (checksums, all 24 circuits, Hadamard/AES/LiuSim
+reproduction on separate hardware (Kaggle) (checksums, all 37 publication assertions plus full-corpus traversal, Hadamard/AES/LiuSim
 searches, table regeneration — ALL CHECKS PASSED) is public at
 https://www.kaggle.com/code/ugljesastajic/notebookc7d116c829
 
-## Verify it yourself (1 minute)
+## Verify it yourself (about a minute on a typical desktop)
+
+Measured here at ~22 s (Python 3.12, shared VM); slower or
+virtualized environments can take several minutes. The suite
+performs 37 publication assertions, then traverses all 101
+selection files and 24 gate-level exports.
 
 ```bash
 python3 code/verify_all.py        # expect: ALL CIRCUITS VERIFIED
@@ -87,7 +96,7 @@ PASS/FAIL output.
 |---|---|
 | `paper/` | Manuscript (`paper.md`, `paper.tex`, `paper.typ`, `paper.pdf`, Figure 1) |
 | `code/` | Search (`stajic.cpp`), area polish, preparation, verifier, table scripts, ablation solvers/drivers/analyzers (`abl_*`) |
-| `circuits/` | 24 claimed circuits, gate-level exports (`gate_level/`), area witnesses (`area/`), unseen-matrix witnesses |
+| `circuits/` | 24 claimed circuits (168_130_82.sel: selection cost 84, realized 82 gates), gate-level exports (`gate_level/`), area witnesses (`area/`), unseen-matrix witnesses |
 | `matrices/` | Benchmark matrices verbatim, plus unseen test matrices |
 | `results/` | Machine-readable tables, hit-rate statistics, ablation runs/summaries (`abl_*`), controlled Kaggle comparison summaries (`kaggle_*`) |
 | `competitor/` | Head-to-head protocol, commands, per-run digest, verification of all 44 competitor circuits |
@@ -113,3 +122,13 @@ Appendix A.
 Code, circuits and data: Apache-2.0 (see [LICENSE](LICENSE)).
 Manuscript text: CC BY 4.0. Competitor artifacts remain under their
 original terms; matrices originate from the cited publications.
+
+## Version
+
+Package version 1.1 (2026-12-28). Source repository:
+https://github.com/UStajic/stajic-xor-circuits — the exact revision
+of this package is the commit tagged `v1.1` there once tagged;
+SHA256SUMS in this package pins every file byte-for-byte.
+Core verification/search needs only Python 3.10+ standard library
+and a C++17 compiler; see requirements.txt for the optional
+ortools dependency of the exact tools.

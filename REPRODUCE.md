@@ -3,11 +3,17 @@
 You need: Python 3.10+ and a C++17 compiler (g++ or clang++; tested with Python 3.12, g++ 13.3).
 No internet, no packages for the main checks.
 
-## 1. Check every claimed circuit (the proof) — 1 minute
+## 1. Check every claimed circuit (the proof) — about a minute
 From the unzipped folder:
     python3 code/verify_all.py
 Expected: 37 lines starting with OK (24 gate-count circuits + 11 area
-witnesses + 2 headline 32x32 area claims), ending with "ALL CIRCUITS VERIFIED".
+witnesses + 2 headline 32x32 area claims), then corpus lines
+(101/101 selections, 24/24 gate-level exports), ending with
+"ALL CIRCUITS VERIFIED". Measured ~22 s on the development VM
+(Python 3.12); allow several minutes on slower/virtualized hosts.
+A single explicit circuit can be checked deterministically in
+well under a second:
+    python3 code/verify.py matrices/SKOP15_16_Hadamard.mat.txt circuits/gate_level/SKOP15_16_Hadamard.circ.txt --gate-level
 This checks each circuit symbolically against its matrix and confirms the
 gate counts in the paper, including Hadamard-16 = 46, Hadamard-32 = 92,
 SKOP-inv-32 = 92, KLSW area = 218.72 GE, AES = 97.
@@ -17,8 +23,10 @@ SKOP-inv-32 = 92, KLSW area = 218.72 GE, AES = 97.
     python3 code/prepare.py matrices/SKOP15_16_Hadamard.mat.txt opts_had
     ./stajic opts_had 8301 20000 46 had.sel
     python3 code/verify.py matrices/SKOP15_16_Hadamard.mat.txt had.sel 500
-Expected: solver reaches best 46 (seed 8301 verified; hit rate ~1 in 3 for the tuned configuration, now the default (10/32;
-earlier untuned configuration 8/64)
+Expected: solver reaches best 46 (seed 8301 verified; hit rate ~1 in 3 for the tuned configuration, now the default (10/32 in the
+historical tuning dataset, seeds 8301-8332; 9/32 for the tuned arm
+of Kaggle Experiment 1, seeds 1-32, paper Appendix A; earlier
+untuned configuration 8/64)
 at 20k sweeps, see results/stats.json); verifier prints gates 46, depth 3.
 
 AES 32x32 (record 97):
@@ -34,6 +42,9 @@ Expected: best 107 (4/4 seeds in our runs; each run ~1-3 min single core).
 
 ## 2b. Regenerate the paper tables and statistics
     python3 code/make_tables.py
+Runtime note: this re-verifies witnesses with randomized
+reconstructions and can take several minutes on slower hosts;
+the shipped JSON tables are the authoritative values.
 Expected: 16x16 table (Hadamard prev 47 -> 46), separate real/decomposable
 32x32 tables, and results/stats.json with Wilson 95% CIs.
 
@@ -68,7 +79,8 @@ results/kaggle_comparison.json, results/kaggle_exp1_summary.csv,
 results/kaggle_exp2_summary.csv and
 results/kaggle_comparison_README.md (author-led Kaggle runs,
 2026-12-24; Experiment 1: 708 records; Experiment 2: 694/694
-planned records; 7,217 archived witnesses independently verified).
+planned records; 7,217 archived witnesses author-verified; raw archives external,
+digests in kaggle_comparison.json).
 The full raw witness archives are not redistributed in this
 package; SHA-256 digests in kaggle_comparison.json identify the
 audited executed notebooks and result archives. Competitor

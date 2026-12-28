@@ -1,0 +1,4 @@
+# Core verification, table regeneration and search drivers:
+# Python 3.10+ standard library only (tested 3.12) + a C++17 compiler.
+# Optional, only for code/exact_cap.py and code/lns.py:
+# ortools

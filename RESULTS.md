@@ -1,7 +1,7 @@
 # Results summary (updated 2026-12-28)
 
 Records: Taha & Reyhani-Masoleh summary.json best XOR2 / UMC area.
-All circuits independently verified (symbolic, depth 3, forest-matching merges).
+All circuits verified with the included checker (symbolic, depth 3, forest-matching merges); verify_all.py also traverses all 101 selections + 24 gate-level exports.
 
 ## Decomposable matrices (2 identical 16x16 blocks) — doubled results
 | Matrix | Block | Doubled | Listed record |
@@ -24,7 +24,10 @@ Record-1 push (8 seeds, 60k sweeps): AES 96 0/8, BeiKraLea 103 0/8,
 LiWang-32 97 0/8, LiWang-inv 86 0/8, Toeplitz-32 100 0/8.
 AES 96 also 0/4 at 100k sweeps c128cold. CP-SAT cap-96: see report.
 
-## Area (exact GE, corrected counting; best verified witness)
+## Area (exact GE, corrected counting; best supplied witness per matrix)
+Note: paper Table 2 prints the GE of the gate-record witness
+(e.g. AES 267.06, LiuSim-SFX 277.11); the values below are the best
+supplied (polished/area) witnesses and can be lower.
 LiWang-inv **243.06 ties record**. LiuSim-SFX 276.12 (+1.33, polished
 witness), LiuSim 277.11 (+2.32, gate-count circuit), AES 262.42
 (+3.65, polished witness), BeiKraLea 268.11 (+3.99, gate-count
@@ -66,7 +69,8 @@ verified witness within cap on 5. Negatives: LiWang-32 98 reached by
 no arm (Stajic best 99); Hadamard-46 Stajic 2/10 at 60 CPU-s, 0/2 at
 600 CPU-s. Competitor pipelines were budget-truncated (stage jobs
 1058/86/8/7); full paper preset untested. All 7,217 archived
-witnesses independently verified (GF(2), depth <= 3, 0 failures).
+witnesses author-verified (GF(2), depth <= 3, 0 failures; raw
+archives external, digests in kaggle_comparison.json).
 Compact data: results/kaggle_comparison.json,
 results/kaggle_exp1_summary.csv, results/kaggle_exp2_summary.csv,
 results/kaggle_comparison_README.md.
