@@ -3,15 +3,15 @@
 **Uglješa Stajić** — Independent researcher — ugljesa@faturify.com — December 2026
 
 ## Abstract
-Stajic is a stochastic search method for depth-3 XOR circuits for
-cipher linear layers. It chooses one decomposition per output row,
-from intermediate forms of weight 2–4 with cancellation allowed, and
-scores the forms shared across rows exactly; search is annealed Gibbs
-sampling with cyclic reheating and elite-archive restarts. On the
-SKOP15 Hadamard 16×16 matrix it produced a verified 46-gate circuit,
-improving the published depth-3 record of 47 — the only new record
-found by search in this work, to the best of our knowledge. It matched
-the other ten 16×16 SFX23 benchmark entries (eleven entries, eight
+On the SKOP15 Hadamard 16×16 matrix, Stajic — a stochastic search
+method for depth-3 XOR circuits for cipher linear layers — produced
+a verified 46-gate circuit, improving the published depth-3 record
+of 47; this is the only new record found by search in this work, to
+the best of our knowledge. It chooses one decomposition per output
+row, from intermediate forms of weight 2–4 with cancellation
+allowed, and scores the forms shared across rows exactly; search is
+annealed Gibbs sampling with cyclic reheating and elite-archive
+restarts. It matched the other ten 16×16 SFX23 benchmark entries (eleven entries, eight
 equivalence classes) and six of seven genuinely 32-dimensional gate
 records; the exception is a record inherited from a prior circuit.
 Improvements on three block-decomposable 32×32 matrices follow by
@@ -278,7 +278,7 @@ labels: 'beta40' denotes this tuned schedule — cycle = 64,
 β: 4.0 → 9.0, now the implementation default; the label is historical
 and does not mean β → 40. 'v3m2' denotes the earlier untuned
 annealing schedule, and 'base' the original baseline; Table 5 in
-Table 5 in Section 7 summarizes the historical configurations we
+Section 7 summarizes the historical configurations we
 could reconstruct.) The
 tuned schedule's advantage is consistent in direction across the three
 historical datasets that contain both configurations: pooled
@@ -631,32 +631,35 @@ stated there. Open problems: AES 96
   Symmetric Cryptol. 2026(1):506–526. [doi:10.46586/tosc.v2026.i1.506-526](https://doi.org/10.46586/tosc.v2026.i1.506-526).
 - [TRM26] M. Taha, A. Reyhani-Masoleh. Ties, splits and neighborhoods: new
   area records for low-latency linear layers. Cryptology ePrint Archive
-  Paper 2026/2980 (2026). Code:
+  Paper [2026/2980](https://eprint.iacr.org/2026/2980) (2026). Code:
   <https://github.com/Carleton-SCI/low-latency-linear-layers>
   (commit 2237261 used here, dated separately from the paper).
 - [Zhao26] P. Zhao, Q. Liu, J. Chen, Q. Yu, C. Jia, M. Wang. Beyond
   stepwise transformation: MILP model for low-area implementations of
-  linear layers. Cryptology ePrint Archive 2026/3077, 2026-11-27.
+  linear layers. Cryptology ePrint Archive [2026/3077](https://eprint.iacr.org/2026/3077), 2026-11-27.
 - [Vol26] E. Volokitin. Breaking low-depth linear layer and ISO/IEC
   S-box circuit records via layer-wise shared-pair trees, DAG-adjacent
   value-set search, and 2,040-automorphism tower-field transfer.
-  Cryptology ePrint Archive 2026/3315, 2026-12-11.
+  Cryptology ePrint Archive [2026/3315](https://eprint.iacr.org/2026/3315), 2026-12-11.
 - [KBSK26] N. Kim, S. Baek, W. Song, J. Kim. Synthesizing low-depth
-  circuits of linear layers. Cryptology ePrint Archive 2026/3296,
+  circuits of linear layers. Cryptology ePrint Archive [2026/3296](https://eprint.iacr.org/2026/3296),
   2026-12-10.
 - [Kwon26] D. Kwon. Enumeration and classification of primitive
   shortening patterns in s-XOR circuits. Cryptology ePrint Archive
-  2026/3568, 2026-12.
+  [2026/3568](https://eprint.iacr.org/2026/3568), 2026-12.
 - [SKOP15] S. M. Sim, K. Khoo, F. Oggier, T. Peyrin. Lightweight MDS
-  involution matrices. FSE 2015, LNCS 9054:471–493. (Hadamard and
+  involution matrices. FSE 2015, LNCS 9054:471–493.
+  [doi:10.1007/978-3-662-48116-5_23](https://doi.org/10.1007/978-3-662-48116-5_23). (Hadamard and
   involutory matrices; JOLTIK diffusion layer.)
 - [BKL16] C. Beierle, T. Kranz, G. Leander. Lightweight multiplication
   in GF(2^n) with applications to MDS matrices. CRYPTO 2016, LNCS
   9814:625–653. [doi:10.1007/978-3-662-53018-4_23](https://doi.org/10.1007/978-3-662-53018-4_23). (BeiKraLea circulant.)
 - [LS16] M. Liu, S. M. Sim. Lightweight MDS generalized circulant
-  matrices. FSE 2016, LNCS 9783:101–120. (LiuSim circulant.)
+  matrices. FSE 2016, LNCS 9783:101–120.
+  [doi:10.1007/978-3-662-52993-5_6](https://doi.org/10.1007/978-3-662-52993-5_6). (LiuSim circulant.)
 - [LW16] Y. Li, M. Wang. On the construction of lightweight circulant
-  involutory MDS matrices. FSE 2016, LNCS 9783:121–139. (LiWang circulant
+  involutory MDS matrices. FSE 2016, LNCS 9783:121–139.
+  [doi:10.1007/978-3-662-52993-5_7](https://doi.org/10.1007/978-3-662-52993-5_7). (LiWang circulant
   and involutory.)
 - [SS16] S. Sarkar, H. Syed. Lightweight diffusion layer: importance of
   Toeplitz matrices. IACR Trans. Symmetric Cryptol. 2016(1):95–113.
@@ -679,17 +682,19 @@ stated there. Open problems: AES 96
   [doi:10.13154/tosc.v2019.i1.84-117](https://doi.org/10.13154/tosc.v2019.i1.84-117). (168_130 construction, HW168
   #130 in [TRM26] Table 3.)
 - [CMR05] C. Cid, S. Murphy, M. J. B. Robshaw. Small scale variants
-  of the AES. FSE 2005, LNCS 3557:145–162. (SmallScale AES origin;
+  of the AES. FSE 2005, LNCS 3557:145–162.
+  [doi:10.1007/11502760_10](https://doi.org/10.1007/11502760_10). (SmallScale AES origin;
   the 45-gate result is cited to [TRM26].)
 - [DR02] J. Daemen, V. Rijmen. The Design of Rijndael: AES — The
-  Advanced Encryption Standard. Springer, 2002. (AES construction;
+  Advanced Encryption Standard. Springer, 2002.
+  [doi:10.1007/978-3-662-04722-4](https://doi.org/10.1007/978-3-662-04722-4). (AES construction;
   implementation counts are cited to [TRM26] and [NIST26].)
 - [NIST26] National Institute of Standards and Technology. Circuit
   Complexity: List of Circuits. <https://csrc.nist.gov/projects/circuit-complexity/list-of-circuits>
   (AES MixColumns: 97 XORs at depth 3, 89 at depth 4, 88 at depth 5.)
 - [Xu26] R. Xu, D. He, C. Peng, J. Huang, M. Luo. New bitsliced
   speed records for AES and Rijndael-256 on ARM Cortex-M4.
-  Cryptology ePrint Archive, Paper 2026/3429 (2026). (88-XOR
+  Cryptology ePrint Archive, Paper [2026/3429](https://eprint.iacr.org/2026/3429) (2026). (88-XOR
   bitsliced MixColumns circuit, Table 11; no depth-3 claim.)
 
 ## Appendix A: controlled same-machine comparison (Kaggle)
