@@ -658,10 +658,14 @@ witnesses from the two experiments were checked by the author for
 symbolic GF(2) correctness and depth at most 3, with zero failures
 (Experiment 1 Stajic 448; Experiment 2 Stajic 4,914; Experiment 2
 competitor 1,855). The raw witness archives are not redistributed in
-this package; SHA-256 digests in results/kaggle_comparison.json
-identify the audited executed notebooks and result archives, so
-this count is an author-reported verification of an external raw
-archive, not evidence inspectable from the package alone.
+this package, but the executed notebooks with their outputs are
+public on Kaggle: Experiment 1 at https://www.kaggle.com/code/ugljesastajic/notebooka8e10c3487 and
+Experiment 2 (final long run, 8 h 46 min, published 2026-12-24) at
+https://www.kaggle.com/code/ugljesastajic/notebook0c8bae5b84. The archived witnesses are therefore
+inspectable via the public Kaggle notebook outputs; SHA-256 digests
+in results/kaggle_comparison.json identify the audited executed
+notebooks and result archives. The verification remains author-led,
+not independent replication.
 
 **Experiment 2 (primary; 694/694 planned records).** Thirteen
 matrices — seven published matrices and six deterministic holdouts
@@ -818,8 +822,12 @@ notebooks and result archives in results/kaggle_comparison.json
 and results/kaggle_comparison_README.md. All 7,217 archived
 witnesses from those experiments passed the author's symbolic
 verification at depth at most 3 (raw archives external to this
-package; digests in results/kaggle_comparison.json). The saved
-notebook with full outputs is public at https://www.kaggle.com/code/ugljesastajic/notebookc7d116c829.
+package but inspectable via the public Kaggle notebook outputs;
+digests in results/kaggle_comparison.json). The executed comparison
+notebooks are public: Experiment 1 at https://www.kaggle.com/code/ugljesastajic/notebooka8e10c3487
+and Experiment 2 (final long run) at https://www.kaggle.com/code/ugljesastajic/notebook0c8bae5b84.
+The saved reproduction notebook with full outputs is public at
+https://www.kaggle.com/code/ugljesastajic/notebookc7d116c829.
 
 ## Appendix D: literature check
 Records compared against [TRM26] summary.json (2026-11-21) and

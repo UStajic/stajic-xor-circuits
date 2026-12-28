@@ -70,7 +70,9 @@ no arm (Stajic best 99); Hadamard-46 Stajic 2/10 at 60 CPU-s, 0/2 at
 600 CPU-s. Competitor pipelines were budget-truncated (stage jobs
 1058/86/8/7); full paper preset untested. All 7,217 archived
 witnesses author-verified (GF(2), depth <= 3, 0 failures; raw
-archives external, digests in kaggle_comparison.json).
+archives external but inspectable via public Kaggle outputs
+https://www.kaggle.com/code/ugljesastajic/notebooka8e10c3487 and https://www.kaggle.com/code/ugljesastajic/notebook0c8bae5b84;
+digests in kaggle_comparison.json).
 Compact data: results/kaggle_comparison.json,
 results/kaggle_exp1_summary.csv, results/kaggle_exp2_summary.csv,
 results/kaggle_comparison_README.md.

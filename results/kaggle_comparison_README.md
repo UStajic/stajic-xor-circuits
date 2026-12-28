@@ -3,9 +3,14 @@
 These compact summaries document two author-led Kaggle experiments run
 on 2026-12-24 and reported in paper Appendix A. They are not an
 independent replication. The full raw archives (including 7,217
-archived circuit witnesses) are not redistributed in this package;
-the SHA-256 digests in `kaggle_comparison.json` identify the audited
-executed notebooks and result archives.
+archived circuit witnesses) are not redistributed in this package,
+but the executed notebooks with outputs are public on Kaggle:
+Experiment 1 https://www.kaggle.com/code/ugljesastajic/notebooka8e10c3487 and Experiment 2
+(final long run, 8 h 46 min, published 2026-12-24)
+https://www.kaggle.com/code/ugljesastajic/notebook0c8bae5b84. The witnesses are inspectable via
+those public outputs; the SHA-256 digests in
+`kaggle_comparison.json` identify the audited executed notebooks
+and result archives.
 
 ## Files
 
@@ -58,7 +63,8 @@ ERT is the sum of attempt costs divided by hits.
 All 7,217 archived witnesses were checked by the author for
 symbolic GF(2) correctness and depth ≤ 3 with zero failures
 (Experiment 1 Stajic 448; Experiment 2 Stajic 4,914; Experiment 2
-competitor 1,855). Negative results are retained in the summaries:
+competitor 1,855). This remains author-led verification; the public
+Kaggle outputs above make the raw evidence inspectable. Negative results are retained in the summaries:
 the LiWang-32 target of 98 gates was reached by no arm (Stajic best
 99), and Hadamard-46 was reached by Stajic in 2/10 attempts at
 60 CPU-s and 0/2 at 600 CPU-s.

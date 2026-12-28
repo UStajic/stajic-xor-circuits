@@ -50,7 +50,9 @@ as the best known construction — see paper Section 5).
   competitor pipelines were budget-truncated and the full paper
   preset was not tested. All 7,217 archived witnesses passed the
   author's symbolic verification at depth ≤ 3 (raw archives are
-  external to this package; digests in
+  external to this package but inspectable via the public Kaggle
+  notebook outputs: Experiment 1 https://www.kaggle.com/code/ugljesastajic/notebooka8e10c3487 and
+  Experiment 2 https://www.kaggle.com/code/ugljesastajic/notebook0c8bae5b84; digests in
   results/kaggle_comparison.json).
   Selected-seed author-led reproduction runs on Kaggle reached
   Hadamard-46 in 1.04 s (seed 8301) and AES-97 in 1.13 s (seed 8001);

@@ -79,10 +79,14 @@ results/kaggle_comparison.json, results/kaggle_exp1_summary.csv,
 results/kaggle_exp2_summary.csv and
 results/kaggle_comparison_README.md (author-led Kaggle runs,
 2026-12-24; Experiment 1: 708 records; Experiment 2: 694/694
-planned records; 7,217 archived witnesses author-verified; raw archives external,
-digests in kaggle_comparison.json).
+planned records; 7,217 archived witnesses author-verified; raw archives external
+but inspectable via public Kaggle outputs, digests in
+kaggle_comparison.json).
 The full raw witness archives are not redistributed in this
-package; SHA-256 digests in kaggle_comparison.json identify the
+package; the executed notebooks are public on Kaggle
+(Experiment 1: https://www.kaggle.com/code/ugljesastajic/notebooka8e10c3487;
+Experiment 2, final long run: https://www.kaggle.com/code/ugljesastajic/notebook0c8bae5b84),
+and SHA-256 digests in kaggle_comparison.json identify the
 audited executed notebooks and result archives. Competitor
 quick/standard pipelines were budget-truncated under the CPU caps
 and the full paper preset was not tested.
