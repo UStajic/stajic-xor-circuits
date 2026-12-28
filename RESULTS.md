@@ -42,7 +42,7 @@ Toeplitz 112.70 vs 111.37, Hadamard 122.72 vs 122.38, SS-inv 109.36
 vs 109.05, Joltik family 125.38 vs 122.72, JPST17 117.03 vs 111.71,
 SmallAES 123.71 vs 118.39. Every value asserted by verify_all.py.
 ## Controlled ablations (paper Section 7; paired seeds 9101-9132/9116; eight AES seeds overlap an earlier AES-96 experiment, 20k sweeps)
-Pooled 16x16 record hits /128: full 102 (79.7%), noelite 61 (47.7%),
+Pooled 16x16 search-target hits (selection cost) /128: full 102 (79.7%), noelite 61 (47.7%),
 greedy 64 (50.0%), constbeta 81 (63.3%), norestart 96 (75.0%,
 Hadamard 14/32 vs full 7/32 but JOLTIK 20/32 vs 32/32), memtie 77
 (60.2%), elitealways 93 (72.7%), noelite+greedy 66,
@@ -56,7 +56,7 @@ Historical configuration labels: paper Table 5. Pooled historical
 beta40 vs base: 509/608 vs 481/608 (descriptive; datasets differ in
 composition).
 
-## Controlled Kaggle comparison (author-led, 2026-12-24; paper Appendix A)
+## Controlled Kaggle comparison (2026-12-24; paper Appendix A)
 Experiment 1: 708 records, 4 matrices, seeds 1-32. Stajic default/tuned
 target hits and ERTs are in results/kaggle_exp1_summary.csv; competitor
 forward beam search (widths 500/2000, stage 1 only) reached none of

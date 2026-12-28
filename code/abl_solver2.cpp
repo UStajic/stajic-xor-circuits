@@ -149,7 +149,6 @@ int main(int argc, char** argv) {
       // option index list to evaluate
       const int* idxs = nullptr;
       int nk = k;
-      vector<int> all_idx;
       if (SUBSET > 0 && k > SUBSET) {
         subset_idx.clear();
         subset_idx.push_back(curpick);

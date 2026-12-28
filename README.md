@@ -34,13 +34,14 @@ as the best known construction — see paper Section 5).
   32-dimensional matrices (LiWang-involutory-32); trails the rest.
 - **Ablations:** controlled paired-seed ablations (paper Section 7)
   evaluate the contribution of the integration of the cancellation-allowing
-  grammar and shared-form objective (removing either: 0/128 record
-  hits), elite-archive reuse (pooled 79.7% → 47.7% without it;
-  AES-32 15/16 → 1/16) and annealed sampling (greedy 50.0%,
-  constant-temperature 63.3%); incremental scoring is
-  matching final selections on the checked paired seeds, at about 13× lower CPU per
-  candidate evaluation. Effects are matrix-dependent (see paper).
-- **Compute:** author-led controlled same-machine Kaggle comparisons
+  grammar and shared-form objective (removing either: 0/128
+  search-target hits), elite-archive reuse (pooled 79.7% → 47.7%
+  without it; AES-32 15/16 → 1/16) and annealed sampling (greedy
+  50.0%, constant-temperature 63.3%); incremental scoring matches
+  full rescoring on the checked paired seeds (selection hash prefixes
+  and evaluation counts), at about 13× lower CPU per candidate
+  evaluation. Effects are matrix-dependent (see paper).
+- **Compute:** controlled same-machine Kaggle comparisons by the author
   against the released Taha–Reyhani-Masoleh code (ePrint 2026/2980)
   are reported in the paper, Appendix A. Under equal 60 CPU-second
   caps (10 paired seeds, 13 matrices including six holdouts),
@@ -54,7 +55,7 @@ as the best known construction — see paper Section 5).
   notebook outputs: Experiment 1 https://www.kaggle.com/code/ugljesastajic/notebooka8e10c3487 and
   Experiment 2 https://www.kaggle.com/code/ugljesastajic/notebook0c8bae5b84; digests in
   results/kaggle_comparison.json).
-  Selected-seed author-led reproduction runs on Kaggle reached
+  Selected-seed reproduction runs on Kaggle reached
   Hadamard-46 in 1.61 s (seed 8301) and AES-97 in 1.74 s (seed 8001)
   in the public notebook run (selected-seed search times, excluding
   preparation and checking);
@@ -66,8 +67,8 @@ as the best known construction — see paper Section 5).
   — Appendix A). Separately, AES-97 succeeds in 15/16 runs (seeds
   9001–9016; median successful time 5.09 s).
 
-All circuits are included and independently verifiable. An author-led
-reproduction on separate hardware (Kaggle) is public at
+All circuits are included and independently verifiable. A reproduction
+by the author on separate hardware (Kaggle) is public at
 https://www.kaggle.com/code/ugljesastajic/notebookc7d116c829
 That saved run shows the older 24-check suite (checksums,
 Hadamard/AES/LiuSim searches, table regeneration — ALL CHECKS
@@ -108,19 +109,20 @@ PASS/FAIL output.
 | `circuits/` | 24 claimed circuits (168_130_82.sel: selection cost 84, realized 82 gates), gate-level exports (`gate_level/`), area witnesses (`area/`), unseen-matrix witnesses |
 | `matrices/` | Benchmark matrices verbatim, plus unseen test matrices |
 | `results/` | Machine-readable tables, hit-rate statistics, ablation runs/summaries (`abl_*`), controlled Kaggle comparison summaries (`kaggle_*`) |
-| `competitor/` | Head-to-head protocol, commands, per-run digest, verification of all 44 competitor circuits |
+| `competitor/` | Head-to-head protocol, commands, per-run digest, 44 historical verification records (two metrics × two presets × 11 labels; raw circuits not included) |
 | `REPRODUCE.md` | Step-by-step reproduction guide |
 | `THIRD_PARTY_NOTICES.md` | Provenance of externally sourced material |
 | `RESULTS.md` | Results summary |
 
 ## Limitations
 
-Gate counts are realized verifier counts, never selection costs
-(selection cost is an upper bound; reconstruction can realize fewer
-gates). The search does not credit output reuse. Decomposable and
+Benchmark gate counts are realized verifier counts, never selection
+costs (selection cost is an upper bound; reconstruction can realize
+fewer gates). Ablation hits count runs reaching a selection-cost
+target (paper Section 7). The search does not credit output reuse. Decomposable and
 genuinely 32-dimensional results are always reported separately.
 Merged-area numbers use forest matching for XOR3 merges (chain merges
-are not realizable). The Kaggle comparison is author-led, competitor
+are not realizable). The Kaggle comparison was run by the author, competitor
 quick/standard pipelines were budget-truncated under the CPU caps,
 and the full paper preset was not tested; no headline speedup ratio
 is claimed. Details in the paper, Sections 2, 4–5 and 7 and
@@ -136,8 +138,10 @@ original terms; matrices originate from the cited publications.
 
 Package version 1.1 (2026-12-28). Source repository:
 https://github.com/UStajic/stajic-xor-circuits.
-SHA256SUMS in this package pins every file byte-for-byte and is the
-exact revision identifier for this package.
+SHA256SUMS checks the other 226 files in this package byte-for-byte.
+The bundled notebook has no saved outputs; run it to generate them.
+The original 168_130 block selection is not included; the doubled
+168_130 circuit is included and verifies.
 Core verification/search needs only Python 3.10+ standard library
 and a C++17 compiler; see requirements.txt for the optional
 ortools dependency of the exact tools.

@@ -56,11 +56,13 @@ calibration run walls on this machine (raw file not included).
 
 ## Fairness notes
 
-- Both solvers start from the matrix only. (In Taha's paper, the
-  SmallScale 45 and Hadamard-16 46 came from stage 4 seeded with the
-  published SFX23 circuits; `slpd.py run` from a matrix does not do
-  that, so a from-scratch miss there is a property of the preset, to
-  be reported as such, not hidden.)
+- Both solvers start from the matrix only. Taha and Reyhani-Masoleh
+  obtained 45 gates for SmallScale AES and 94 for Hadamard-32 in
+  additional stage-4 runs seeded with published SFX23 circuits; the
+  matrix-only presets start without those circuits, so a from-scratch
+  miss there is a property of the preset, to be reported as such, not
+  hidden. (Their Hadamard-16 result was 47 gates; the 46-gate circuit
+  is the present work's.)
 - Taha's pipeline also optimizes merged area in stage 4; Stajic as
   shipped optimizes XOR2 count only (my merge-aware post-process is
   reported separately and not credited to Stajic search time).

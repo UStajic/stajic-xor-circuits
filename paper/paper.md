@@ -3,31 +3,29 @@
 **Uglješa Stajić** — Independent researcher — ugljesa@faturify.com — December 2026
 
 ## Abstract
-Stajic finds a 46-gate depth-3 XOR circuit for the SKOP15 Hadamard
-16×16 matrix, improving the previously published record of 47 gates —
-the only new record found by search in this work, to the best of our
-knowledge. Stajic is a stochastic local-search algorithm for depth-3
-XOR circuits for cipher linear layers: each output row is decomposed
-into intermediate forms of weight 2–4, a circuit is one decomposition
-choice per row, and cost is the output gates plus the union of chosen
-forms. Search is annealed Gibbs sampling with cyclic reheating and
-elite-archive restarts. On the 16×16 SFX23 benchmark (eleven entries,
-eight equivalence classes) it matches every other published depth-3
-XOR2 record. At 32×32 it matches every published gate record on the
-genuinely 32-dimensional matrices except one inherited from a prior
-circuit; improvements on three block-decomposable matrices follow by
+Stajic is a stochastic search method for depth-3 XOR circuits for
+cipher linear layers. It chooses one decomposition per output row,
+from intermediate forms of weight 2–4 with cancellation allowed, and
+scores the forms shared across rows exactly; search is annealed Gibbs
+sampling with cyclic reheating and elite-archive restarts. On the
+SKOP15 Hadamard 16×16 matrix it produced a verified 46-gate circuit,
+improving the published depth-3 record of 47 — the only new record
+found by search in this work, to the best of our knowledge. It matched
+the other ten 16×16 SFX23 benchmark entries (eleven entries, eight
+equivalence classes) and six of seven genuinely 32-dimensional gate
+records; the exception is a record inherited from a prior circuit.
+Improvements on three block-decomposable 32×32 matrices follow by
 doubling 16×16 circuits, and the KLSW area improvement over the listed
 value is not claimed as best known (Section 5). On merged area it
 matches the best published values on two of eleven 16×16 entries and
 one of seven genuinely 32-dimensional matrices, trailing the rest.
-Controlled ablations (Section 7) show each tested component
-contributes within the tested grammar, budget and benchmarks, with
-matrix-dependent effects. In author-led Kaggle comparisons under
-equal 60 CPU-second caps (Appendix A), Stajic's best gate count was
-lower than the tested quick/standard competitor presets on seven of
-13 matrices, tied on one, and it was the only solver producing a
-verified circuit within the cap on five; competitor pipelines were
-budget-truncated and their full paper preset was not tested. All
+Removing the elite archive reduced pooled ablation success from 102 to
+61 of 128 trials; the effect of restarts varied by matrix and budget
+(Section 7). Under a 60 CPU-second cap (Appendix A), Stajic's best
+gate count was lower than the tested quick/standard competitor presets
+on seven of thirteen matrices, tied on one, and it was the only solver
+to return a verified circuit on five; those pipelines were
+budget-truncated and the full paper preset was not tested. All
 circuits are provided and verifiable with the included checker.
 
 **Keywords:** linear layers; XOR circuits; straight-line programs;
@@ -52,7 +50,8 @@ Related work falls into three lines: matrix construction (lightweight
 MDS matrices [SKOP15, BKL16, LS16, LW16, SS16, JPST17, LSL19];
 Joltik specification [JNP15], SmallScale AES [CMR05], AES
 [DR02]), depth-unbounded
-SLP heuristics in the Boyar–Peralta lineage [BP10, KLSW17], and
+SLP heuristics in the Boyar–Peralta lineage [BP10, KLSW17] (the
+depth-16 AES S-box circuit of [BP12] is in that lineage), and
 low-latency synthesis frameworks [SFX23, HILL26, TRM26], including
 depth-constrained linear optimization (DCLO) [BFP19]. The established
 elements here are the decomposition grammar's ingredients (forms,
@@ -76,14 +75,10 @@ independent row and column permutations (JOLTIK, SKOP15 involutory and
 LiWang involutory are equivalent, as are the LiuSim and LiWang
 circulants).
 
-Stajic takes a different approach: an exact decomposition grammar per
-output row, searched by annealed Gibbs sampling. The result is a
-unified search procedure, implemented in C++, that achieves
-competitive circuit quality in our experiments. Appendix A reports an
-author-led controlled same-machine comparison under equal CPU caps
-against the tested quick/standard competitor presets; those pipelines
-were budget-truncated under the caps and the full paper preset was
-not tested, so the comparison is stated only for the tested
+Appendix A reports a controlled same-machine comparison under equal
+CPU caps against the tested quick/standard competitor presets; those
+pipelines were budget-truncated under the caps and the full paper
+preset was not tested, so the comparison is stated only for the tested
 configurations.
 
 ## 2. Problem formulation
@@ -174,8 +169,10 @@ gates, so realized gates can be strictly less than C.
 Consequently the search objective is an upper bound on realized cost,
 and an exact infeasibility result for C (e.g. CP-SAT at a cap) would
 **not** by itself prove that no circuit with that realized gate count
-exists. All gate counts claimed in this paper are realized counts from
-the independent verifier, never selection costs.
+exists. Gate counts in Tables 1–3 and the benchmark results are realized
+counts from the verifier, never selection costs. The ablation study
+(Section 7, Table 4) instead counts runs reaching a selection-cost
+target, as defined there.
 
 Merged area: merge optimization is exact for each reconstructed
 circuit (maximum matching, below), while the best area across
@@ -221,7 +218,8 @@ for sweep s = 0 .. budget-1:
     if s mod cycle == 0:            # restart
         with prob. 2/3 (if elite nonempty): start from a random elite,
             re-randomizing each row independently with prob. 1/perturb_den
-        else: random selection
+            to a uniformly random cancellation-free option
+        else: uniformly random cancellation-free option per row
     beta = beta0 + (beta1 - beta0) * (s mod cycle) / cycle
     for rows i in random order:
         remove row i's forms from reference counts
@@ -260,9 +258,7 @@ performance in earlier experiments, and preliminary trials suggested
 that neither option pruning (capping extra forms) nor a weight-3-form
 bonus helped at 32×32; those isolating trials are not archived in
 this package. Removing cancellation entirely substantially reduces
-search performance in the controlled study (Section 7). Restart
-choices are drawn from the cancellation-free subset (Section 3
-pseudocode implementation).
+search performance in the controlled study (Section 7).
 
 ## 4. Results at 16×16
 Stajic matches all eleven published depth-3 XOR2 records (eleven
@@ -282,7 +278,8 @@ labels: 'beta40' denotes this tuned schedule — cycle = 64,
 β: 4.0 → 9.0, now the implementation default; the label is historical
 and does not mean β → 40. 'v3m2' denotes the earlier untuned
 annealing schedule, and 'base' the original baseline; Table 5 in
-Section 7 gives exact definitions of all historical labels.) The
+Table 5 in Section 7 summarizes the historical configurations we
+could reconstruct.) The
 tuned schedule's advantage is consistent in direction across the three
 historical datasets that contain both configurations: pooled
 descriptively, base succeeded in 481/608 runs and beta40 in 509/608
@@ -301,9 +298,9 @@ previously published record on 7 of 11 entries at both quick and
 standard presets (missing SmallScale, Joltik/SKOP-involutory and
 LiWang-involutory, and reaching only the old 47 on Hadamard); against
 the updated records including Hadamard-46, the count is 6 of 11.
-The controlled same-machine Kaggle comparison (equal CPU caps,
-author-led; competitor quick/standard presets budget-truncated, full
-paper preset untested) is reported in Appendix A. Gate count and merged area are reported separately
+The controlled same-machine Kaggle comparison (equal CPU caps;
+competitor quick/standard presets budget-truncated, full paper preset
+untested) is reported in Appendix A. Gate count and merged area are reported separately
 throughout: the competitor remains stronger on several area benchmarks,
 beating ours on SmallScale, and our area ties/gaps are stated per matrix
 rather than folded into the gate-count comparison. On merged area we tie the best published
@@ -312,8 +309,8 @@ elsewhere (Table 1; every value is asserted by verify_all.py against
 the best verified witness per matrix; see Table 1 caption).
 
 Figure 1 (paper/figure1_convergence.png) shows best-cost traces for
-two selected-seed reproduction runs from the author-led Kaggle
-reproduction (Appendix C): Hadamard-16 reaching 46 at sweep 3,299
+two selected-seed reproduction runs from the Kaggle reproduction
+(Appendix C): Hadamard-16 reaching 46 at sweep 3,299
 (1.61 s in the public notebook run, seed 8301) and AES MixColumns reaching 97 at sweep 1,319
 (1.74 s in the public notebook run, seed 8001). These are individual selected seeds, not typical
 runtimes, and the times are selected-seed search times excluding
@@ -396,21 +393,24 @@ against the shipped solver: Hadamard seed 8301 reaches 46 at sweep
 3,299 with identical evaluation count 54,631,440). Matrices and
 record targets: Hadamard-16 (46, hard), JOLTIK (46), SmallScale AES
 (45), LiuSim circulant (43, easy), and AES MixColumns 32×32 (97).
-Seeds 9101–9132 (16×16, 32 seeds per cell) and 9101–9116 (AES, 16
-per cell) are paired across variants. Eight AES seed numbers
-(9101–9108) also appear in an earlier archived experiment with a
-different target and budget (AES goal 96, 60,000 sweeps,
-results/bench32_off-1.csv); the overlap alone does not establish
-seed selection, and the full variant hit 7/8 on the overlapping
-subset and 8/8 on the remaining AES seeds. budget is 20,000 sweeps with early stop at the target.
+We paired variants by seed and allowed up to 20,000 sweeps per run.
+A run stopped when the selection cost reached the target, so a hit in
+this section is a search-target hit, not a verified realized gate
+count: in 9 of 57 saved best-per-cell checks the selection score
+exceeded the reconstructed gate count (e.g. uniform JOLTIK 74 vs 73
+gates, uniform AES 164 vs 152; results/abl_verify_best.json,
+results/abl_verify_best2.json). We used seeds 9101–9132 for the 16×16
+matrices and 9101–9116 for AES. Seeds 9101–9108 also appeared in an
+earlier AES experiment with a target of 96 and a budget of 60,000
+sweeps (results/bench32_off-1.csv). The full variant reached the
+present target on seven of those eight seeds and on all eight
+remaining seeds.
 Failed runs are included: expected time-to-target (ERT) is censored
 (total sweeps spent, failures charged the full budget, divided by
 hits). Paired comparisons against the full algorithm use the exact
 McNemar test on discordant seed pairs. These are pre-specified
 ablation comparisons against the full algorithm, reported without
-multiple-comparison correction and pooled over four matrices;
-"necessary" below means necessary within the tested grammar, budget
-and benchmark set, not a universal mathematical claim. The best
+multiple-comparison correction and pooled over four matrices. The best
 circuit of every cell
 was independently verified (symbolic check, gate recount, depth 3;
 results/abl_verify_best.json, results/abl_verify_best2.json). Raw
@@ -419,7 +419,8 @@ results/abl_results2.csv (784 runs); summaries regenerated by
 code/abl_analyze.py and code/abl_analyze2.py. All variants otherwise
 use the default (cycle 64, β: 4.0 → 9.0, elite 32, perturb 1/4).
 
-Table 4: controlled ablations. Pooled 16×16 success is hits out of
+Table 4: controlled ablations. Pooled 16×16 success is search-target
+hits (selection cost at target) out of
 128 (4 matrices × 32 seeds); AES is hits out of 16. Discordant pairs
 are full-only/variant-only successes on paired seeds (pooled 16×16),
 with exact McNemar p-values against the full algorithm.
@@ -435,73 +436,59 @@ with exact McNemar p-values against the full algorithm.
 | memtie (memory tie-breaking) | 77/128 (60.2%) | 15/16 | 33/8 | 0.0001 |
 | uniform sampling | 0/128 | 0/16 | 102/0 | <0.001 |
 | cfonly (cancellation-free only) | 0/128 | 0/16 | 102/0 | <0.001 |
-| noshare (sharing ignored) | 0/128 | 0/16 | 102/0 | <0.001 |
+| noshare (sharing ignored in sampling) | 0/128 | 0/16 | 102/0 | <0.001 |
 | noelite + greedy | 66/128 (51.6%) | — | — | — |
 | constbeta + noelite | 70/128 (54.7%) | — | — | — |
 
-The ablation results are discussed below.
-(1) *Representation.* Within the tested grammar, budget and benchmarks, the formulation
-appears necessary but not sufficient: restricting to cancellation-free decompositions
-(cfonly) or ignoring sharing in the sampling decision (noshare:
-delta = option size ignoring sharing, while the shared-form score is
-still tracked for the archive and target) eliminates search-target
-hits entirely (0/128 each, and 0/16 on AES). Uniform sampling also
-disables the elite archive, so its zero hits do not isolate sampling
-alone. Hits are defined by search selection cost; in 9 of 57 saved
-best-per-cell checks that score exceeded the reconstructed gate
-count (e.g. uniform JOLTIK 74 vs 73 gates, uniform AES 164 vs 152;
-results/abl_verify_best.json, results/abl_verify_best2.json), so
-zero hits means zero search-target hits, not a statement about every
-reconstruction. The cfonly failure does not appear to be a budget effect within the
-tested range: run at equal total candidate evaluations (up to 331M
-evaluations, far beyond the standard budget), it still succeeds 0/16
-and plateaus at exactly 48/49 gates on Hadamard/JOLTIK
-(results/abl_cfonly_long.json). Unsuccessful searches alone do not
-prove that cancellation-free decompositions cannot reach the records;
-they show only that this search, grammar restriction and budget did
-not reach them. These variants change the allowed decompositions and scoring while
-retaining row choices; they do not test a genuinely different
-representation, which would change the move operator and objective
-landscape simultaneously. Grammar and objective define
-which records are reachable; they do not explain hit-rate
-differences among search variants (47.7% to 79.7%).
-(2) *Annealing.* Annealed sampling matters beyond mere stochasticity:
-greedy argmin choice reaches 50.0% and constant-temperature sampling
-63.3%, against 79.7% for the cyclic schedule (McNemar p < 0.001 and
-p = 0.0003), while uniform sampling never reaches the search target (0/128; mean
-best selection cost 76.61, not mean realized gate count). This is a pooled statement: on Hadamard-16 alone,
-greedy (7/32), noelite (6/32), constbeta (6/32) and memtie (8/32)
-are indistinguishable from full (7/32) at this sample size, and on
-easy LiuSim every non-degenerate variant hits 32/32 (censored ERT
-279–1,566 sweeps). Pooled effects are driven by the
-medium-difficulty matrices.
-(3) *Elite memory.* Elite-archive reuse is the largest single search
-factor: removing it drops pooled success from 79.7% to 47.7%
-(discordant 45/4) and AES-32 from 15/16 to 1/16. Always reusing an
-elite gave fewer observed hits than reuse with probability 2/3
-(72.7% vs 79.7%, p = 0.064); the data do not establish an advantage
-for occasional random restarts. Memory tie-breaking is a different
-mechanism from the elite archive; enabling it hurts pooled success
-(60.2%, p = 0.0001), replicating the historical negative result,
-although it does not hurt on AES-32 in this sample (15/16, censored
-ERT 6,018 vs 7,095 sweeps) — an interaction at n = 16, reported as
-observed.
-(4) *Simpler randomized search.* Uniform sampling over the same
-grammar (with the elite archive disabled) reaches the search target
-0/128, greedy coordinate choice trails pooled by 29.7 percentage
-points, and constant-temperature sampling (81/128) is ahead of
-greedy (64/128) but behind the full variant (102/128). The depth-unbounded
-randomized heuristic of Section 6 remains a different comparison
-class (no depth constraint, unmatched budget).
-(5) *Principal innovation.* No single component reproduces the full
-algorithm; the contribution is the integration. The formulation
-(cancellation-allowing grammar plus exact shared-form objective)
-makes records reachable in these experiments; elite-archive annealed Gibbs search makes
-them reachable reliably; incremental reference-count scoring makes
-each candidate evaluation cheap (below). Combined ablations show
-partial substitution — noelite+greedy (51.6%) and
-constbeta+noelite (54.7%) each beat noelite alone (47.7%) — but
-neither combination approaches the full algorithm (79.7%).
+### Representation and scoring
+Restricting the grammar to cancellation-free decompositions (cfonly)
+or ignoring sharing in the sampling decision (noshare: delta is the
+option size ignoring sharing, while the shared-form score is still
+tracked for the archive and stopping test) gave no search-target hits
+(0/128 each, and 0/16 on AES). The cfonly result does not appear to be
+a budget effect within the tested range: run at equal total candidate
+evaluations (up to 331M evaluations, far beyond the standard budget),
+it still succeeds 0/16 and plateaus at exactly 48/49 gates on
+Hadamard/JOLTIK (results/abl_cfonly_long.json). Unsuccessful searches
+alone do not prove that cancellation-free decompositions cannot reach
+the records; they show only that this search, grammar restriction and
+budget did not reach them. These variants change the allowed
+decompositions and scoring while retaining row choices; they do not
+test a genuinely different representation, which would change the move
+operator and objective landscape simultaneously. Grammar and objective
+define which records are reachable in these experiments; they do not
+explain hit-rate differences among search variants (47.7% to 79.7%).
+
+### Sampling
+Annealed sampling matters beyond mere stochasticity: greedy argmin
+choice reaches 50.0% and constant-temperature sampling 63.3%, against
+79.7% for the cyclic schedule (McNemar p < 0.001 and p = 0.0003).
+Uniform sampling over the same grammar never reaches the search
+target (0/128; mean best selection cost 76.61, not mean realized gate
+count), but it also disables the elite archive, so its zero hits do
+not isolate sampling alone. This is a pooled statement: on
+Hadamard-16 alone, greedy (7/32), noelite (6/32), constbeta (6/32) and
+memtie (8/32) are indistinguishable from full (7/32) at this sample
+size, and on easy LiuSim every non-degenerate variant hits 32/32
+(censored ERT 279–1,566 sweeps). Pooled effects are driven by the
+medium-difficulty matrices. The depth-unbounded randomized heuristic
+of Section 6 remains a different comparison class (no depth
+constraint, unmatched budget).
+
+### Elite archive and restart policy
+Elite-archive reuse is the largest single search factor: removing it
+drops pooled success from 79.7% to 47.7% (discordant 45/4) and AES-32
+from 15/16 to 1/16. Always reusing an elite gave fewer observed hits
+than reuse with probability 2/3 (72.7% vs 79.7%, p = 0.064); the data
+do not establish an advantage for occasional random restarts. Memory
+tie-breaking is a different mechanism from the elite archive; enabling
+it hurts pooled success (60.2%, p = 0.0001), replicating the historical
+negative result, although it does not hurt on AES-32 in this sample
+(15/16, censored ERT 6,018 vs 7,095 sweeps) — an interaction at
+n = 16, reported as observed. Combined ablations show partial
+substitution — noelite+greedy (51.6%) and constbeta+noelite (54.7%)
+each beat noelite alone (47.7%) — but neither combination approaches
+the full algorithm (79.7%) at 20,000 sweeps.
 
 Restarts interact with matrix difficulty. Disabling cycle restarts
 entirely (norestart; β still cycles, elite archive maintained but
@@ -514,8 +501,9 @@ not a proven optimum for the hardest one. Censored ERT (sweeps)
 pooled by matrix illustrates the same ordering: on JOLTIK, full
 8,200 vs noelite 37,364 and greedy 30,166; on SmallScale AES, full
 8,949 vs noelite 52,919 and greedy 48,725; on Hadamard, full 81,835
-with all search variants in the 64,190–97,290 range except
-norestart. The ordering changes with the evaluation budget. Counting a run as
+(7/32 hits), with the other variants that recorded at least one hit
+in the 64,190–97,290 range except norestart; censored ERT is
+undefined for the zero-hit variants. The ordering changes with the evaluation budget. Counting a run as
 successful only if its stored hit evaluation count is within budget
 (a run that exhausted its sweep limit cannot acquire new hits later),
 pooled successes at 50M evaluations are elitealways 56, norestart
@@ -543,20 +531,16 @@ incremental version simply evaluates about 13 times as many
 candidates. Parallel-batch wall times in the ablation CSVs are
 contention-inflated and are not used for speed claims.
 
-Historical configuration labels used in the results files are defined
-in Table 5, except v2memory, v2restart and the area labels in
-results/bench_area.csv and results/bench_area2.csv, which are not
-defined there; the original command lines and the older sources
-documenting v3m1, v3m2 and base are not archived, so those labels
-remain provisional. All use elite size 32, elite-reuse probability 2/3,
-perturbation re-randomizing each row with probability 1/4 to a
-cancellation-free pick, and bonus = 0 unless stated. Exact command
-lines that produced each historical CSV were not archived; the
-definitions are recovered from the solver sources and experiment
-records, and the mapping from label syntax to parameters is the only
-consistent reading of those records. Where endpoints are documented
-in experiment records they are given as such; the 'base' endpoints
-are inferred from a solver comment and are marked accordingly.
+Table 5 summarizes the historical configurations we could
+reconstruct from solver sources and experiment records; the original
+command lines were not archived, and v2memory, v2restart and the area
+labels in results/bench_area.csv and results/bench_area2.csv are not
+defined there, so those labels remain provisional. All use elite size
+32, elite-reuse probability 2/3, perturbation re-randomizing each row
+with probability 1/4 to a cancellation-free pick, and bonus = 0 unless
+stated. Where endpoints are documented in experiment records they are
+given as such; the 'base' endpoints are inferred from a solver comment
+and are marked accordingly.
 
 Table 5: historical configuration reference. beta40 is the current
 default; its label is historical and does not mean β → 40.
@@ -599,7 +583,7 @@ are in circuits/gate_level/. The verifier reports the minimum-gate and
 minimum-area reconstructions separately (min_gates vs ge), since the two
 optima need not coincide. Search reproduction commands and expected outcomes are in
 `REPRODUCE.md`. Code, circuits, matrices and this manuscript are
-archived at https://github.com/UStajic/stajic-xor-circuits.
+archived at <https://github.com/UStajic/stajic-xor-circuits>.
 
 ## 9. Conclusion
 A single annealed Gibbs search over a row-decomposition grammar
@@ -610,8 +594,8 @@ records on genuinely 32-dimensional matrices (the exception is the
 seeded LiuSim-SFX 106), and matches two published 16×16 merged-area
 results and one 32×32 merged-area result; it trails the remaining
 published merged-area values (nine of eleven 16×16 entries, six of
-seven genuinely 32-dimensional matrices). An author-led controlled same-machine comparison under equal CPU
-caps is reported in Appendix A, with the competitor-preset and
+seven genuinely 32-dimensional matrices). A controlled same-machine comparison under equal CPU caps is
+reported in Appendix A, with the competitor-preset and
 budget-truncation caveats stated there. Controlled ablations (Section 7) evaluate the contribution
 of the integration of formulation, elite-archive annealed Gibbs
 search, and incremental scoring, with matrix-dependent exceptions
@@ -622,34 +606,33 @@ stated there. Open problems: AES 96
 - [GG84] S. Geman, D. Geman. Stochastic relaxation, Gibbs
   distributions, and the Bayesian restoration of images. IEEE Trans.
   Pattern Anal. Mach. Intell. 6(6):721–741, 1984.
-  doi:10.1109/TPAMI.1984.4767596. (Gibbs sampling / heat-bath updates.)
+  [doi:10.1109/TPAMI.1984.4767596](https://doi.org/10.1109/TPAMI.1984.4767596). (Gibbs sampling / heat-bath updates.)
 - [KGV83] S. Kirkpatrick, C. D. Gelatt Jr., M. P. Vecchi. Optimization
   by simulated annealing. Science 220(4598):671–680, 1983.
-  doi:10.1126/science.220.4598.671.
+  [doi:10.1126/science.220.4598.671](https://doi.org/10.1126/science.220.4598.671).
 - [LMS03] H. R. Lourenço, O. C. Martin, T. Stützle. Iterated local
   search. In Handbook of Metaheuristics, Int. Ser. Oper. Res. Manage.
-  Sci. 57, Kluwer, 2003, pp. 320–353. doi:10.1007/0-306-48056-5_11.
+  Sci. 57, Kluwer, 2003, pp. 320–353. [doi:10.1007/0-306-48056-5_11](https://doi.org/10.1007/0-306-48056-5_11).
 - [BFP19] J. Boyar, M. G. Find, R. Peralta. Small low-depth circuits
-  for cryptographic applications. Cryptogr. Commun. 11(1):109–127,
-  2019. doi:10.1007/s12095-018-0296-3. (Depth-constrained linear
+  for cryptographic applications. Cryptogr. Commun. 11(1):109–127, 2019. [doi:10.1007/s12095-018-0296-3](https://doi.org/10.1007/s12095-018-0296-3). (Depth-constrained linear
   optimization, DCLO.)
 - [BP10] J. Boyar, R. Peralta. A new combinational logic minimization
   technique with applications to cryptology. SEA 2010, LNCS
-  6049:178–189. doi:10.1007/978-3-642-13193-6_16.
+  6049:178–189. [doi:10.1007/978-3-642-13193-6_16](https://doi.org/10.1007/978-3-642-13193-6_16).
   (Boyar–Peralta heuristic lineage.)
 - [BP12] J. Boyar, R. Peralta. A small depth-16 circuit for the AES
   S-box. IFIP SEC 2012, IFIP AICT 376:287–298.
-  doi:10.1007/978-3-642-30436-1_24.
+  [doi:10.1007/978-3-642-30436-1_24](https://doi.org/10.1007/978-3-642-30436-1_24).
 - [SFX23] H. Shi, X. Feng, S. Xu. A framework with improved heuristics to
   optimize low-latency implementations of linear layers. IACR Trans.
-  Symmetric Cryptol. 2023(4):489–510. doi:10.46586/tosc.v2023.i4.489-510.
+  Symmetric Cryptol. 2023(4):489–510. [doi:10.46586/tosc.v2023.i4.489-510](https://doi.org/10.46586/tosc.v2023.i4.489-510).
 - [HILL26] Y. Li, Y. Wei, L. Li, J. Guo. HILL: efficient low-latency
   implementations of linear layers via heuristic search. IACR Trans.
-  Symmetric Cryptol. 2026(1):506–526. doi:10.46586/tosc.v2026.i1.506-526.
+  Symmetric Cryptol. 2026(1):506–526. [doi:10.46586/tosc.v2026.i1.506-526](https://doi.org/10.46586/tosc.v2026.i1.506-526).
 - [TRM26] M. Taha, A. Reyhani-Masoleh. Ties, splits and neighborhoods: new
   area records for low-latency linear layers. Cryptology ePrint Archive
   Paper 2026/2980 (2026). Code:
-  https://github.com/Carleton-SCI/low-latency-linear-layers
+  <https://github.com/Carleton-SCI/low-latency-linear-layers>
   (commit 2237261 used here, dated separately from the paper).
 - [Zhao26] P. Zhao, Q. Liu, J. Chen, Q. Yu, C. Jia, M. Wang. Beyond
   stepwise transformation: MILP model for low-area implementations of
@@ -669,7 +652,7 @@ stated there. Open problems: AES 96
   involutory matrices; JOLTIK diffusion layer.)
 - [BKL16] C. Beierle, T. Kranz, G. Leander. Lightweight multiplication
   in GF(2^n) with applications to MDS matrices. CRYPTO 2016, LNCS
-  9814:625–653. doi:10.1007/978-3-662-53018-4_23. (BeiKraLea circulant.)
+  9814:625–653. [doi:10.1007/978-3-662-53018-4_23](https://doi.org/10.1007/978-3-662-53018-4_23). (BeiKraLea circulant.)
 - [LS16] M. Liu, S. M. Sim. Lightweight MDS generalized circulant
   matrices. FSE 2016, LNCS 9783:101–120. (LiuSim circulant.)
 - [LW16] Y. Li, M. Wang. On the construction of lightweight circulant
@@ -677,23 +660,23 @@ stated there. Open problems: AES 96
   and involutory.)
 - [SS16] S. Sarkar, H. Syed. Lightweight diffusion layer: importance of
   Toeplitz matrices. IACR Trans. Symmetric Cryptol. 2016(1):95–113.
-  doi:10.13154/tosc.v2016.i1.95-113. (SarSye Toeplitz and involutory.)
+  [doi:10.13154/tosc.v2016.i1.95-113](https://doi.org/10.13154/tosc.v2016.i1.95-113). (SarSye Toeplitz and involutory.)
 - [JPST17] J. Jean, T. Peyrin, S. M. Sim, J. Tourteaux. Optimizing
   implementations of lightweight building blocks. IACR Trans. Symmetric
-  Cryptol. 2017(4):130–168. doi:10.13154/tosc.v2017.i4.130-168.
+  Cryptol. 2017(4):130–168. [doi:10.13154/tosc.v2017.i4.130-168](https://doi.org/10.13154/tosc.v2017.i4.130-168).
   (JeaPeySim matrices, incl. subfield construction.)
 - [KLSW17] T. Kranz, G. Leander, K. Stoffelen, F. Wiemer. Shorter linear
   straight-line programs for MDS matrices. IACR Trans. Symmetric
-  Cryptol. 2017(4):188–211. doi:10.13154/tosc.v2017.i4.188-211.
+  Cryptol. 2017(4):188–211. [doi:10.13154/tosc.v2017.i4.188-211](https://doi.org/10.13154/tosc.v2017.i4.188-211).
   (KLSW matrix; AES MixColumns 97-gate lineage.)
 - [JNP15] J. Jean, I. Nikolić, T. Peyrin. Joltik v1.3. CAESAR
-  submission, 2015. https://competitions.cr.yp.to/round2/joltikv13.pdf
+  submission, 2015. <https://competitions.cr.yp.to/round2/joltikv13.pdf>
   (Joltik cipher specification; benchmark matrix identical to the
   [SKOP15] involutory entry.)
 - [LSL19] S. Li, S. Sun, C. Li, Z. Wei, L. Hu. Constructing
   low-latency involutory MDS matrices with lightweight circuits.
   IACR Trans. Symmetric Cryptol. 2019(1):84–117.
-  doi:10.13154/tosc.v2019.i1.84-117. (168_130 construction, HW168
+  [doi:10.13154/tosc.v2019.i1.84-117](https://doi.org/10.13154/tosc.v2019.i1.84-117). (168_130 construction, HW168
   #130 in [TRM26] Table 3.)
 - [CMR05] C. Cid, S. Murphy, M. J. B. Robshaw. Small scale variants
   of the AES. FSE 2005, LNCS 3557:145–162. (SmallScale AES origin;
@@ -702,20 +685,19 @@ stated there. Open problems: AES 96
   Advanced Encryption Standard. Springer, 2002. (AES construction;
   implementation counts are cited to [TRM26] and [NIST26].)
 - [NIST26] National Institute of Standards and Technology. Circuit
-  Complexity: List of Circuits. https://csrc.nist.gov/projects/circuit-complexity/list-of-circuits
+  Complexity: List of Circuits. <https://csrc.nist.gov/projects/circuit-complexity/list-of-circuits>
   (AES MixColumns: 97 XORs at depth 3, 89 at depth 4, 88 at depth 5.)
 - [Xu26] R. Xu, D. He, C. Peng, J. Huang, M. Luo. New bitsliced
   speed records for AES and Rijndael-256 on ARM Cortex-M4.
   Cryptology ePrint Archive, Paper 2026/3429 (2026). (88-XOR
   bitsliced MixColumns circuit, Table 11; no depth-3 claim.)
-  Matrices are included verbatim in matrices/ as distributed with
-  [SFX23]/[TRM26].
 
-## Appendix A: controlled same-machine comparison (author-led, Kaggle)
-The primary computational comparison is two author-led experiments run
+## Appendix A: controlled same-machine comparison (Kaggle)
+The primary computational comparison is two experiments run by the
+author
 on Kaggle on 2026-12-24 (Intel Xeon 2.20 GHz, one pinned logical core,
-GCC 13.3.0, depth 3). This is author-led evidence on separate
-hardware, not independent replication. Compact summaries, exact
+GCC 13.3.0, depth 3), on separate hardware; it is not independent
+replication. Compact summaries, exact
 configurations, upload digests and caveats are archived in
 results/kaggle_comparison.json, results/kaggle_exp1_summary.csv,
 results/kaggle_exp2_summary.csv and
@@ -725,13 +707,12 @@ symbolic GF(2) correctness and depth at most 3, with zero failures
 (Experiment 1 Stajic 448; Experiment 2 Stajic 4,914; Experiment 2
 competitor 1,855). The raw witness archives are not redistributed in
 this package, but the executed notebooks with their outputs are
-public on Kaggle: Experiment 1 at https://www.kaggle.com/code/ugljesastajic/notebooka8e10c3487 and
+public on Kaggle: Experiment 1 at <https://www.kaggle.com/code/ugljesastajic/notebooka8e10c3487> and
 Experiment 2 (final long run, 8 h 46 min, published 2026-12-24) at
-https://www.kaggle.com/code/ugljesastajic/notebook0c8bae5b84. The archived witnesses are therefore
+<https://www.kaggle.com/code/ugljesastajic/notebook0c8bae5b84>. The archived witnesses are therefore
 inspectable via the public Kaggle notebook outputs; SHA-256 digests
 in results/kaggle_comparison.json identify the audited executed
-notebooks and result archives. The verification remains author-led,
-not independent replication.
+notebooks and result archives.
 
 **Experiment 2 (primary; 694/694 planned records).** Thirteen
 matrices — seven published matrices and six deterministic holdouts
@@ -828,9 +809,12 @@ in 565.15, Hadamard 47 in 484.73 and LiWang circulant 43 in
 236.12.
 
 **ERT definition and fairness caveats.** ERT is the sum of attempt
-costs divided by hits, with failures included. For Stajic, attempt
-cost includes preparation and, in Experiment 2, circuit export;
-for competitor attempts it is actual attempt CPU up to the cap.
+costs divided by hits, with failures included. For a successful
+Stajic attempt, the charged cost is the discovery time plus the
+export of that snapshot (earlier exports are not summed), with
+preparation included; for a failed attempt it is the recorded attempt
+CPU up to the cap. Competitor attempts are charged actual attempt CPU
+up to the cap. The 11.45 s median below uses the logged CPU field.
 Equal cap is not equal consumed CPU: Stajic's fixed-sweep search
 usually finishes before the cap (median CPU at the 60 CPU-second
 cap was 11.45 s), so its failure cost in ERT is usually well below
@@ -868,10 +852,10 @@ record). JeaPeySim-involutory's area witness verifies at 122.38 GE,
 above the 121.05 GE record; it does not tie. The KLSW area result of
 218.72 GE is independently verifiable using circuits/KLSW_80.sel.
 
-## Appendix C: author-led reproduction and comparison on separate hardware (Kaggle, 2026-12-22 and 2026-12-24)
+## Appendix C: reproduction and comparison on separate hardware (Kaggle, 2026-12-22 and 2026-12-24)
 The author reproduced the package on Kaggle's hosted CPU (separate
-from the development machine; this is author-led reproduction, not
-confirmation by an unrelated researcher): sha256sum -c clean; verify_all.py reported
+from the development machine; not confirmation by an unrelated
+researcher): sha256sum -c clean; verify_all.py reported
 ALL CIRCUITS VERIFIED (24/24 in the archive revision reproduced
 there; the current package performs 37 publication assertions including area
 assertions, plus full-corpus traversal); the search found SKOP15 Hadamard at 46
@@ -884,7 +868,7 @@ times excluding preparation and checking;
 make_tables.py regenerated all tables matching this paper. Kaggle CPUs
 are shared/virtualized, so these selected-seed timings support the
 seconds-scale claim only. The controlled comparison experiments of
-Appendix A were also author-led Kaggle runs (2026-12-24):
+Appendix A were also Kaggle runs by the author (2026-12-24):
 Experiment 1 (708 records, 00:29:01–02:14:09 UTC) and Experiment 2
 (694/694 planned records, 09:31:03–18:17:16 UTC), with compact
 summaries, configurations and SHA-256 digests of the executed
@@ -894,10 +878,10 @@ witnesses from those experiments passed the author's symbolic
 verification at depth at most 3 (raw archives external to this
 package but inspectable via the public Kaggle notebook outputs;
 digests in results/kaggle_comparison.json). The executed comparison
-notebooks are public: Experiment 1 at https://www.kaggle.com/code/ugljesastajic/notebooka8e10c3487
-and Experiment 2 (final long run) at https://www.kaggle.com/code/ugljesastajic/notebook0c8bae5b84.
+notebooks are public: Experiment 1 at <https://www.kaggle.com/code/ugljesastajic/notebooka8e10c3487>
+and Experiment 2 (final long run) at <https://www.kaggle.com/code/ugljesastajic/notebook0c8bae5b84>.
 The saved reproduction notebook with full outputs is public at
-https://www.kaggle.com/code/ugljesastajic/notebookc7d116c829.
+<https://www.kaggle.com/code/ugljesastajic/notebookc7d116c829>.
 
 ## Appendix D: literature check
 Records compared against [TRM26] (Cryptology ePrint Archive, Paper
