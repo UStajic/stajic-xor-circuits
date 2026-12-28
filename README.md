@@ -40,9 +40,16 @@ as the best known construction — see paper Section 5).
   constant-temperature 63.3%); incremental scoring is
   trajectory-identical to full rescoring at about 13× lower CPU per
   candidate evaluation. Effects are matrix-dependent (see paper).
-- **Compute:** exploratory same-machine timing observations against the
-  released Taha–Reyhani-Masoleh code (ePrint 2026/2980) are reported
-  with their methodological limitations in the paper, Appendix A.
+- **Compute:** author-led controlled same-machine Kaggle comparisons
+  against the released Taha–Reyhani-Masoleh code (ePrint 2026/2980)
+  are reported in the paper, Appendix A. Under equal 60 CPU-second
+  caps (10 paired seeds, 13 matrices including six holdouts),
+  Stajic's best gate count was lower than the tested quick/standard
+  competitor presets on seven matrices, tied on one, and it was the
+  only solver to produce a verified circuit within the cap on five;
+  competitor pipelines were budget-truncated and the full paper
+  preset was not tested. All 7,217 archived witnesses passed
+  independent symbolic verification at depth ≤ 3.
   Selected-seed author-led reproduction runs on Kaggle reached
   Hadamard-46 in 1.04 s (seed 8301) and AES-97 in 1.13 s (seed 8001);
   across seeds Hadamard-46 succeeds in 10/32 tuned runs (median
@@ -79,10 +86,10 @@ PASS/FAIL output.
 | Path | Contents |
 |---|---|
 | `paper/` | Manuscript (`paper.md`, `paper.tex`, `paper.typ`, `paper.pdf`, Figure 1) |
-| `code/` | Search (`stajic.cpp`), area polish, preparation, verifier, table/timing scripts, ablation solvers/drivers/analyzers (`abl_*`) |
+| `code/` | Search (`stajic.cpp`), area polish, preparation, verifier, table scripts, ablation solvers/drivers/analyzers (`abl_*`) |
 | `circuits/` | 24 claimed circuits, gate-level exports (`gate_level/`), area witnesses (`area/`), unseen-matrix witnesses |
 | `matrices/` | Benchmark matrices verbatim, plus unseen test matrices |
-| `results/` | Machine-readable tables, hit-rate statistics, timing data, ablation runs/summaries (`abl_*`) |
+| `results/` | Machine-readable tables, hit-rate statistics, ablation runs/summaries (`abl_*`), controlled Kaggle comparison summaries (`kaggle_*`) |
 | `competitor/` | Head-to-head protocol, commands, per-run digest, verification of all 44 competitor circuits |
 | `REPRODUCE.md` | Step-by-step reproduction guide |
 | `THIRD_PARTY_NOTICES.md` | Provenance of externally sourced material |
@@ -95,8 +102,10 @@ Gate counts are realized verifier counts, never selection costs
 gates). The search does not credit output reuse. Decomposable and
 genuinely 32-dimensional results are always reported separately.
 Merged-area numbers use forest matching for XOR3 merges (chain merges
-are not realizable). Speedup ratios are provisional estimates pending
-independent reproduction of the timing ratios. Details in the paper, Sections 2, 4–5 and 7 and
+are not realizable). The Kaggle comparison is author-led, competitor
+quick/standard pipelines were budget-truncated under the CPU caps,
+and the full paper preset was not tested; no headline speedup ratio
+is claimed. Details in the paper, Sections 2, 4–5 and 7 and
 Appendix A.
 
 ## License

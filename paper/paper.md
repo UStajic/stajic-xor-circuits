@@ -27,7 +27,7 @@ matches the best published values on two of the eleven 16×16 entries
 (the two circulants) and trails the remaining nine, and on the seven
 genuinely 32-dimensional matrices it matches one published area value
 (LiWang-involutory-32, via a separate area-optimized circuit) and trails
-the other six. Controlled ablations on fresh seeds (Section 7) show the cancellation-allowing grammar and shared-form objective are necessary (removing either eliminates record hits), while elite-archive reuse and annealed sampling each contribute large pooled gains; effects are matrix-dependent and are not uniform on the hardest matrix. All circuits are provided and independently
+the other six. Controlled ablations on fresh seeds (Section 7) show the cancellation-allowing grammar and shared-form objective are necessary (removing either eliminates record hits), while elite-archive reuse and annealed sampling each contribute large pooled gains; effects are matrix-dependent and are not uniform on the hardest matrix. In author-led same-machine Kaggle comparisons under equal 60 CPU-second caps (10 paired seeds, 13 matrices including six holdouts; Appendix A), Stajic's best gate count was lower than the tested quick/standard competitor presets on seven matrices, tied on one, and it was the only solver to produce a verified circuit within the cap on five; the competitor pipelines were budget-truncated and their full paper preset was not tested. All circuits are provided and independently
 verifiable with the included checker.
 
 **Keywords:** linear layers; XOR circuits; straight-line programs;
@@ -80,10 +80,12 @@ circulants).
 Stajic takes a different approach: an exact decomposition grammar per
 output row, searched by annealed Gibbs sampling. The result is a
 single, simple algorithm — one C++ file, no stages — that achieves
-competitive circuit quality in our experiments; exploratory same-machine
-timing observations and their methodological limitations are reported
-in Appendix A, and a controlled comparison of computational efficiency
-remains future work.
+competitive circuit quality in our experiments. Appendix A reports an
+author-led controlled same-machine comparison under equal CPU caps
+against the tested quick/standard competitor presets; those pipelines
+were budget-truncated under the caps and the full paper preset was
+not tested, so the comparison is stated only for the tested
+configurations.
 
 ## 2. Problem formulation
 Let M be an n×n binary matrix over GF(2), n ∈ {16, 32}, with pairwise
@@ -293,8 +295,9 @@ previously published record on 7 of 11 entries at both quick and
 standard presets (missing SmallScale, Joltik/SKOP-involutory and
 LiWang-involutory, and reaching only the old 47 on Hadamard); against
 the updated records including Hadamard-46, the count is 6 of 11.
-Exploratory timing observations and their methodological limitations
-are confined to Appendix A. Gate count and merged area are reported separately
+The controlled same-machine Kaggle comparison (equal CPU caps,
+author-led; competitor quick/standard presets budget-truncated, full
+paper preset untested) is reported in Appendix A. Gate count and merged area are reported separately
 throughout: the competitor remains stronger on several area benchmarks,
 beating ours on SmallScale, and our area ties/gaps are stated per matrix
 rather than folded into the gate-count comparison. On merged area we tie the best published
@@ -361,7 +364,7 @@ slightly below Stajic, as expected since it is not depth-constrained;
 Stajic's circuits are depth 3. Budgets are not matched and are reported
 for transparency (results/unseen_budgets.json): greedy CSE ~0.002 s per
 matrix, BP-inspired heuristic ~36 s (200 Python trials), Stajic ~52 s (8 runs
-of 20k sweeps, best taken). A matched-budget comparison is future work. All 64 run witnesses and logs are in
+of 20k sweeps, best taken). A matched-budget, depth-constrained comparison against that heuristic remains open. All 64 run witnesses and logs are in
 circuits/unseen/ and results/unseen_logs.json, and the generation
 script regenerates matrices, witnesses, and baselines deterministically.
 No records exist for these matrices; the point is generalization: the
@@ -557,9 +560,9 @@ records on genuinely 32-dimensional matrices (the exception is the
 seeded LiuSim-SFX 106), and matches two published 16×16 merged-area
 results and one 32×32 merged-area result; it trails the remaining
 published merged-area values (nine of eleven 16×16 entries, six of
-seven genuinely 32-dimensional matrices). Exploratory timing
-observations are reported with their methodological limitations in
-Appendix A. Controlled ablations (Section 7) attribute the effect
+seven genuinely 32-dimensional matrices). An author-led controlled same-machine comparison under equal CPU
+caps is reported in Appendix A, with the competitor-preset and
+budget-truncation caveats stated there. Controlled ablations (Section 7) attribute the effect
 to the integration of formulation, elite-archive annealed Gibbs
 search, and incremental scoring, with matrix-dependent exceptions
 stated there. Open problems: AES 96
@@ -626,44 +629,140 @@ stated there. Open problems: AES 96
   Matrices are included verbatim in matrices/ as distributed with
   [SFX23]/[TRM26].
 
-## Appendix A: head-to-head protocol and timing methodology
-Same machine for both solvers: VM, 4 vCPU visible (~1.5 shared cores),
-7 GB RAM, g++ 13.3, Python 3.12. Both run single-threaded per run.
-Competitor: [TRM26] released code at commit 2237261, driven by slpd.py;
-presets quick (stage 1: 8 runs width 500; stages 2--4: 2 seeds) and
-standard (stage 1: 14 runs width 2000; stages 2--4: 4 seeds). The
-competitor reached the previously published record on 7 of 11 entries
-at each preset (6 of 11 against the updated records including
-Hadamard-46); it did
-not reach it on SmallScale, Joltik/SKOP-involutory, or LiWang-involutory,
-and reached only the old 47 on Hadamard.
+## Appendix A: controlled same-machine comparison (author-led, Kaggle)
+The primary computational comparison is two author-led experiments run
+on Kaggle on 2026-12-24 (Intel Xeon 2.20 GHz, one pinned logical core,
+GCC 13.3.0, depth 3). This is author-led evidence on separate
+hardware, not independent replication. Compact summaries, exact
+configurations, upload digests and caveats are archived in
+results/kaggle_comparison.json, results/kaggle_exp1_summary.csv,
+results/kaggle_exp2_summary.csv and
+results/kaggle_comparison_README.md. All 7,217 archived circuit
+witnesses from the two experiments were independently checked for
+symbolic GF(2) correctness and depth at most 3, with zero failures
+(Experiment 1 Stajic 448; Experiment 2 Stajic 4,914; Experiment 2
+competitor 1,855).
 
-Timing normalization, stated plainly: competitor stage logs record wall
-seconds; converting them to core-seconds uses an estimated core-scale
-factor of about 0.70 for this VM, which is an estimate, not a measurement.
-Stajic runs logged wall time only. We therefore report both
-normalizations (code/time_to_target.py, results/time_to_target.json):
-at the standard preset, across the seven benchmark entries for which
-the competing implementation reached the previous record, the median
-ratio of competitor computational effort to Stajic expected
-time-to-target (tuned configuration, preparation included) was 363x
-under estimated core-second normalization and 964x under cumulative
-wall-time normalization. Six comparisons used identical gate-count
-targets; the Hadamard comparison used unequal targets (47 gates for
-the competitor, the previously published record; 46 for Stajic, the
-new record). Both ratios are exploratory estimates subject to the
-timing limitations below. The core-scale factor varies by preset (quick ~0.70,
-standard 0.19-0.38) because it absorbs different parallelism and
-contention in the logged runs, and wall-sum is cumulative per-run wall
-time, not elapsed wall-clock; both ratios are provisional estimates
-pending independent reproduction, not established speedups. Preparation cost for Stajic (prepare.py option
-enumeration) was measured at 0.19 s per matrix; it is included in the
-Stajic figures above and is a non-negligible fraction of the fastest
-(~1 s) runs, though small next to the competitor totals. Raw artifacts in competitor/: PROTOCOL.md
-(full protocol), run_taha.py (exact commands, idempotent),
-runs_digest.txt (per-run log digest), comparison.json (per-matrix
-times), verification.json (independent verification of all 44 competitor
-circuits).
+**Experiment 2 (primary; 694/694 planned records).** Thirteen
+matrices — seven published matrices and six deterministic holdouts
+with row weights 5–8 — were run under a 60 CPU-second cap with 10
+paired seeds (101–110) per arm: Stajic (default configuration,
+20,000 sweeps, preparation and circuit export charged) and the
+Taha–Reyhani-Masoleh quick and standard presets [TRM26] run from
+the matrix only. Arm counts over the whole experiment (including
+the 10 CPU-second extra-seed and 600 CPU-second sensitivity arms
+below) were Stajic 422, quick 136 and standard 136. Best verified
+gate counts within the 60 CPU-second cap were:
+
+| Matrix | Stajic | Quick | Standard |
+|---|---:|---:|---:|
+| SmallScale AES | 45 | 47 | 47 |
+| JOLTIK | 46 | 48 | 48 |
+| SKOP15 Hadamard | 46 | 48 | 48 |
+| LiWang circulant 16 | 43 | 43 | 44 |
+| AES MixColumns | 97 | — | — |
+| BeiKraLea circulant 32 | 104 | — | — |
+| LiWang-32 | 99 | 101 | — |
+| Holdout 16 #1 | 51 | 53 | 54 |
+| Holdout 16 #2 | 49 | 51 | 50 |
+| Holdout 16 #3 | 51 | 53 | 53 |
+| Holdout 32 #1 | 115 | — | — |
+| Holdout 32 #2 | 123 | — | — |
+| Holdout 32 #3 | 115 | — | — |
+
+A dash means no verified circuit witness was produced within the
+cap; it does not mean the competitor cannot solve that matrix given
+more time. Stajic's best gate count was lower than the available
+competitor results on seven matrices, tied on LiWang circulant 16,
+and Stajic was the only solver to produce a verified witness within
+the cap on five (AES MixColumns, BeiKraLea circulant 32 and the
+three 32-bit holdouts).
+
+Target hits at 60 CPU-seconds (10 seeds per arm; ERT in CPU-seconds,
+defined below) were:
+
+| Matrix / target | Stajic hits | Stajic ERT | Quick hits | Standard hits |
+|---|---:|---:|---:|---:|
+| SmallScale AES 46 | 10/10 | 1.34 | 0/10 | 0/10 |
+| SmallScale AES 45 | 9/10 | 3.40 | 0/10 | 0/10 |
+| JOLTIK 47 | 10/10 | 2.34 | 0/10 | 0/10 |
+| JOLTIK 46 | 9/10 | 4.13 | 0/10 | 0/10 |
+| Hadamard 47 | 10/10 | 1.70 | 0/10 | 0/10 |
+| Hadamard 46 | 2/10 | 37.35 | 0/10 | 0/10 |
+| LiWang circulant 43 | 10/10 | 1.11 | 1/10 | 0/10 |
+| AES MixColumns 97 | 10/10 | 5.50 | 0/10 | 0/10 |
+| BeiKraLea 104 | 10/10 | 3.54 | 0/10 | 0/10 |
+| LiWang-32 98 | 0/10 | — | 0/10 | 0/10 |
+
+The negatives are part of the result: the LiWang-32 target of 98
+was reached by no arm (Stajic best 99), and Hadamard-46 reliability
+at this cap was low (2/10). With 22 additional Stajic seeds under a
+10 CPU-second cap, target hits were SmallScale AES 22/22 at 46 and
+21/22 at 45, JOLTIK 22/22 at 47 and 18/22 at 46, Hadamard 22/22 at
+47 and 10/22 at 46, LiWang circulant 22/22 at 43, AES MixColumns
+14/22 at 97, BeiKraLea 22/22 at 104 and LiWang-32 0/22 at 98. In a
+600 CPU-second sensitivity arm (two paired seeds, three matrices),
+best gate counts were SmallScale AES 45 (Stajic) vs 46 (quick) vs
+47 (standard), Hadamard 47 vs 48 vs 48, and AES MixColumns 97 vs
+99 vs no witness; Stajic reached AES 97 on both seeds (ERT 3.11
+CPU-seconds) and neither competitor preset reached it within the
+cap. With n = 2 this arm is a sensitivity check, not a reliable
+speedup estimate. Likewise, the single competitor target success
+at 60 CPU-seconds (LiWang circulant quick, 1/10) is too fragile to
+support a headline ERT ratio, and no such ratio is claimed.
+
+**Experiment 1 (708 records).** Four 16x16 matrices, seeds 1–32,
+20,000 sweeps: Stajic default (cycle 64, β: 4.0 → 9.0) and tuned
+(cycle 128, β: 5.0 → 11.0) configurations against competitor
+forward beam search at widths 500 and 2000 (stage 1 of the shipped
+tool only; the beam runs are scored against two targets where
+applicable). Successes and ERT (CPU-seconds, preparation included)
+were:
+
+| Matrix / target | Default | Default ERT | Tuned | Tuned ERT | Beam W500 | Beam W2000 |
+|---|---:|---:|---:|---:|---:|---:|
+| SmallScale AES 46 | 32/32 | 0.565 | 31/32 | 1.121 | 0/32 | 0/32 |
+| SmallScale AES 45 | 25/32 | 3.562 | 22/32 | 5.682 | 0/32 | 0/32 |
+| JOLTIK 47 | 32/32 | 1.138 | 29/32 | 2.789 | 0/32 | 0/32 |
+| JOLTIK 46 | 30/32 | 2.576 | 23/32 | 5.795 | 0/32 | 0/32 |
+| Hadamard 47 | 30/32 | 1.685 | 30/32 | 2.375 | 0/32 | 0/32 |
+| Hadamard 46 | 8/32 | 27.537 | 9/32 | 23.948 | 0/32 | 0/32 |
+| LiWang circulant 43 | 32/32 | 0.518 | 32/32 | 0.642 | 0/32 | 0/32 |
+
+The default configuration had lower ERT than the tuned
+configuration on six of the seven targets (exception:
+Hadamard-46). One shipped quick-preset pipeline run per matrix
+(n = 1, reported for completeness, not as a statistical comparison)
+produced SmallScale AES 47 gates in 686.27 CPU-seconds, JOLTIK 47
+in 565.15, Hadamard 47 in 484.73 and LiWang circulant 43 in
+236.12.
+
+**ERT definition and fairness caveats.** ERT is the sum of attempt
+costs divided by hits, with failures included. For Stajic, attempt
+cost includes preparation and, in Experiment 2, circuit export;
+for competitor attempts it is actual attempt CPU up to the cap.
+Equal cap is not equal consumed CPU: Stajic's fixed-sweep search
+usually finishes before the cap (median CPU at the 60 CPU-second
+cap was 11.45 s), so its failure cost in ERT is usually well below
+the cap, while competitor failures are charged up to the full cap.
+This asymmetry is a consequence of the restart-ERT accounting and
+of Stajic's fixed budget; it must be kept in mind when reading ERT
+values. Competitor quick/standard pipelines were budget-truncated
+under the caps — recorded stage jobs were stage 1: 1,058, stage 2:
+86, stage 3: 8 and stage 4: 7, and only 2/136 quick and 0/136
+standard pipelines completed within cap — and the full paper
+preset was not tested. Claims therefore concern the tested
+quick/standard presets under CPU caps, not the competitor method
+at its full published budget (roughly 94 thread-hours for eleven
+16x16 matrices at the paper preset). Sample sizes are n = 10
+paired seeds at 60 CPU-seconds (a 0/10 hit rate has Wilson 95%
+upper bound about 0.28) and n = 2 at 600 CPU-seconds. Earlier
+development-machine head-to-head runs (competitor reaching the
+previously published record on 7 of 11 entries at quick and
+standard presets, 6 of 11 against the updated records; protocol
+and artifacts in competitor/) are retained as protocol history;
+their exploratory timing ratios are superseded by the controlled
+comparison above and are no longer reported.
 
 ## Appendix B: area witnesses
 Every area number asserted by the verification suite has a circuit
@@ -677,7 +776,7 @@ record). JeaPeySim-involutory's area witness verifies at 122.38 GE,
 above the 121.05 GE record; it does not tie. The KLSW area result of
 218.72 GE is independently verifiable using circuits/KLSW_80.sel.
 
-## Appendix C: author-led reproduction on separate hardware (Kaggle, 2026-12-22)
+## Appendix C: author-led reproduction and comparison on separate hardware (Kaggle, 2026-12-22 and 2026-12-24)
 The author reproduced the package on Kaggle's hosted CPU (separate
 from the development machine; this is author-led reproduction, not
 confirmation by an unrelated researcher): sha256sum -c clean; verify_all.py reported
@@ -689,8 +788,16 @@ development machine, confirming per-seed determinism across hardware),
 AES MixColumns at 97 gates in 1.13 s (seed 8001), and LiuSim circulant
 at 107 gates in 85.9 s with the hard-matrix schedule (seed 9801);
 make_tables.py regenerated all tables matching this paper. Kaggle CPUs
-are shared/virtualized, so these timings support the seconds-scale claim
-but do not by themselves establish the Appendix A ratios. The saved
+are shared/virtualized, so these selected-seed timings support the
+seconds-scale claim only. The controlled comparison experiments of
+Appendix A were also author-led Kaggle runs (2026-12-24):
+Experiment 1 (708 records, 00:29:01–02:14:09 UTC) and Experiment 2
+(694/694 planned records, 09:31:03–18:17:16 UTC), with compact
+summaries, configurations and SHA-256 digests of the executed
+notebooks and result archives in results/kaggle_comparison.json
+and results/kaggle_comparison_README.md. All 7,217 archived
+witnesses from those experiments passed independent symbolic
+verification at depth at most 3. The saved
 notebook with full outputs is public at https://www.kaggle.com/code/ugljesastajic/notebookc7d116c829.
 
 ## Appendix D: literature check

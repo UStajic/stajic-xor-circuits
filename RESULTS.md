@@ -1,4 +1,4 @@
-# Results summary (2026-12-22)
+# Results summary (updated 2026-12-28)
 
 Records: Taha & Reyhani-Masoleh summary.json best XOR2 / UMC area.
 All circuits independently verified (symbolic, depth 3, forest-matching merges).
@@ -52,3 +52,21 @@ results/abl_results2.csv; summaries results/abl_summary*.json.
 Historical configuration labels: paper Table 5. Pooled historical
 beta40 vs base: 509/608 vs 481/608 (descriptive; datasets differ in
 composition).
+
+## Controlled Kaggle comparison (author-led, 2026-12-24; paper Appendix A)
+Experiment 1: 708 records, 4 matrices, seeds 1-32. Stajic default/tuned
+target hits and ERTs are in results/kaggle_exp1_summary.csv; competitor
+forward beam search (widths 500/2000, stage 1 only) reached none of
+the seven targets. Default ERT beat tuned on 6/7 targets.
+Experiment 2: 694/694 planned records, 13 matrices (7 published + 6
+holdouts). At 60 CPU-s, 10 paired seeds, Stajic best gates were lower
+than tested quick/standard presets on 7 matrices, tied on 1
+(LiWang circulant 16, 43), and Stajic was the only solver with a
+verified witness within cap on 5. Negatives: LiWang-32 98 reached by
+no arm (Stajic best 99); Hadamard-46 Stajic 2/10 at 60 CPU-s, 0/2 at
+600 CPU-s. Competitor pipelines were budget-truncated (stage jobs
+1058/86/8/7); full paper preset untested. All 7,217 archived
+witnesses independently verified (GF(2), depth <= 3, 0 failures).
+Compact data: results/kaggle_comparison.json,
+results/kaggle_exp1_summary.csv, results/kaggle_exp2_summary.csv,
+results/kaggle_comparison_README.md.

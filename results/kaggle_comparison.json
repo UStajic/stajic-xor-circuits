@@ -1,0 +1,717 @@
+{
+  "provenance": "Author-led Kaggle runs on 2026-12-24; compact summaries derived from archived raw records. Full witness archives are not redistributed in this package; SHA-256 digests identify the audited uploads.",
+  "uploads": {
+    "notebooka8e10c3487.ipynb": {
+      "bytes": 40453,
+      "sha256": "6537c9c18d863849f599955bebafa5f0727be990e11963dd7d850da7648debd5"
+    },
+    "results.zip": {
+      "bytes": 6424830,
+      "sha256": "5fc21a3edff40632c40921aa81bfb696afbb19c2673eef558c9f73f43fc1e8c1"
+    },
+    "notebook0c8bae5b84__1.ipynb": {
+      "bytes": 67142,
+      "sha256": "70734578828eb2d42d7f7629410745eee38bca99d9c8a8f0b81d685701a7d0ba"
+    },
+    "final_results__1__0_mi2l.zip": {
+      "bytes": 12634152,
+      "sha256": "68210cc8243f1b7fe3f7c64a42ab736003d41229b955b2f90d07954b83b604bb"
+    }
+  },
+  "machine": {
+    "cpu": "Intel Xeon @ 2.20 GHz",
+    "logical_cpus": 4,
+    "pinned_core": 0,
+    "compiler": "GCC 13.3.0",
+    "depth": 3
+  },
+  "experiment1": {
+    "utc": "2026-12-24T00:29:01Z/2026-12-24T02:14:09Z",
+    "records": 708,
+    "arms": {
+      "stajic-default": 224,
+      "stajic-tuned": 224,
+      "taha-w500": 128,
+      "taha-w2000": 128,
+      "taha-pipeline": 4
+    },
+    "seeds": "1-32",
+    "stajic_sweeps": 20000,
+    "stajic_default": "cycle=64, beta 4.0->9.0",
+    "stajic_tuned": "cycle=128, beta 5.0->11.0",
+    "competitor": "forward beam search widths 500/2000 (stage 1 only), plus one shipped quick pipeline run per matrix",
+    "ert": "total CPU including Stajic preparation, divided by successes; failures included",
+    "targets": [
+      {
+        "matrix": "SmallAES",
+        "target": 46,
+        "stajic-default": {
+          "hits": 32,
+          "n": 32,
+          "ert_cpu_s": 0.565,
+          "total_cpu_s": 18.07
+        },
+        "stajic-tuned": {
+          "hits": 31,
+          "n": 32,
+          "ert_cpu_s": 1.121,
+          "total_cpu_s": 34.75
+        },
+        "taha-w500": {
+          "hits": 0,
+          "n": 32,
+          "ert_cpu_s": null,
+          "total_cpu_s": 184.05
+        },
+        "taha-w2000": {
+          "hits": 0,
+          "n": 32,
+          "ert_cpu_s": null,
+          "total_cpu_s": 666.92
+        }
+      },
+      {
+        "matrix": "SmallAES",
+        "target": 45,
+        "stajic-default": {
+          "hits": 25,
+          "n": 32,
+          "ert_cpu_s": 3.562,
+          "total_cpu_s": 89.05
+        },
+        "stajic-tuned": {
+          "hits": 22,
+          "n": 32,
+          "ert_cpu_s": 5.682,
+          "total_cpu_s": 125.01
+        },
+        "taha-w500": {
+          "hits": 0,
+          "n": 32,
+          "ert_cpu_s": null,
+          "total_cpu_s": 184.05
+        },
+        "taha-w2000": {
+          "hits": 0,
+          "n": 32,
+          "ert_cpu_s": null,
+          "total_cpu_s": 666.92
+        }
+      },
+      {
+        "matrix": "JOLTIK",
+        "target": 47,
+        "stajic-default": {
+          "hits": 32,
+          "n": 32,
+          "ert_cpu_s": 1.138,
+          "total_cpu_s": 36.41
+        },
+        "stajic-tuned": {
+          "hits": 29,
+          "n": 32,
+          "ert_cpu_s": 2.789,
+          "total_cpu_s": 80.89
+        },
+        "taha-w500": {
+          "hits": 0,
+          "n": 32,
+          "ert_cpu_s": null,
+          "total_cpu_s": 178.41
+        },
+        "taha-w2000": {
+          "hits": 0,
+          "n": 32,
+          "ert_cpu_s": null,
+          "total_cpu_s": 663.57
+        }
+      },
+      {
+        "matrix": "JOLTIK",
+        "target": 46,
+        "stajic-default": {
+          "hits": 30,
+          "n": 32,
+          "ert_cpu_s": 2.576,
+          "total_cpu_s": 77.28
+        },
+        "stajic-tuned": {
+          "hits": 23,
+          "n": 32,
+          "ert_cpu_s": 5.795,
+          "total_cpu_s": 133.29
+        },
+        "taha-w500": {
+          "hits": 0,
+          "n": 32,
+          "ert_cpu_s": null,
+          "total_cpu_s": 178.41
+        },
+        "taha-w2000": {
+          "hits": 0,
+          "n": 32,
+          "ert_cpu_s": null,
+          "total_cpu_s": 663.57
+        }
+      },
+      {
+        "matrix": "SKOP15_16_Hadamard",
+        "target": 47,
+        "stajic-default": {
+          "hits": 30,
+          "n": 32,
+          "ert_cpu_s": 1.685,
+          "total_cpu_s": 50.55
+        },
+        "stajic-tuned": {
+          "hits": 30,
+          "n": 32,
+          "ert_cpu_s": 2.375,
+          "total_cpu_s": 71.25
+        },
+        "taha-w500": {
+          "hits": 0,
+          "n": 32,
+          "ert_cpu_s": null,
+          "total_cpu_s": 138.65
+        },
+        "taha-w2000": {
+          "hits": 0,
+          "n": 32,
+          "ert_cpu_s": null,
+          "total_cpu_s": 508.84
+        }
+      },
+      {
+        "matrix": "SKOP15_16_Hadamard",
+        "target": 46,
+        "stajic-default": {
+          "hits": 8,
+          "n": 32,
+          "ert_cpu_s": 27.537,
+          "total_cpu_s": 220.29
+        },
+        "stajic-tuned": {
+          "hits": 9,
+          "n": 32,
+          "ert_cpu_s": 23.948,
+          "total_cpu_s": 215.53
+        },
+        "taha-w500": {
+          "hits": 0,
+          "n": 32,
+          "ert_cpu_s": null,
+          "total_cpu_s": 138.65
+        },
+        "taha-w2000": {
+          "hits": 0,
+          "n": 32,
+          "ert_cpu_s": null,
+          "total_cpu_s": 508.84
+        }
+      },
+      {
+        "matrix": "LiWang16_16_Circulant",
+        "target": 43,
+        "stajic-default": {
+          "hits": 32,
+          "n": 32,
+          "ert_cpu_s": 0.518,
+          "total_cpu_s": 16.59
+        },
+        "stajic-tuned": {
+          "hits": 32,
+          "n": 32,
+          "ert_cpu_s": 0.642,
+          "total_cpu_s": 20.53
+        },
+        "taha-w500": {
+          "hits": 0,
+          "n": 32,
+          "ert_cpu_s": null,
+          "total_cpu_s": 119.52
+        },
+        "taha-w2000": {
+          "hits": 0,
+          "n": 32,
+          "ert_cpu_s": null,
+          "total_cpu_s": 530.83
+        }
+      }
+    ],
+    "quick_pipeline_n1": [
+      {
+        "matrix": "SmallAES",
+        "gates": 47,
+        "cpu_s": 686.27
+      },
+      {
+        "matrix": "JOLTIK",
+        "gates": 47,
+        "cpu_s": 565.15
+      },
+      {
+        "matrix": "SKOP15_16_Hadamard",
+        "gates": 47,
+        "cpu_s": 484.73
+      },
+      {
+        "matrix": "LiWang16_16_Circulant",
+        "gates": 43,
+        "cpu_s": 236.12
+      }
+    ]
+  },
+  "experiment2": {
+    "utc": "2026-12-24T09:31:03Z/2026-12-24T18:17:16Z",
+    "records": 694,
+    "planned": 694,
+    "arms": {
+      "stajic": 422,
+      "quick": 136,
+      "standard": 136
+    },
+    "matrices": "7 published + 6 deterministic holdouts (row weights 5-8)",
+    "paired_seeds": "101-110 at 60 CPU-s",
+    "extra_stajic_seeds": "111-132 at 10 CPU-s",
+    "sensitivity": "600 CPU-s, 2 paired seeds, 3 matrices",
+    "stajic": "default configuration, 20000 sweeps, preparation and export charged",
+    "competitor": "Taha quick/standard presets from matrix only, budget-truncated; full paper preset not tested",
+    "stage_jobs": {
+      "stage1": 1058,
+      "stage2": 86,
+      "stage3": 8,
+      "stage4": 7
+    },
+    "ert": "sum of attempt costs (hit discovery+export for Stajic; failures charged actual attempt CPU capped at budget) divided by hits",
+    "best_gates_60_cpu_s": [
+      {
+        "matrix": "SmallAES",
+        "stajic": 45,
+        "quick": 47,
+        "standard": 47
+      },
+      {
+        "matrix": "JOLTIK",
+        "stajic": 46,
+        "quick": 48,
+        "standard": 48
+      },
+      {
+        "matrix": "SKOP15_16_Hadamard",
+        "stajic": 46,
+        "quick": 48,
+        "standard": 48
+      },
+      {
+        "matrix": "LiWang16_16_Circulant",
+        "stajic": 43,
+        "quick": 43,
+        "standard": 44
+      },
+      {
+        "matrix": "AES",
+        "stajic": 97,
+        "quick": null,
+        "standard": null
+      },
+      {
+        "matrix": "C_BeiKraLea16_32_Circulant",
+        "stajic": 104,
+        "quick": null,
+        "standard": null
+      },
+      {
+        "matrix": "FSE_LiWang16_32",
+        "stajic": 99,
+        "quick": 101,
+        "standard": null
+      },
+      {
+        "matrix": "holdout16_0",
+        "stajic": 51,
+        "quick": 53,
+        "standard": 54
+      },
+      {
+        "matrix": "holdout16_1",
+        "stajic": 49,
+        "quick": 51,
+        "standard": 50
+      },
+      {
+        "matrix": "holdout16_2",
+        "stajic": 51,
+        "quick": 53,
+        "standard": 53
+      },
+      {
+        "matrix": "holdout32_0",
+        "stajic": 115,
+        "quick": null,
+        "standard": null
+      },
+      {
+        "matrix": "holdout32_1",
+        "stajic": 123,
+        "quick": null,
+        "standard": null
+      },
+      {
+        "matrix": "holdout32_2",
+        "stajic": 115,
+        "quick": null,
+        "standard": null
+      }
+    ],
+    "targets_60_cpu_s": [
+      {
+        "matrix": "SmallAES",
+        "target": 46,
+        "standard": {
+          "hits": 0,
+          "n": 10,
+          "ert_cpu_s": null,
+          "best": 47
+        },
+        "stajic": {
+          "hits": 10,
+          "n": 10,
+          "ert_cpu_s": 1.338466899999959,
+          "best": 45
+        },
+        "quick": {
+          "hits": 0,
+          "n": 10,
+          "ert_cpu_s": null,
+          "best": 47
+        }
+      },
+      {
+        "matrix": "SmallAES",
+        "target": 45,
+        "standard": {
+          "hits": 0,
+          "n": 10,
+          "ert_cpu_s": null,
+          "best": 47
+        },
+        "stajic": {
+          "hits": 9,
+          "n": 10,
+          "ert_cpu_s": 3.401126444444424,
+          "best": 45
+        },
+        "quick": {
+          "hits": 0,
+          "n": 10,
+          "ert_cpu_s": null,
+          "best": 47
+        }
+      },
+      {
+        "matrix": "JOLTIK",
+        "target": 47,
+        "stajic": {
+          "hits": 10,
+          "n": 10,
+          "ert_cpu_s": 2.337635000000099,
+          "best": 46
+        },
+        "quick": {
+          "hits": 0,
+          "n": 10,
+          "ert_cpu_s": null,
+          "best": 48
+        },
+        "standard": {
+          "hits": 0,
+          "n": 10,
+          "ert_cpu_s": null,
+          "best": 48
+        }
+      },
+      {
+        "matrix": "JOLTIK",
+        "target": 46,
+        "stajic": {
+          "hits": 9,
+          "n": 10,
+          "ert_cpu_s": 4.125283999999863,
+          "best": 46
+        },
+        "quick": {
+          "hits": 0,
+          "n": 10,
+          "ert_cpu_s": null,
+          "best": 48
+        },
+        "standard": {
+          "hits": 0,
+          "n": 10,
+          "ert_cpu_s": null,
+          "best": 48
+        }
+      },
+      {
+        "matrix": "SKOP15_16_Hadamard",
+        "target": 47,
+        "stajic": {
+          "hits": 10,
+          "n": 10,
+          "ert_cpu_s": 1.698415699999908,
+          "best": 46
+        },
+        "quick": {
+          "hits": 0,
+          "n": 10,
+          "ert_cpu_s": null,
+          "best": 48
+        },
+        "standard": {
+          "hits": 0,
+          "n": 10,
+          "ert_cpu_s": null,
+          "best": 48
+        }
+      },
+      {
+        "matrix": "SKOP15_16_Hadamard",
+        "target": 46,
+        "stajic": {
+          "hits": 2,
+          "n": 10,
+          "ert_cpu_s": 37.349503999998646,
+          "best": 46
+        },
+        "quick": {
+          "hits": 0,
+          "n": 10,
+          "ert_cpu_s": null,
+          "best": 48
+        },
+        "standard": {
+          "hits": 0,
+          "n": 10,
+          "ert_cpu_s": null,
+          "best": 48
+        }
+      },
+      {
+        "matrix": "LiWang16_16_Circulant",
+        "target": 43,
+        "quick": {
+          "hits": 1,
+          "n": 10,
+          "ert_cpu_s": 565.3136785420003,
+          "best": 43
+        },
+        "stajic": {
+          "hits": 10,
+          "n": 10,
+          "ert_cpu_s": 1.114372200000066,
+          "best": 43
+        },
+        "standard": {
+          "hits": 0,
+          "n": 10,
+          "ert_cpu_s": null,
+          "best": 44
+        }
+      },
+      {
+        "matrix": "AES",
+        "target": 97,
+        "standard": {
+          "hits": 0,
+          "n": 10,
+          "ert_cpu_s": null,
+          "best": null
+        },
+        "stajic": {
+          "hits": 10,
+          "n": 10,
+          "ert_cpu_s": 5.50431600000012,
+          "best": 97
+        },
+        "quick": {
+          "hits": 0,
+          "n": 10,
+          "ert_cpu_s": null,
+          "best": null
+        }
+      },
+      {
+        "matrix": "C_BeiKraLea16_32_Circulant",
+        "target": 104,
+        "stajic": {
+          "hits": 10,
+          "n": 10,
+          "ert_cpu_s": 3.5435798000001184,
+          "best": 104
+        },
+        "standard": {
+          "hits": 0,
+          "n": 10,
+          "ert_cpu_s": null,
+          "best": null
+        },
+        "quick": {
+          "hits": 0,
+          "n": 10,
+          "ert_cpu_s": null,
+          "best": null
+        }
+      },
+      {
+        "matrix": "FSE_LiWang16_32",
+        "target": 98,
+        "quick": {
+          "hits": 0,
+          "n": 10,
+          "ert_cpu_s": null,
+          "best": 101
+        },
+        "stajic": {
+          "hits": 0,
+          "n": 10,
+          "ert_cpu_s": null,
+          "best": 99
+        },
+        "standard": {
+          "hits": 0,
+          "n": 10,
+          "ert_cpu_s": null,
+          "best": null
+        }
+      }
+    ],
+    "targets_600_cpu_s": [
+      {
+        "matrix": "SmallAES",
+        "target": 46,
+        "stajic": {
+          "hits": 2,
+          "n": 2,
+          "ert_cpu_s": 1.3780610000002211,
+          "best": 45
+        },
+        "quick": {
+          "hits": 1,
+          "n": 2,
+          "ert_cpu_s": 1150.5181131810043,
+          "best": 46
+        },
+        "standard": {
+          "hits": 0,
+          "n": 2,
+          "ert_cpu_s": null,
+          "best": 47
+        }
+      },
+      {
+        "matrix": "SmallAES",
+        "target": 45,
+        "stajic": {
+          "hits": 1,
+          "n": 2,
+          "ert_cpu_s": 10.54841299999799,
+          "best": 45
+        },
+        "quick": {
+          "hits": 0,
+          "n": 2,
+          "ert_cpu_s": null,
+          "best": 46
+        },
+        "standard": {
+          "hits": 0,
+          "n": 2,
+          "ert_cpu_s": null,
+          "best": 47
+        }
+      },
+      {
+        "matrix": "SKOP15_16_Hadamard",
+        "target": 47,
+        "stajic": {
+          "hits": 2,
+          "n": 2,
+          "ert_cpu_s": 1.039458500001,
+          "best": 47
+        },
+        "quick": {
+          "hits": 0,
+          "n": 2,
+          "ert_cpu_s": null,
+          "best": 48
+        },
+        "standard": {
+          "hits": 0,
+          "n": 2,
+          "ert_cpu_s": null,
+          "best": 48
+        }
+      },
+      {
+        "matrix": "SKOP15_16_Hadamard",
+        "target": 46,
+        "stajic": {
+          "hits": 0,
+          "n": 2,
+          "ert_cpu_s": null,
+          "best": 47
+        },
+        "quick": {
+          "hits": 0,
+          "n": 2,
+          "ert_cpu_s": null,
+          "best": 48
+        },
+        "standard": {
+          "hits": 0,
+          "n": 2,
+          "ert_cpu_s": null,
+          "best": 48
+        }
+      },
+      {
+        "matrix": "AES",
+        "target": 97,
+        "stajic": {
+          "hits": 2,
+          "n": 2,
+          "ert_cpu_s": 3.1140444999973056,
+          "best": 97
+        },
+        "quick": {
+          "hits": 0,
+          "n": 2,
+          "ert_cpu_s": null,
+          "best": 99
+        },
+        "standard": {
+          "hits": 0,
+          "n": 2,
+          "ert_cpu_s": null,
+          "best": null
+        }
+      }
+    ]
+  },
+  "witness_verification": {
+    "total": 7217,
+    "failures": 0,
+    "experiment1_stajic": 448,
+    "experiment2_stajic": 4914,
+    "experiment2_competitor": 1855,
+    "check": "symbolic GF(2) correctness and depth <= 3, independently recomputed from archived witnesses"
+  },
+  "caveats": [
+    "Author-led, not independent replication.",
+    "Competitor quick/standard pipelines were budget-truncated (stage 1 dominates); full paper preset untested.",
+    "Equal CPU cap is not equal consumed CPU: Stajic fixed-sweep attempts often finish before cap, so failure costs in ERT are usually below cap, while competitor failures are charged up to cap.",
+    "n=10 paired seeds at 60 s and n=2 at 600 s; hit-rate intervals are wide.",
+    "Negatives: LiWang-32 target 98 reached by no arm (Stajic best 99); Hadamard-46 Stajic 2/10 at 60 s and 0/2 at 600 s."
+  ]
+}
