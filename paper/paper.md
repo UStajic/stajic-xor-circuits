@@ -813,13 +813,18 @@ produced SmallScale AES 47 gates in 686.27 CPU-seconds, JOLTIK 47
 in 565.15, Hadamard 47 in 484.73 and LiWang circulant 43 in
 236.12.
 
-**ERT definition and fairness caveats.** ERT is the sum of attempt
-costs divided by hits, with failures included. For a successful
-Stajic attempt, the charged cost is the discovery time plus the
-export of that snapshot (earlier exports are not summed), with
-preparation included; for a failed attempt it is the recorded attempt
-CPU up to the cap. Competitor attempts are charged actual attempt CPU
-up to the cap. The 11.45 s median below uses the logged CPU field.
+**ERT definition and fairness caveats.** We calculated expected
+time to target (ERT) by dividing total charged CPU time by the
+number of hits, with failures included. In Experiment 1 we charged
+each run its measured CPU time, adding matrix preparation for
+Stajic; verification and circuit export followed the timed Stajic
+run. In Experiment 2 a successful attempt was charged through the
+first qualifying result within budget: for Stajic this included
+preparation, discovery and export of that snapshot (earlier exports
+were excluded), and for the competitor we used the time of the
+first qualifying circuit. For either solver, an unsuccessful
+attempt was charged its recorded CPU time up to the budget. The
+11.45 s median below uses the logged CPU field.
 Equal cap is not equal consumed CPU: Stajic's fixed-sweep search
 usually finishes before the cap (median CPU at the 60 CPU-second
 cap was 11.45 s), so its failure cost in ERT is usually well below

@@ -34,8 +34,10 @@ logical core, GCC 13.3.0, depth 3, seeds 1–32. Arms:
 stage 1 only, widths 500/2000), and `taha-pipeline` (4; one shipped
 quick-preset run per matrix). Competitor beam runs are scored
 against two targets where applicable, so target rows share runs.
-ERT is total CPU, including Stajic preparation, divided by
-successes; failures are included.
+ERT is total charged CPU time divided by the number of hits;
+failures are included. In this experiment each run was charged its
+measured CPU time, adding matrix preparation for Stajic;
+verification and circuit export followed the timed Stajic run.
 
 ## Experiment 2 (694/694 planned records)
 
@@ -56,7 +58,13 @@ paper preset was not tested. Equal cap does not mean equal consumed
 CPU: Stajic's fixed-sweep attempts often finish before the cap, so
 their failure cost in ERT is usually below the cap, whereas
 competitor failures are charged actual attempt CPU up to the cap.
-ERT is the sum of attempt costs divided by hits.
+ERT is total charged CPU time divided by the number of hits. In
+this experiment a successful attempt was charged through the first
+qualifying result within budget: for Stajic this included
+preparation, discovery and export of that snapshot (earlier exports
+were excluded), and for the competitor the time of the first
+qualifying circuit was used. For either solver, an unsuccessful
+attempt was charged its recorded CPU time up to the budget.
 
 ## Verification and negatives
 
