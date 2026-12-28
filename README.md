@@ -13,7 +13,7 @@ and elite-archive restarts — established Gibbs sampling, simulated
 annealing and iterated-local-search principles integrated with a
 row-decomposition representation; one C++ file, no pipeline stages.
 
-## Headline results
+## Main results
 
 - **16×16 (SFX23 benchmark):** matches every published depth-3 XOR2
   record and improves one — SKOP15 Hadamard at **46 gates** (published 47).
@@ -32,13 +32,13 @@ as the best known construction — see paper Section 5).
 - **Merged area:** matches the best published values on two of eleven
   16×16 entries (the circulants) and one of seven genuinely
   32-dimensional matrices (LiWang-involutory-32); trails the rest.
-- **Ablations:** controlled fresh-seed ablations (paper Section 7)
-  attribute the effect to the integration of the cancellation-allowing
+- **Ablations:** controlled paired-seed ablations (paper Section 7)
+  evaluate the contribution of the integration of the cancellation-allowing
   grammar and shared-form objective (removing either: 0/128 record
   hits), elite-archive reuse (pooled 79.7% → 47.7% without it;
   AES-32 15/16 → 1/16) and annealed sampling (greedy 50.0%,
   constant-temperature 63.3%); incremental scoring is
-  trajectory-identical to full rescoring at about 13× lower CPU per
+  matching final selections on the checked paired seeds, at about 13× lower CPU per
   candidate evaluation. Effects are matrix-dependent (see paper).
 - **Compute:** author-led controlled same-machine Kaggle comparisons
   against the released Taha–Reyhani-Masoleh code (ePrint 2026/2980)
@@ -55,17 +55,24 @@ as the best known construction — see paper Section 5).
   Experiment 2 https://www.kaggle.com/code/ugljesastajic/notebook0c8bae5b84; digests in
   results/kaggle_comparison.json).
   Selected-seed author-led reproduction runs on Kaggle reached
-  Hadamard-46 in 1.04 s (seed 8301) and AES-97 in 1.13 s (seed 8001);
-  across seeds in the historical tuning dataset (seeds 8301–8332,
-  tuned configuration) Hadamard-46 succeeds in 10/32 runs (median
-  successful wall time 3.81 s; the later Kaggle Experiment 1,
-  seeds 1–32, tuned arm, recorded 9/32 — Appendix A) and AES-97 in
-  15/16 runs (median successful time 5.09 s).
+  Hadamard-46 in 1.61 s (seed 8301) and AES-97 in 1.74 s (seed 8001)
+  in the public notebook run (selected-seed search times, excluding
+  preparation and checking);
+  across seeds in the historical tuning dataset Hadamard-46 succeeds
+  in 10/32 runs (seeds 8301–8332, tuned configuration = current
+  default, cycle 64, β: 4.0 → 9.0; median successful wall time
+  3.81 s; the later Kaggle Experiment 1, seeds 1–32, calls cycle 128,
+  β: 5.0 → 11.0 "tuned" and recorded 9/32 there, 8/32 at the default
+  — Appendix A). Separately, AES-97 succeeds in 15/16 runs (seeds
+  9001–9016; median successful time 5.09 s).
 
 All circuits are included and independently verifiable. An author-led
-reproduction on separate hardware (Kaggle) (checksums, all 37 publication assertions plus full-corpus traversal, Hadamard/AES/LiuSim
-searches, table regeneration — ALL CHECKS PASSED) is public at
+reproduction on separate hardware (Kaggle) is public at
 https://www.kaggle.com/code/ugljesastajic/notebookc7d116c829
+That saved run shows the older 24-check suite (checksums,
+Hadamard/AES/LiuSim searches, table regeneration — ALL CHECKS
+PASSED); the current package performs 37 publication assertions plus
+full-corpus traversal, which the shipped notebook code invokes.
 
 ## Verify it yourself (about a minute on a typical desktop)
 
@@ -106,7 +113,7 @@ PASS/FAIL output.
 | `THIRD_PARTY_NOTICES.md` | Provenance of externally sourced material |
 | `RESULTS.md` | Results summary |
 
-## Honest caveats
+## Limitations
 
 Gate counts are realized verifier counts, never selection costs
 (selection cost is an upper bound; reconstruction can realize fewer
@@ -128,9 +135,9 @@ original terms; matrices originate from the cited publications.
 ## Version
 
 Package version 1.1 (2026-12-28). Source repository:
-https://github.com/UStajic/stajic-xor-circuits — the exact revision
-of this package is the commit tagged `v1.1` there once tagged;
-SHA256SUMS in this package pins every file byte-for-byte.
+https://github.com/UStajic/stajic-xor-circuits.
+SHA256SUMS in this package pins every file byte-for-byte and is the
+exact revision identifier for this package.
 Core verification/search needs only Python 3.10+ standard library
 and a C++17 compiler; see requirements.txt for the optional
 ortools dependency of the exact tools.

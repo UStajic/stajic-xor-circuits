@@ -1,5 +1,11 @@
 # Head-to-head protocol: Stajic vs Taha & Reyhani-Masoleh code (same machine)
 
+Historical protocol (2026-12-21), retained as protocol history. Raw
+outputs of this older development-machine comparison are not included
+in this package; summaries are in competitor/comparison.json,
+competitor/runs_digest.txt and competitor/verification.json. The
+controlled comparison is Appendix A of the paper.
+
 Date: 2026-12-21 (started 23:06 CET). Machine: this VM (4 vCPU visible,
 ~1.5 shared cores, 7 GB RAM, g++ 13.3, Python 3.12). Both solvers run
 single-threaded per run; parallelism only across independent runs, and
@@ -8,8 +14,8 @@ all comparisons are in core-seconds so parallelism cancels.
 ## Solvers
 
 - Stajic (author's implementation), generalized build from the 16x16 benchmark
-  (`~/workspace/proactivity/stajic-bench16/search_gen`), modes
-  baseline/memory/restart, 20,000 sweeps/run unless stated.
+  modes baseline/memory/restart, 20,000 sweeps/run unless stated
+  (that build is not included in this package).
 - Taha code: github.com/Carleton-SCI/low-latency-linear-layers
   (commit recorded at clone time), `slpd.py run` driving `src/dbs.cpp`
   (C++17, single-threaded, deterministic per seed). Presets:
@@ -33,7 +39,7 @@ stage in parallel; each dbs run is single-threaded and its log records
 its seconds. Cumulative core-time to a gate count = sum of run seconds
 for all runs in earlier stages plus runs up to the one that first
 achieved it. Stajic anytime: ERT and best-after-k-runs from
-`stajic_anytime.json` (calibration run walls on this machine).
+calibration run walls on this machine (raw file not included).
 
 ## Metrics (per matrix)
 
@@ -51,7 +57,7 @@ achieved it. Stajic anytime: ERT and best-after-k-runs from
 ## Fairness notes
 
 - Both solvers start from the matrix only. (In Taha's paper, the
-  SmallScale 45 and Hadamard-32 46 came from stage 4 seeded with the
+  SmallScale 45 and Hadamard-16 46 came from stage 4 seeded with the
   published SFX23 circuits; `slpd.py run` from a matrix does not do
   that, so a from-scratch miss there is a property of the preset, to
   be reported as such, not hidden.)
@@ -63,10 +69,9 @@ achieved it. Stajic anytime: ERT and best-after-k-runs from
   to core-seconds. Where possible, rerun Stajic timing calibration in
   the same session as the Taha runs to control for machine load.
 - Every circuit either solver reports as a best is re-verified with
-  my independent verifier (symbolic mask match + depth; exhaustive
-  65,536-input check for record-tying/beating circuits).
+  the verifier (symbolic mask match + depth).
 
 ## Deliverable
 
-`~/workspace/your_files/Stajic-vs-Taha-headtohead.md` + charts + raw logs
-package, with a clear statement of which budgets were actually run.
+a report with a clear statement of which budgets were actually run
+(raw logs not included in this package).

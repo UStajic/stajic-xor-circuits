@@ -51,7 +51,7 @@ def greedy_cse(ys):
     return gates + sum(bin(t).count('1') - 1 for t in targets if t)
 
 def boyar_peralta(ys, n=16):
-    """Classic Boyar-Peralta heuristic (depth-unbounded), best of 200
+    """Randomized Boyar-Peralta-inspired greedy heuristic (depth-unbounded), best of 200
     randomized tie-breaks. Returns gate count."""
     best = None
     for trial in range(200):

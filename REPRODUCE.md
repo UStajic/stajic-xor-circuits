@@ -69,7 +69,7 @@ delete or move the CSVs first for a fresh run):
     python3 code/abl_driver2.py
 Variant definitions, seeds (9101-9132 / 9101-9116) and budgets
 (20,000 sweeps, early stop at record target) are in the drivers;
-historical configuration labels are defined in paper Table 5.
+historical configuration labels are defined in paper Table 5 (except v2memory, v2restart and area labels; original command lines not archived).
 Note: parallel-batch wall times in the ablation CSVs are
 contention-inflated and are not used for speed claims.
 

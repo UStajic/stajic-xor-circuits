@@ -22,7 +22,7 @@ LNS from 107 (subset 10 and 14, exact CP-SAT repair) did not find 106.
 
 Record-1 push (8 seeds, 60k sweeps): AES 96 0/8, BeiKraLea 103 0/8,
 LiWang-32 97 0/8, LiWang-inv 86 0/8, Toeplitz-32 100 0/8.
-AES 96 also 0/4 at 100k sweeps c128cold. CP-SAT cap-96: see report.
+AES 96 also 0/4 at 100k sweeps c128cold (unarchived). CP-SAT cap-96 UNKNOWN (unarchived).
 
 ## Area (exact GE, corrected counting; best supplied witness per matrix)
 Note: paper Table 2 prints the GE of the gate-record witness
@@ -41,7 +41,7 @@ Ties: both circulants 116.04. JeaPeySim-inv 122.38 vs 121.05,
 Toeplitz 112.70 vs 111.37, Hadamard 122.72 vs 122.38, SS-inv 109.36
 vs 109.05, Joltik family 125.38 vs 122.72, JPST17 117.03 vs 111.71,
 SmallAES 123.71 vs 118.39. Every value asserted by verify_all.py.
-## Controlled ablations (paper Section 7; fresh seeds 9101-9132/9116, 20k sweeps)
+## Controlled ablations (paper Section 7; paired seeds 9101-9132/9116; eight AES seeds overlap an earlier AES-96 experiment, 20k sweeps)
 Pooled 16x16 record hits /128: full 102 (79.7%), noelite 61 (47.7%),
 greedy 64 (50.0%), constbeta 81 (63.3%), norestart 96 (75.0%,
 Hadamard 14/32 vs full 7/32 but JOLTIK 20/32 vs 32/32), memtie 77
@@ -49,7 +49,7 @@ Hadamard 14/32 vs full 7/32 but JOLTIK 20/32 vs 32/32), memtie 77
 constbeta+noelite 70; uniform / cancellation-free-only /
 sharing-ignored 0. AES-32 /16: full 15, noelite 1, greedy 11,
 constbeta 12, norestart 14, memtie 15, uniform/cfonly/noshare 0.
-Incremental scoring trajectory-identical to full rescoring, ~13x
+Incremental scoring matches full-rescoring final selections on checked paired seeds, ~13x
 lower CPU per candidate evaluation. Raw: results/abl_results.csv,
 results/abl_results2.csv; summaries results/abl_summary*.json.
 Historical configuration labels: paper Table 5. Pooled historical

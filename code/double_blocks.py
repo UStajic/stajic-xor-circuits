@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """For decomposable 32x32 matrices (two identical 16x16 blocks under an
 input permutation), build a 32x32 selection by doubling a 16x16 selection."""
-import glob
 import sys
 from pathlib import Path
 from prepare import read_matrix
