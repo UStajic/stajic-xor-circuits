@@ -13,6 +13,32 @@ and elite-archive restarts — established Gibbs sampling, simulated
 annealing and iterated-local-search principles integrated with a
 row-decomposition representation; one C++ file, no pipeline stages.
 
+> ## Speed (measured)
+>
+> Record-class circuits in seconds, on Kaggle hardware:
+>
+> - **Hadamard-16, 46 gates (new record): 1.61 s** selected-seed search
+>   time (seed 8301, excluding preparation and checking). Across seeds
+>   8301–8332 at the current default configuration: 10/32 successes,
+>   median successful time 3.81 s.
+> - **AES MixColumns-32, 97 gates (matches record): 1.74 s**
+>   selected-seed search time (seed 8001). Across seeds 9001–9016:
+>   15/16 successes, median successful time 5.09 s.
+> - **Equal-budget comparison:** under a 60 CPU-second cap per run
+>   (10 paired seeds, 13 matrices including six holdouts), Stajic's
+>   best gate count was lower than the tested competitor presets on
+>   7 matrices, tied on 1, and it was the only solver to return a
+>   verified circuit within the cap on 5. The competitor's
+>   quick/standard pipelines were budget-truncated under the cap and
+>   its full paper preset was not tested.
+> - **Expected time to target:** in the controlled same-machine
+>   comparison (paper Appendix A), Stajic's expected running time
+>   (total charged CPU, failures included, divided by successes)
+>   ranged from 0.52 s to 27.5 s across the tested targets.
+>
+> No headline speedup ratio is claimed; these are the measured
+> numbers, with full protocol and caveats in the paper, Appendix A.
+
 ## Main results
 
 - **16×16 (SFX23 benchmark):** matches every published depth-3 XOR2
