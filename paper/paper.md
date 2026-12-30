@@ -3,30 +3,15 @@
 **Uglješa Stajić** — Independent researcher — ugljesa@faturify.com — December 2026
 
 ## Abstract
-On the SKOP15 Hadamard 16×16 matrix, Stajic — a stochastic search
-method for depth-3 XOR circuits for cipher linear layers — produced
-a verified 46-gate circuit, improving the published depth-3 record
-of 47; this is the only new record found by search in this work, to
-the best of our knowledge. It chooses one decomposition per output
-row, from intermediate forms of weight 2–4 with cancellation
-allowed, and scores the forms shared across rows exactly; search is
-annealed Gibbs sampling with cyclic reheating and elite-archive
-restarts. It matched the other ten 16×16 SFX23 benchmark entries (eleven entries, eight
-equivalence classes) and six of seven genuinely 32-dimensional gate
-records; the exception is a record inherited from a prior circuit.
-Improvements on three block-decomposable 32×32 matrices follow by
-doubling 16×16 circuits, and the KLSW area improvement over the listed
-value is not claimed as best known (Section 5). On merged area it
-matches the best published values on two of eleven 16×16 entries and
-one of seven genuinely 32-dimensional matrices, trailing the rest.
-Removing the elite archive reduced pooled ablation success from 102 to
-61 of 128 trials; the effect of restarts varied by matrix and budget
-(Section 7). Under a 60 CPU-second cap (Appendix A), Stajic's best
-gate count was lower than the tested quick/standard competitor presets
-on seven of thirteen matrices, tied on one, and it was the only solver
-to return a verified circuit on five; those pipelines were
-budget-truncated and the full paper preset was not tested. All
-circuits are provided and verifiable with the included checker.
+Minimizing the gate count of XOR circuits under strict depth constraints remains an important challenge in the efficient hardware implementation of cryptographic linear layers. We introduce Stajic, a stochastic search method for depth-3 XOR circuit synthesis that selects one decomposition per output row from intermediate linear forms of Hamming weight two to four, permitting cancellation and evaluating the cost of shared intermediates exactly. The search combines annealed Gibbs sampling, cyclic reheating, and elite-archive restarts.
+
+On the SKOP15 Hadamard 16×16 matrix, Stajic produces a verified 46-gate circuit, improving the previously published depth-3 record of 47 gates. To the best of our knowledge, this is the only new record obtained directly through search in this work. Stajic matches the remaining ten 16×16 SFX23 benchmark entries, representing eleven entries across eight equivalence classes, and six of seven genuinely 32-dimensional gate-count records; the exception is a record inherited from a prior circuit. Additional improvements on three block-decomposable 32×32 matrices follow from doubling 16×16 circuits.
+
+For merged area, Stajic matches the best published values on two of eleven 16×16 entries and one of seven genuinely 32-dimensional matrices, while trailing the remaining entries. The KLSW area improvement over the listed reference value is not claimed as best known.
+
+Ablation experiments show that removing the elite archive reduces pooled success from 102 to 61 of 128 trials, while the effect of restarts depends on the matrix and computational budget. Under a 60 CPU-second limit, Stajic achieves lower gate counts than the tested competitor presets on seven of thirteen matrices, ties on one, and is the only solver to produce a verified circuit on five. These comparisons are limited to budget-truncated quick and standard presets and exclude the full paper configuration.
+
+All reported circuits and a verification checker are provided to support reproducibility.
 
 **Keywords:** linear layers; XOR circuits; straight-line programs;
 low-latency implementation; Gibbs sampling; simulated annealing;
