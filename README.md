@@ -31,6 +31,15 @@ row-decomposition representation; one C++ file, no pipeline stages.
 >   verified circuit within the cap on 5. The competitor's
 >   quick/standard pipelines were budget-truncated under the cap and
 >   its full paper preset was not tested.
+> - **Target hits within budget:** on the seven matrices with a
+>   published gate-count target (70 runs per arm at the 60
+>   CPU-second cap), Stajic reached the target in **50 of 70 runs**,
+>   vs **1 of 70** for the competitor quick preset and **0 of 70**
+>   for the standard preset; at a 10-second budget the counts are
+>   49, 0 and 0. Charging the full job including all exports,
+>   Stajic still attains the target within 60 seconds in 49/70
+>   runs. Reproduce from the archived run records:
+>   `python3 code/timing_audit.py . --no-plot` (see `evidence/`).
 > - **Expected time to target:** in the controlled same-machine
 >   comparison (paper Appendix A), Stajic's expected running time
 >   (total charged CPU, failures included, divided by successes)
@@ -76,8 +85,10 @@ as the best known construction — see paper Section 5).
   only solver to produce a verified circuit within the cap on five;
   competitor pipelines were budget-truncated and the full paper
   preset was not tested. All 7,217 archived witnesses passed the
-  author's symbolic verification at depth ≤ 3 (raw archives are
-  external to this package but inspectable via the public Kaggle
+  author's symbolic verification at depth ≤ 3 (the run records are
+  in `evidence/` and the speed counts reproduce with
+  `code/timing_audit.py`; the witness archive itself is external
+  but inspectable via the public Kaggle
   notebook outputs: Experiment 1 https://www.kaggle.com/code/ugljesastajic/notebooka8e10c3487 and
   Experiment 2 https://www.kaggle.com/code/ugljesastajic/notebook0c8bae5b84; digests in
   results/kaggle_comparison.json).
@@ -110,6 +121,7 @@ selection files and 24 gate-level exports.
 
 ```bash
 python3 code/verify_all.py        # expect: ALL CIRCUITS VERIFIED
+python3 code/timing_audit.py . --no-plot   # speed counts, incl. Target 60 [50, 1, 0]
 ```
 
 Re-run the search for the Hadamard record:
@@ -131,9 +143,10 @@ PASS/FAIL output.
 | Path | Contents |
 |---|---|
 | `paper/` | Manuscript (`paper.md`, `paper.tex`, `paper.typ`, `paper.pdf`, Figure 1) |
-| `code/` | Search (`stajic.cpp`), area polish, preparation, verifier, table scripts, ablation solvers/drivers/analyzers (`abl_*`) |
+| `code/` | Search (`stajic.cpp`), area polish, preparation, verifier, timing audit (`timing_audit.py`), table scripts, ablation solvers/drivers/analyzers (`abl_*`) |
 | `circuits/` | 24 claimed circuits (168_130_82.sel: selection cost 84, realized 82 gates), gate-level exports (`gate_level/`), area witnesses (`area/`), unseen-matrix witnesses |
 | `matrices/` | Benchmark matrices verbatim, plus unseen test matrices |
+| `evidence/` | Archived Kaggle comparison run records (`runs1.jsonl`, `runs2.jsonl`) for the speed audit |
 | `results/` | Machine-readable tables, hit-rate statistics, ablation runs/summaries (`abl_*`), controlled Kaggle comparison summaries (`kaggle_*`) |
 | `competitor/` | Head-to-head protocol, commands, per-run digest, 44 historical verification records (two metrics × two presets × 11 labels; raw circuits not included) |
 | `REPRODUCE.md` | Step-by-step reproduction guide |
@@ -164,7 +177,7 @@ original terms; matrices originate from the cited publications.
 
 Package version 1.1 (2026-12-28). Source repository:
 https://github.com/UStajic/stajic-xor-circuits.
-SHA256SUMS checks the other 226 files in this package byte-for-byte.
+SHA256SUMS checks the other 231 files in this package byte-for-byte.
 The bundled notebook has no saved outputs; run it to generate them.
 The original 168_130 block selection is not included; the doubled
 168_130 circuit is included and verifies.

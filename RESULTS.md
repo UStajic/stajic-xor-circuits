@@ -68,9 +68,14 @@ than tested quick/standard presets on 7 matrices, tied on 1
 verified witness within cap on 5. Negatives: LiWang-32 98 reached by
 no arm (Stajic best 99); Hadamard-46 Stajic 2/10 at 60 CPU-s, 0/2 at
 600 CPU-s. Competitor pipelines were budget-truncated (stage jobs
-1058/86/8/7); full paper preset untested. All 7,217 archived
-witnesses author-verified (GF(2), depth <= 3, 0 failures; raw
-archives external but inspectable via public Kaggle outputs
+1058/86/8/7); full paper preset untested. Target hits at the 60 CPU-s cap on the seven
+matrices with a published gate-count target (70 runs/arm): Stajic
+50/70, quick 1/70, standard 0/70; at 10 s: 49, 0, 0; full job
+including all exports still 49/70 within 60 s. Reproduce with
+`python3 code/timing_audit.py . --no-plot` from the archived run
+records in evidence/. All 7,217 archived
+witnesses author-verified (GF(2), depth <= 3, 0 failures; witness
+archive external but inspectable via public Kaggle outputs
 https://www.kaggle.com/code/ugljesastajic/notebooka8e10c3487 and https://www.kaggle.com/code/ugljesastajic/notebook0c8bae5b84;
 digests in kaggle_comparison.json).
 Compact data: results/kaggle_comparison.json,
