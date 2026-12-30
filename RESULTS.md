@@ -3,7 +3,7 @@
 Records: Taha & Reyhani-Masoleh summary.json best XOR2 / UMC area.
 All circuits verified with the included checker (symbolic, depth 3, forest-matching merges); verify_all.py also traverses all 101 selections + 24 gate-level exports.
 
-## Decomposable matrices (2 identical 16x16 blocks) — doubled results
+## Decomposable matrices (2 identical 16×16 blocks) — doubled results
 | Matrix | Block | Doubled | Listed record |
 |---|---|---:|---:|
 | SKOP Hadamard 32 | Hadamard-16 (46) | **92** | 94 |
@@ -12,7 +12,7 @@ All circuits verified with the included checker (symbolic, depth 3, forest-match
 | JeaPeySim subfield 32 | JeaPeySim-16 (43) | 86 | 86 |
 | 168_130 | unnamed 16 (41 realized) | 82 | 82 |
 
-## Real 32x32 gate benchmark (16 seeds, 20k sweeps, goal=record)
+## Real 32×32 gate benchmark (16 seeds, 20k sweeps, goal=record)
 AES 97: 15/16. BeiKraLea 104: 16/16. LiWang-32 98: 2/16.
 LiWang-inv 87: 16/16. Toeplitz-32 101: 3/16.
 LiuSim circulant 107: 0/16 (best 108); SFX variant 106: 0/16 (best 107).
@@ -25,9 +25,9 @@ LiWang-32 97 0/8, LiWang-inv 86 0/8, Toeplitz-32 100 0/8.
 AES 96 also 0/4 at 100k sweeps c128cold (unarchived). CP-SAT cap-96 UNKNOWN (unarchived).
 
 ## Area (exact GE, corrected counting; best supplied witness per matrix)
-Note: paper Table 2 prints the GE of the gate-record witness
-(e.g. AES 267.06, LiuSim-SFX 277.11); the values below are the best
-supplied (polished/area) witnesses and can be lower.
+Note: paper Table 2 prints both the GE of the gate-record witness
+(e.g. AES 267.06, LiuSim-SFX 277.11) and the best verified area
+below, with the witness for each.
 LiWang-inv **243.06 ties record**. LiuSim-SFX 276.12 (+1.33, polished
 witness), LiuSim 277.11 (+2.32, gate-count circuit), AES 262.42
 (+3.65, polished witness), BeiKraLea 268.11 (+3.99, gate-count
@@ -36,13 +36,13 @@ circuit), LiWang-32 251.44 (+3.99, gate-count circuit), Toeplitz
 values (LiuSim 279.12, Toeplitz 266.44, LiWang-32 254.78, BeiKraLea
 274.11) were superseded by these better witnesses.
 
-## 16x16 merged area (best verified witness per matrix; see results/area16_summary.json)
+## 16×16 merged area (best verified witness per matrix; see results/area16_summary.json)
 Ties: both circulants 116.04. JeaPeySim-inv 122.38 vs 121.05,
 Toeplitz 112.70 vs 111.37, Hadamard 122.72 vs 122.38, SS-inv 109.36
 vs 109.05, Joltik family 125.38 vs 122.72, JPST17 117.03 vs 111.71,
 SmallAES 123.71 vs 118.39. Every value asserted by verify_all.py.
 ## Controlled ablations (paper Section 7; paired seeds 9101-9132/9116; eight AES seeds overlap an earlier AES-96 experiment, 20k sweeps)
-Pooled 16x16 search-target hits (selection cost) /128: full 102 (79.7%), noelite 61 (47.7%),
+Pooled 16×16 search-target hits (selection cost) /128: full 102 (79.7%), noelite 61 (47.7%),
 greedy 64 (50.0%), constbeta 81 (63.3%), norestart 96 (75.0%,
 Hadamard 14/32 vs full 7/32 but JOLTIK 20/32 vs 32/32), memtie 77
 (60.2%), elitealways 93 (72.7%), noelite+greedy 66,

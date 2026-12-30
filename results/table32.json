@@ -11,7 +11,11 @@
    "depth": 3,
    "min_gates": 97,
    "min_gates_ge": 267.06,
-   "min_ge_gates": 97
+   "min_ge_gates": 97,
+   "best_area_ge": 262.42,
+   "best_area_gates": 99,
+   "best_area_witness": "circuits/area/AES32.sel",
+   "best_area_gap": 3.65
   },
   "C_BeiKraLea16_32_Circulant": {
    "prev_record": 104,
@@ -24,7 +28,11 @@
    "depth": 3,
    "min_gates": 104,
    "min_gates_ge": 268.11,
-   "min_ge_gates": 104
+   "min_ge_gates": 104,
+   "best_area_ge": 268.11,
+   "best_area_gates": 104,
+   "best_area_witness": "gate-count circuit",
+   "best_area_gap": 3.99
   },
   "FSE_LiWang16_32": {
    "prev_record": 98,
@@ -37,7 +45,11 @@
    "depth": 3,
    "min_gates": 98,
    "min_gates_ge": 251.44,
-   "min_ge_gates": 98
+   "min_ge_gates": 98,
+   "best_area_ge": 251.44,
+   "best_area_gates": 98,
+   "best_area_witness": "gate-count circuit",
+   "best_area_gap": 3.99
   },
   "FSE_LiWang16_32_Involutory": {
    "prev_record": 87,
@@ -50,7 +62,11 @@
    "depth": 3,
    "min_gates": 87,
    "min_gates_ge": 246.37,
-   "min_ge_gates": 87
+   "min_ge_gates": 87,
+   "best_area_ge": 243.06,
+   "best_area_gates": 89,
+   "best_area_witness": "circuits/FSE_LiWang16_32_Involutory_area.sel",
+   "best_area_gap": 0.0
   },
   "ToSC_SarSye16_32_Toeplitz": {
    "prev_record": 101,
@@ -63,7 +79,11 @@
    "depth": 3,
    "min_gates": 101,
    "min_gates_ge": 265.76,
-   "min_ge_gates": 101
+   "min_ge_gates": 101,
+   "best_area_ge": 265.76,
+   "best_area_gates": 101,
+   "best_area_witness": "gate-count circuit",
+   "best_area_gap": 6.31
   },
   "FSE_LiuSim16_32_Circulant": {
    "prev_record": 107,
@@ -76,7 +96,11 @@
    "depth": 3,
    "min_gates": 107,
    "min_gates_ge": 277.11,
-   "min_ge_gates": 107
+   "min_ge_gates": 107,
+   "best_area_ge": 277.11,
+   "best_area_gates": 107,
+   "best_area_witness": "gate-count circuit",
+   "best_area_gap": 2.32
   },
   "FSE_LiuSim16_32_Circulant_SFX": {
    "prev_record": 106,
@@ -89,7 +113,11 @@
    "depth": 3,
    "min_gates": 107,
    "min_gates_ge": 277.11,
-   "min_ge_gates": 107
+   "min_ge_gates": 107,
+   "best_area_ge": 276.12,
+   "best_area_gates": 108,
+   "best_area_witness": "circuits/area/LiuSimSFX32.sel",
+   "best_area_gap": 1.33
   }
  },
  "decomposable": {

@@ -17,7 +17,7 @@ row-decomposition representation; one C++ file, no pipeline stages.
 
 - **16×16 (SFX23 benchmark):** matches every published depth-3 XOR2
   record and improves one — SKOP15 Hadamard at **46 gates** (published 47).
-- **32×32 genuinely 32-dimensional:** matches the gate records for AES
+- **32×32 non-block-decomposable:** matches the gate records for AES
   MixColumns (97), BeiKraLea circulant (104), LiWang-32 (98),
   LiWang-involutory-32 (87), Toeplitz-32 (101) and LiuSim circulant
   (107). The one exception is LiuSim-SFX 106, a record inherited from a
@@ -30,8 +30,8 @@ row-decomposition representation; one C++ file, no pipeline stages.
 SarSye-involutory-16 area implies 218.10 GE, so this is not claimed
 as the best known construction — see paper Section 5).
 - **Merged area:** matches the best published values on two of eleven
-  16×16 entries (the circulants) and one of seven genuinely
-  32-dimensional matrices (LiWang-involutory-32); trails the rest.
+  16×16 entries (the circulants) and one of seven non-block-decomposable
+  32×32 matrices (LiWang-involutory-32); trails the rest.
 - **Ablations:** controlled paired-seed ablations (paper Section 7)
   evaluate the contribution of the integration of the cancellation-allowing
   grammar and shared-form objective (removing either: 0/128
@@ -120,7 +120,7 @@ Benchmark gate counts are realized verifier counts, never selection
 costs (selection cost is an upper bound; reconstruction can realize
 fewer gates). Ablation hits count runs reaching a selection-cost
 target (paper Section 7). The search does not credit output reuse. Decomposable and
-genuinely 32-dimensional results are always reported separately.
+non-block-decomposable 32×32 results are always reported separately.
 Merged-area numbers use forest matching for XOR3 merges (chain merges
 are not realizable). The Kaggle comparison was run by the author, competitor
 quick/standard pipelines were budget-truncated under the CPU caps,

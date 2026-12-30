@@ -75,10 +75,28 @@ def main():
     for n, r in t16.items():
         print(f"| {n} | {r['prev_record']} | {r['gates']} | {r['prev_area_record']} |")
 
+    # area-optimized witnesses that can beat the gate-count circuit's GE
+    AREA32 = {'AES': 'circuits/area/AES32.sel',
+              'FSE_LiuSim16_32_Circulant_SFX': 'circuits/area/LiuSimSFX32.sel',
+              'FSE_LiWang16_32_Involutory':
+                  'circuits/FSE_LiWang16_32_Involutory_area.sel'}
     t32 = {'real': {}, 'decomposable': {}}
     for name, (prev, aprev) in PREV32_REAL.items():
         v = verify(name, f'circuits/{name}.sel')
-        t32['real'][name] = {'prev_record': prev, 'prev_area_record': aprev, **v}
+        rec = {'prev_record': prev, 'prev_area_record': aprev, **v}
+        best_ge, best_gates, witness = v['ge'], v['min_ge_gates'], 'gate-count circuit'
+        if name in AREA32:
+            va = json.loads(subprocess.run(
+                ['python3', 'code/verify.py', f'matrices/{name}.mat.txt',
+                 AREA32[name], '2000'],
+                capture_output=True, text=True).stdout)
+            if va['ge'] < best_ge:
+                best_ge, best_gates, witness = va['ge'], va['min_ge_gates'], AREA32[name]
+        rec['best_area_ge'] = best_ge
+        rec['best_area_gates'] = best_gates
+        rec['best_area_witness'] = witness
+        rec['best_area_gap'] = round(best_ge - aprev, 2)
+        t32['real'][name] = rec
     for circ, (mat, prev, aprev) in PREV32_DECOMP.items():
         v = verify(mat, f'circuits/{circ}.sel')
         t32['decomposable'][circ] = {'matrix': mat, 'prev_record': prev,
