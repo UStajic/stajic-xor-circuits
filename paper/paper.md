@@ -405,20 +405,21 @@ this size.
 Table 2: non-block-decomposable 32×32 matrices. "GE of gate-count
 circuit" is the merged area of the included gate-record witness;
 "best verified area" is the minimum over that witness and the
-supplied area-optimized witness named in the last column (gate count
-of that witness in parentheses where it differs), so the gaps to the
+supplied area-optimized witness (short name in the last column, full
+path in Appendix B; gate count of that witness in parentheses where
+it differs), so the gaps to the
 previous area records can be read directly: LiWang involutory-32 ties
 (243.06 GE), and the other six trail by 1.33–6.31 GE.
 
 | Matrix | Prev. gates | Stajic gates | Prev. area (GE) | GE of gate-count circuit | Best verified area (GE) | Best-area witness |
 |---|---:|---:|---:|---:|---:|---|
-| AES MixColumns | 97 | 97 | 258.77 | 267.06 | 262.42 | circuits/area/AES32.sel (99 gates) |
+| AES MixColumns | 97 | 97 | 258.77 | 267.06 | 262.42 | area/AES32.sel (99 gates) |
 | BeiKraLea circulant | 104 | 104 | 264.12 | 268.11 | 268.11 | gate-count circuit |
 | LiWang-32 | 98 | 98 | 247.45 | 251.44 | 251.44 | gate-count circuit |
-| LiWang involutory-32 | 87 | 87 | 243.06 | 245.04 | 243.06 | circuits/FSE_LiWang16_32_Involutory_area.sel (89 gates) |
+| LiWang involutory-32 | 87 | 87 | 243.06 | 245.04 | 243.06 | FSE LiWang-inv. area sel. (89 gates) |
 | Toeplitz-32 | 101 | 101 | 259.45 | 265.76 | 265.76 | gate-count circuit |
 | LiuSim circulant | 107 | 107 | 274.79 | 277.11 | 277.11 | gate-count circuit |
-| LiuSim circulant (SFX) | 106 | 107 | 274.79 | 277.11 | 276.12 | circuits/area/LiuSimSFX32.sel (108 gates) |
+| LiuSim circulant (SFX) | 106 | 107 | 274.79 | 277.11 | 276.12 | area/LiuSimSFX32.sel (108 gates) |
 
 Table 3: decomposable 32×32 matrices (two identical 16×16 blocks; results follow by doubling and are not claimed as 32-dimensional search achievements). Bold = improves the listed record.
 
